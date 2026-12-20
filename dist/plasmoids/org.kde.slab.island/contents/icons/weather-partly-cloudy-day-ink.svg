@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="48" height="48" viewBox="0 0 48 48" shape-rendering="geometricPrecision">
+  <g transform="translate(-2.3,2.7) scale(1.04)">
+    <line x1="28.0" y1="17.0" x2="31.0" y2="17.0" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="25.1" y1="24.1" x2="27.2" y2="26.2" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="18.0" y1="27.0" x2="18.0" y2="30.0" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="10.9" y1="24.1" x2="8.8" y2="26.2" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="8.0" y1="17.0" x2="5.0" y2="17.0" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="10.9" y1="9.9" x2="8.8" y2="7.8" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="18.0" y1="7.0" x2="18.0" y2="4.0" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="25.1" y1="9.9" x2="27.2" y2="7.8" stroke="#1C1B19" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="18" cy="17" r="7" fill="none" stroke="#1C1B19" stroke-width="1.9"/>
+    <g transform="translate(8,13) scale(0.92)">
+      <path d="M 10 26 L 34 26 A 7 7 0 0 0 35 12 A 10 10 0 0 0 16 9 A 7.5 7.5 0 0 0 10 26 Z" fill="none" stroke="#1C1B19" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

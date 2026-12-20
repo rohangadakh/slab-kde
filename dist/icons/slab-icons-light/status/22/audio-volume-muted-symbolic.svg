@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="22" height="22" viewBox="0 0 24 24">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#1C1B19; }</style>
+  <g>
+    <path d="M 3 9 H 7 L 12 5 V 19 L 7 15 H 3 Z" fill="currentColor" class="ColorScheme-Text"/>
+    <path d="M 15 8 L 22 15 M 22 8 L 15 15" fill="none" stroke="#FFE066" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+</svg>

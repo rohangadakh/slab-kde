@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="160" height="38" viewBox="0 0 160 38">
+  <g id="input-keyboard">
+    <rect x="8" y="8" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0"/>
+    <g transform="translate(8,8) scale(0.9167)">
+      <path d="M14.5 7H9.5C6.21252 7 4.56878 7 3.46243 7.90796C3.25989 8.07418 3.07418 8.25989 2.90796 8.46243C2 9.56878 2 11.2125 2 14.5C2 17.7875 2 19.4312 2.90796 20.5376C3.07418 20.7401 3.25989 20.9258 3.46243 21.092C4.56878 22 6.21252 22 9.5 22H14.5C17.7875 22 19.4312 22 20.5376 21.092C20.7401 20.9258 20.9258 20.7401 21.092 20.5376C22 19.4312 22 17.7875 22 14.5C22 11.2125 22 9.56878 21.092 8.46243C20.9258 8.25989 20.7401 8.07418 20.5376 7.90796C19.4312 7 17.7875 7 14.5 7Z" stroke="#1C1B19" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M12 7V5C12 4.44772 12.4477 4 13 4C13.5523 4 14 3.55228 14 3V2" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M7 12L8 12" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M11.5 12L12.5 12" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M16 12L17 12" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M7 17L17 17" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="22-22-input-keyboard">
+    <rect x="36" y="8" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0"/>
+    <g transform="translate(36,8) scale(0.9167)">
+      <path d="M14.5 7H9.5C6.21252 7 4.56878 7 3.46243 7.90796C3.25989 8.07418 3.07418 8.25989 2.90796 8.46243C2 9.56878 2 11.2125 2 14.5C2 17.7875 2 19.4312 2.90796 20.5376C3.07418 20.7401 3.25989 20.9258 3.46243 21.092C4.56878 22 6.21252 22 9.5 22H14.5C17.7875 22 19.4312 22 20.5376 21.092C20.7401 20.9258 20.9258 20.7401 21.092 20.5376C22 19.4312 22 17.7875 22 14.5C22 11.2125 22 9.56878 21.092 8.46243C20.9258 8.25989 20.7401 8.07418 20.5376 7.90796C19.4312 7 17.7875 7 14.5 7Z" stroke="#1C1B19" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M12 7V5C12 4.44772 12.4477 4 13 4C13.5523 4 14 3.55228 14 3V2" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M7 12L8 12" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M11.5 12L12.5 12" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M16 12L17 12" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M7 17L17 17" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="input-keyboard-brightness">
+    <rect x="64" y="8" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0"/>
+    <g transform="translate(64,8) scale(0.9167)">
+      <circle cx="12" cy="12" r="4.5" fill="#FFE066"/>
+      <path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714" stroke="#1C1B19" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="22-22-input-keyboard-brightness">
+    <rect x="92" y="8" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0"/>
+    <g transform="translate(92,8) scale(0.9167)">
+      <circle cx="12" cy="12" r="4.5" fill="#FFE066"/>
+      <path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+      <path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714" stroke="#1C1B19" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="input-caps-on">
+    <rect x="120" y="8" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0"/>
+    <g transform="translate(120,8) scale(0.9167)">
+      <path d="M17.9998 15C17.9998 15 13.5809 9.00001 11.9998 9C10.4187 8.99999 5.99985 15 5.99985 15" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+</svg>

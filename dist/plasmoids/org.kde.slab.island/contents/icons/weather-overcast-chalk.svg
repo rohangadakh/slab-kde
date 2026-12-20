@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="48" height="48" viewBox="0 0 48 48" shape-rendering="geometricPrecision">
+  <g transform="translate(-3.3,-1.0) scale(1.12)">
+    <g transform="translate(8,4) scale(0.8)">
+      <path d="M 10 26 L 34 26 A 7 7 0 0 0 35 12 A 10 10 0 0 0 16 9 A 7.5 7.5 0 0 0 10 26 Z" fill="none" stroke="#F4EFE6" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(3,12) scale(0.95)">
+      <path d="M 10 26 L 34 26 A 7 7 0 0 0 35 12 A 10 10 0 0 0 16 9 A 7.5 7.5 0 0 0 10 26 Z" fill="none" stroke="#F4EFE6" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

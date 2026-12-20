@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="16" height="16" viewBox="0 0 24 24">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#1C1B19; }</style>
+  <g>
+    <path d="M2.99982 12.0002H10.9998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" fill="none" shape-rendering="geometricPrecision" class="ColorScheme-Text"/>
+    <path d="M13.9998 5.00015L20.9998 5.00015" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" fill="none" shape-rendering="geometricPrecision" class="ColorScheme-Text"/>
+    <path d="M11.9998 19.0002L20.9998 19.0002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" fill="none" shape-rendering="geometricPrecision" class="ColorScheme-Text"/>
+    <path d="M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" fill="none" shape-rendering="geometricPrecision" class="ColorScheme-Text"/>
+    <path d="M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" fill="none" shape-rendering="geometricPrecision" class="ColorScheme-Text"/>
+    <path d="M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" fill="none" shape-rendering="geometricPrecision" class="ColorScheme-Text"/>
+  </g>
+</svg>

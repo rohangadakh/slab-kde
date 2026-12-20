@@ -1,0 +1,35 @@
+# Slab Dark Alacritty Theme v1.1.9
+# Author: Rohan Gadakh <>
+# License: GPL-3.0-or-later
+
+[colors.primary]
+background = "#181715"
+foreground = "#F4EFE6"
+
+[colors.cursor]
+text = "#F4EFE6"
+cursor = "#FFE066"
+
+[colors.selection]
+text = "#F4EFE6"
+background = "#36301C"
+
+[colors.normal]
+black = "#877E72"
+red = "#FF8080"
+green = "#63E6BE"
+yellow = "#FFE066"
+blue = "#8DB4FF"
+magenta = "#CFA8F5"
+cyan = "#FFC078"
+white = "#B3AA9C"
+
+[colors.bright]
+black = "#A69D90"
+red = "#FF9E8A"
+green = "#8FF0D2"
+yellow = "#FFEB99"
+blue = "#B8D2FF"
+magenta = "#DFC4FA"
+cyan = "#FFD8AD"
+white = "#F4EFE6"

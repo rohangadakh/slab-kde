@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Category": "Utilities",
+    "Description": "Braun-inspired stopwatch and focus timer bench card",
+    "Icon": "timer",
+    "Id": "org.kde.slab.widget.timer",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Bench Stopwatch",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="140" height="80" viewBox="0 0 140 80" shape-rendering="geometricPrecision">
+  <g id="active-center" inkscape:label="#active-center">
+    <rect x="10" y="10" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="12" y="12" width="20" height="20" rx="8" ry="8" fill="#090908"/>
+    <rect x="12" y="12" width="18" height="18" rx="7" ry="7" fill="#2F2C27"/>
+    <path d="M 19 11 L 23 11 A 8 8 0 0 1 31 19 L 31 23 A 8 8 0 0 1 23 31 L 19 31 A 8 8 0 0 1 11 23 L 11 19 A 8 8 0 0 1 19 11 Z M 19 13 A 6 6 0 0 0 13 19 L 13 23 A 6 6 0 0 0 19 29 L 23 29 A 6 6 0 0 0 29 23 L 29 19 A 6 6 0 0 0 23 13 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <g transform="translate(14 14) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#F4EFE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="hover-center" inkscape:label="#hover-center">
+    <rect x="40" y="10" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="42" y="12" width="20" height="20" rx="8" ry="8" fill="#090908"/>
+    <rect x="42" y="12" width="18" height="18" rx="7" ry="7" fill="#3E3A34"/>
+    <path d="M 49 11 L 53 11 A 8 8 0 0 1 61 19 L 61 23 A 8 8 0 0 1 53 31 L 49 31 A 8 8 0 0 1 41 23 L 41 19 A 8 8 0 0 1 49 11 Z M 49 13 A 6 6 0 0 0 43 19 L 43 23 A 6 6 0 0 0 49 29 L 53 29 A 6 6 0 0 0 59 23 L 59 19 A 6 6 0 0 0 53 13 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <g transform="translate(44 14) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="pressed-center" inkscape:label="#pressed-center">
+    <rect x="70" y="10" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="73" y="13" width="18" height="18" rx="7" ry="7" fill="#24221F"/>
+    <path d="M 80 12 L 84 12 A 8 8 0 0 1 92 20 L 92 24 A 8 8 0 0 1 84 32 L 80 32 A 8 8 0 0 1 72 24 L 72 20 A 8 8 0 0 1 80 12 Z M 80 14 A 6 6 0 0 0 74 20 L 74 24 A 6 6 0 0 0 80 30 L 84 30 A 6 6 0 0 0 90 24 L 90 20 A 6 6 0 0 0 84 14 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <g transform="translate(75 15) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#F4EFE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="deactivated-center" inkscape:label="#deactivated-center">
+    <rect x="100" y="10" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="101" y="11" width="20" height="20" rx="8" ry="8" fill="#B3AA9C"/>
+    <rect x="102" y="12" width="18" height="18" rx="7" ry="7" fill="#24221F"/>
+    <g transform="translate(104 14) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#B3AA9C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="inactive-center" inkscape:label="#inactive-center">
+    <rect x="10" y="40" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="12" y="42" width="18" height="18" rx="7" ry="7" fill="#24221F"/>
+    <path d="M 19 41 L 23 41 A 8 8 0 0 1 31 49 L 31 53 A 8 8 0 0 1 23 61 L 19 61 A 8 8 0 0 1 11 53 L 11 49 A 8 8 0 0 1 19 41 Z M 19 43 A 6 6 0 0 0 13 49 L 13 53 A 6 6 0 0 0 19 59 L 23 59 A 6 6 0 0 0 29 53 L 29 49 A 6 6 0 0 0 23 43 Z" fill="#B3AA9C" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <g transform="translate(14 44) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#B3AA9C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="hover-inactive-center" inkscape:label="#hover-inactive-center">
+    <rect x="40" y="40" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="42" y="42" width="18" height="18" rx="7" ry="7" fill="#3E3A34"/>
+    <path d="M 49 41 L 53 41 A 8 8 0 0 1 61 49 L 61 53 A 8 8 0 0 1 53 61 L 49 61 A 8 8 0 0 1 41 53 L 41 49 A 8 8 0 0 1 49 41 Z M 49 43 A 6 6 0 0 0 43 49 L 43 53 A 6 6 0 0 0 49 59 L 53 59 A 6 6 0 0 0 59 53 L 59 49 A 6 6 0 0 0 53 43 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <g transform="translate(44 44) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="pressed-inactive-center" inkscape:label="#pressed-inactive-center">
+    <rect x="70" y="40" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="73" y="43" width="18" height="18" rx="7" ry="7" fill="#24221F"/>
+    <path d="M 80 42 L 84 42 A 8 8 0 0 1 92 50 L 92 54 A 8 8 0 0 1 84 62 L 80 62 A 8 8 0 0 1 72 54 L 72 50 A 8 8 0 0 1 80 42 Z M 80 44 A 6 6 0 0 0 74 50 L 74 54 A 6 6 0 0 0 80 60 L 84 60 A 6 6 0 0 0 90 54 L 90 50 A 6 6 0 0 0 84 44 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <g transform="translate(75 45) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#F4EFE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+  <g id="deactivated-inactive-center" inkscape:label="#deactivated-inactive-center">
+    <rect x="100" y="40" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="101" y="41" width="20" height="20" rx="8" ry="8" fill="#B3AA9C"/>
+    <rect x="102" y="42" width="18" height="18" rx="7" ry="7" fill="#24221F"/>
+    <g transform="translate(104 44) scale(0.583333)">
+      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#B3AA9C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
+  </g>
+</svg>

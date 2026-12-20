@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="accentColor" type="String">
+      <default>#FFE066</default>
+    </entry>
+    <entry name="compactWidth" type="Int">
+      <default>176</default>
+    </entry>
+    <entry name="enableMedia" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="enableTimer" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="enableVolumeHud" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="enablePrivacy" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="weatherCity" type="String">
+      <default></default>
+    </entry>
+    <entry name="autoReturnSeconds" type="Int">
+      <default>15</default>
+    </entry>
+  </group>
+</kcfg>

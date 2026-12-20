@@ -1,0 +1,91 @@
+@define-color window_bg_color #FBF7F0;
+@define-color window_fg_color #1C1B19;
+@define-color view_bg_color #FFFFFF;
+@define-color view_fg_color #1C1B19;
+@define-color headerbar_bg_color #FFE066;
+@define-color headerbar_fg_color #1C1B19;
+@define-color accent_bg_color #FFE066;
+@define-color accent_fg_color #1C1B19;
+
+window, dialog, .background {
+    background-color: #FBF7F0;
+    color: #1C1B19;
+    font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
+}
+
+.view, treeview.view, list, iconview, textview text {
+    background-color: #FFFFFF;
+    color: #1C1B19;
+}
+
+.sidebar, placessidebar {
+    background-color: #F5F0E6;
+    color: #1C1B19;
+    border-right: 2px solid #1C1B19;
+}
+
+headerbar, .titlebar {
+    background-color: #FFE066;
+    color: #1C1B19;
+    border-bottom: 2px solid #1C1B19;
+    box-shadow: none;
+}
+
+button {
+    background-color: #FFFFFF;
+    color: #1C1B19;
+    border: 2px solid #1C1B19;
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 #1C1B19;
+}
+
+button:hover {
+    background-color: #EFE8DC;
+}
+
+button:active, button:checked {
+    background-color: #FFE066;
+    box-shadow: none;
+}
+
+entry, searchentry {
+    background-color: #FFFFFF;
+    color: #1C1B19;
+    border: 2px solid #1C1B19;
+    border-radius: 8px;
+}
+
+entry:focus, searchentry:focus {
+    border: 2px solid #1C1B19;
+    outline: 2px solid #FFE066;
+    outline-offset: -4px;
+}
+
+row:selected, treeview.view:selected {
+    background-color: #FFF3BF;
+    color: #1C1B19;
+}
+
+modelbutton:hover, menuitem:hover {
+    background-color: #EFE8DC;
+    color: #1C1B19;
+}
+
+popover, menu, .menu {
+    background-color: #FFFFFF;
+    color: #1C1B19;
+    border: 2px solid #1C1B19;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #1C1B19;
+}
+
+scrollbar slider {
+    background-color: #8E877C;
+    border-radius: 4px;
+    min-width: 7px;
+    min-height: 7px;
+}
+
+scrollbar slider:hover {
+    background-color: #1C1B19;
+}

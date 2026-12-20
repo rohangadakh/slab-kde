@@ -1,0 +1,49 @@
+{
+  "version": "1.1.9",
+  "widgets": [
+    {
+      "id": "clock-slab",
+      "title": "Flip Clock",
+      "description": "Flip-style clock with a date card.",
+      "sizeTag": "WIDE",
+      "sizeLabel": "400\u00d7126",
+      "icon": "../icons/w-clock.svg",
+      "tint": "#FFF3BF",
+      "status": "Desktop widget",
+      "pluginId": "org.kde.slab.widget.clock"
+    },
+    {
+      "id": "quick-notes",
+      "title": "Desk Notepad",
+      "description": "Quick to-do list and notes on your desktop.",
+      "sizeTag": "TALL",
+      "sizeLabel": "256\u00d7346",
+      "icon": "../icons/w-notes.svg",
+      "tint": "#63E6BE",
+      "status": "Desktop widget",
+      "pluginId": "org.kde.slab.widget.notes"
+    },
+    {
+      "id": "vinyl-media",
+      "title": "Vinyl Player",
+      "description": "Spinning record player for your music.",
+      "sizeTag": "HERO",
+      "sizeLabel": "492\u00d7208",
+      "icon": "../icons/w-media.svg",
+      "tint": "#CFA8F5",
+      "status": "Desktop widget",
+      "pluginId": "org.kde.slab.widget.media"
+    },
+    {
+      "id": "focus-timer",
+      "title": "Stopwatch & Timer",
+      "description": "Simple stopwatch and focus timer.",
+      "sizeTag": "COMPACT",
+      "sizeLabel": "248\u00d7224",
+      "icon": "../icons/w-timer.svg",
+      "tint": "#FFC078",
+      "status": "Desktop widget",
+      "pluginId": "org.kde.slab.widget.timer"
+    }
+  ]
+}

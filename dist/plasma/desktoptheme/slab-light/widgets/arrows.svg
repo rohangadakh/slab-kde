@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="120" height="120" viewBox="0 0 120 120" shape-rendering="geometricPrecision">
+  <g id="up-arrow" inkscape:label="#up-arrow" transform="translate(8,8)">
+    <rect x="0" y="0" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 6 15 L 11 8 L 16 15" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="down-arrow" inkscape:label="#down-arrow" transform="translate(40,8)">
+    <rect x="0" y="0" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 6 8 L 11 15 L 16 8" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="left-arrow" inkscape:label="#left-arrow" transform="translate(8,40)">
+    <rect x="0" y="0" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 14 6 L 7 11 L 14 16" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="right-arrow" inkscape:label="#right-arrow" transform="translate(40,40)">
+    <rect x="0" y="0" width="22" height="22" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 8 6 L 15 11 L 8 16" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

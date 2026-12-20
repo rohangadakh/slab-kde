@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="32" height="32" viewBox="0 0 48 48">
+  <path d="M 9,9 Q 9,6 12,6 L 36,6 Q 39,6 39,9 L 39,37 Q 39,40 36,40 L 12,40 Q 9,40 9,37 Z" fill="#1C1B19" transform="translate(2,2)"/>
+  <path d="M 9,9 Q 9,6 12,6 L 36,6 Q 39,6 39,9 L 39,37 Q 39,40 36,40 L 12,40 Q 9,40 9,37 Z" fill="#FBF7F0" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="13" width="8" height="8" rx="2" ry="2" fill="#FFE066" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="13" width="8" height="8" rx="2" ry="2" fill="#FFE066" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="25" width="8" height="8" rx="2" ry="2" fill="#63E6BE" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="25" width="8" height="8" rx="2" ry="2" fill="#1C1B19"/>
+</svg>

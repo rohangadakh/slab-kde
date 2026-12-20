@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Category": "Windows and Tasks",
+    "Description": "Slab Pager wallpaper-preview virtual desktop switcher for KDE Plasma 6",
+    "Icon": "preferences-desktop-virtual",
+    "Id": "org.kde.slab.pager",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Pager",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

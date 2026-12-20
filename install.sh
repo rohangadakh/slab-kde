@@ -1,0 +1,712 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
+  echo "ERROR: Do not run install.sh with sudo or as root. Slab Light installs strictly to your user directory by default." >&2
+  exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DIST_DIR="${SCRIPT_DIR}/dist"
+EXTRAS_DIR="${SCRIPT_DIR}/extras"
+SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
+
+VERSION="1.1.9"
+SLUG="slab-light"
+SCHEME="SlabLight"
+LNF_ID="org.kde.slab-light"
+DARK_SLUG="slab-dark"
+DARK_SCHEME="SlabDark"
+DARK_LNF_ID="org.kde.slab-dark"
+DEFAULT_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
+PREFIX="$DEFAULT_PREFIX"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}"
+BACKUP_ROOT="${STATE_DIR}/slab-light/backups"
+BASELINE_DIR="${BACKUP_ROOT}/baseline"
+CUSTOM_PREFIX=0
+DRY_RUN=0
+APPLY=0
+WITH_EXTRAS=0
+NO_EXTRAS=0
+WITH_GTK_CSS=0
+WITH_SDDM=0
+NO_SDDM_THEME=0
+NO_LAYOUT=0
+NO_FONTS=0
+RESET_LAYOUT=0
+FORCE_LIVE_SESSION=0
+
+usage() {
+  cat <<EOF
+Slab Light (slab-light) v${VERSION} — Neo-Brutalism KDE Plasma 6 Installer
+Author: Rohan Gadakh | Zero-Sudo Safe User Install
+
+Usage:
+  ./install.sh [OPTIONS]
+
+Options:
+  --prefix <dir>    Install under custom XDG data prefix (default: ~/.local/share)
+  --apply           Apply Global Theme, Color Scheme, Plasma Style, Aurorae, Splash, and Layout
+  --with-extras     Also install Kate syntax theme, Kitty config, and Alacritty config
+  --no-extras       Skip Konsole profile, Fastfetch config, and terminal/editor extras
+  --with-gtk-css    Opt-in: install GTK3/GTK4 Neo-Brutalist 8px-radius bordered CSS override (creates .bak backup)
+  --no-sddm-theme   Default: skip system-wide SDDM login theme (100% zero-sudo user install)
+  --with-sddm       Explicit opt-in: install SDDM login theme to /usr/share/sddm/themes (uses sudo)
+  --no-layout       Skip applying the custom Slab top-bar and floating dock layout
+  --reset-layout    Explicitly rebuild the primary-screen top/bottom panels (removes them first)
+  --no-fonts        Skip font availability checks and tips
+  --force-live-session  Apply to the live D-Bus session even when HOME is redirected (sandbox guard override)
+  --dry-run         Print planned backups, copies, and KDE commands without modifying files
+  -h, --help        Show this help message
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --prefix)
+      if [[ $# -lt 2 || -z "${2:-}" || "${2}" == -* ]]; then
+        echo "ERROR: --prefix requires a directory argument (got: ${2:-<missing>})" >&2
+        usage >&2
+        exit 2
+      fi
+      PREFIX="$2"
+      CUSTOM_PREFIX=1
+      shift 2
+      ;;
+    --apply)
+      APPLY=1
+      shift
+      ;;
+    --with-extras)
+      WITH_EXTRAS=1
+      shift
+      ;;
+    --no-extras)
+      NO_EXTRAS=1
+      shift
+      ;;
+    --with-gtk-css)
+      WITH_GTK_CSS=1
+      shift
+      ;;
+    --no-sddm-theme)
+      NO_SDDM_THEME=1
+      shift
+      ;;
+    --with-sddm)
+      WITH_SDDM=1
+      shift
+      ;;
+    --no-layout)
+      NO_LAYOUT=1
+      shift
+      ;;
+    --reset-layout)
+      RESET_LAYOUT=1
+      shift
+      ;;
+    --no-fonts)
+      NO_FONTS=1
+      shift
+      ;;
+    --force-live-session)
+      FORCE_LIVE_SESSION=1
+      shift
+      ;;
+    --dry-run)
+      DRY_RUN=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "ERROR: Unknown option: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [[ "$WITH_EXTRAS" -eq 1 && "$NO_EXTRAS" -eq 1 ]]; then
+  echo "ERROR: --with-extras and --no-extras are mutually exclusive." >&2
+  usage >&2
+  exit 2
+fi
+if [[ "$WITH_SDDM" -eq 1 && "$NO_SDDM_THEME" -eq 1 ]]; then
+  echo "ERROR: --with-sddm and --no-sddm-theme are mutually exclusive." >&2
+  usage >&2
+  exit 2
+fi
+if [[ "$NO_SDDM_THEME" -eq 1 ]]; then
+  WITH_SDDM=0
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 1 ]]; then
+  CONFIG_DIR="${PREFIX}/.config"
+fi
+
+IS_SANDBOX_HOME=0
+if [[ "$FORCE_LIVE_SESSION" -eq 0 ]]; then
+  REAL_HOME="$(getent passwd "$(id -un)" 2>/dev/null | cut -d: -f6 || true)"
+  if [[ -n "$REAL_HOME" && "$HOME" != "$REAL_HOME" ]]; then
+    IS_SANDBOX_HOME=1
+  fi
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
+  if [[ "${KDE_SESSION_VERSION:-}" == "5" ]]; then
+    echo "ERROR: Slab KDE requires KDE Plasma 6.2+ (Qt 6.7+). Detected Plasma 5 or missing Plasma 6 tools — aborting safely without modifying your system." >&2
+    exit 1
+  fi
+  if [[ "$DRY_RUN" -eq 0 ]] && ! command -v kwriteconfig6 >/dev/null 2>&1 && ! command -v kpackagetool6 >/dev/null 2>&1; then
+    if command -v kwriteconfig5 >/dev/null 2>&1 || command -v plasmashell >/dev/null 2>&1; then
+      echo "ERROR: Slab KDE requires KDE Plasma 6.2+ (Qt 6.7+). Detected Plasma 5 or missing Plasma 6 tools — aborting safely without modifying your system." >&2
+      exit 1
+    fi
+  fi
+fi
+
+run_cmd() {
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] $*"
+  else
+    "$@"
+  fi
+}
+
+copy_tree() {
+  local src="$1"
+  local dst="$2"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] install tree: $src -> $dst"
+    return 0
+  fi
+  rm -rf "$dst"
+  mkdir -p "$(dirname "$dst")"
+  cp -a "$src" "$dst"
+}
+
+copy_file() {
+  local src="$1"
+  local dst="$2"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] install file: $src -> $dst"
+    return 0
+  fi
+  mkdir -p "$(dirname "$dst")"
+  cp -f "$src" "$dst"
+}
+
+preflight() {
+  local missing=()
+  local req
+  local required=(
+    "${DIST_DIR}/plasma/look-and-feel/${LNF_ID}"
+    "${DIST_DIR}/plasma/look-and-feel/${DARK_LNF_ID}"
+    "${DIST_DIR}/plasma/desktoptheme/${SLUG}"
+    "${DIST_DIR}/plasma/desktoptheme/${DARK_SLUG}"
+    "${DIST_DIR}/aurorae/themes/${SLUG}"
+    "${DIST_DIR}/aurorae/themes/${DARK_SLUG}"
+    "${DIST_DIR}/icons/slab-icons-light"
+    "${DIST_DIR}/icons/slab-icons-dark"
+    "${DIST_DIR}/icons/slab-cursors-light"
+    "${DIST_DIR}/kwin/tabbox/${SLUG}"
+    "${DIST_DIR}/kwin/scripts/slab-krunner-pos"
+    "${DIST_DIR}/kwin/scripts/slab-window-gaps"
+    "${DIST_DIR}/color-schemes/${SCHEME}.colors"
+    "${DIST_DIR}/color-schemes/${DARK_SCHEME}.colors"
+    "${DIST_DIR}/konsole/${SCHEME}.colorscheme"
+    "${DIST_DIR}/konsole/${DARK_SCHEME}.colorscheme"
+    "${DIST_DIR}/wallpapers/${SCHEME}"
+    "${DIST_DIR}/wallpapers/${DARK_SCHEME}"
+    "${DIST_DIR}/Kvantum/${SCHEME}"
+    "${DIST_DIR}/Kvantum/${DARK_SCHEME}"
+    "${DIST_DIR}/plasmoids/org.kde.slab.island"
+    "${DIST_DIR}/plasmoids/org.kde.slab.deck"
+    "${DIST_DIR}/plasmoids/org.kde.slab.pager"
+    "${DIST_DIR}/plasmoids/org.kde.slab.hub"
+    "${DIST_DIR}/plasmoids/org.kde.slab.widget.clock"
+    "${DIST_DIR}/plasmoids/org.kde.slab.widget.notes"
+    "${DIST_DIR}/plasmoids/org.kde.slab.widget.media"
+    "${DIST_DIR}/plasmoids/org.kde.slab.widget.timer"
+  )
+  if [[ "$NO_EXTRAS" -eq 0 ]]; then
+    required+=("${EXTRAS_DIR}/konsole/${SCHEME}.profile" "${EXTRAS_DIR}/fastfetch/${SLUG}.jsonc" "${EXTRAS_DIR}/konsole/${DARK_SCHEME}.profile" "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc")
+  fi
+  if [[ "$WITH_EXTRAS" -eq 1 ]]; then
+    required+=("${EXTRAS_DIR}/kate/${SLUG}.theme" "${EXTRAS_DIR}/kitty/${SLUG}.conf" "${EXTRAS_DIR}/alacritty/${SLUG}.toml" "${EXTRAS_DIR}/kate/${DARK_SLUG}.theme" "${EXTRAS_DIR}/kitty/${DARK_SLUG}.conf" "${EXTRAS_DIR}/alacritty/${DARK_SLUG}.toml")
+  fi
+  if [[ "$WITH_GTK_CSS" -eq 1 ]]; then
+    required+=("${EXTRAS_DIR}/gtk/${SLUG}-override.css" "${EXTRAS_DIR}/gtk/${DARK_SLUG}-override.css")
+  fi
+  if [[ "$APPLY" -eq 1 && "$NO_LAYOUT" -eq 0 ]]; then
+    required+=("${SCRIPTS_DIR}/setup_slab_layout.sh")
+  fi
+  if [[ "$WITH_SDDM" -eq 1 ]]; then
+    required+=("${DIST_DIR}/sddm/${SLUG}" "${DIST_DIR}/sddm/${DARK_SLUG}")
+  fi
+  for req in "${required[@]}"; do
+    if [[ ! -e "$req" ]]; then
+      missing+=("$req")
+    fi
+  done
+  if [[ ${#missing[@]} -gt 0 ]]; then
+    echo "ERROR: Slab Light source tree is incomplete; nothing was installed." >&2
+    echo "       Run python3 scripts/build_all.py first, then retry." >&2
+    for req in "${missing[@]}"; do
+      echo "  missing: $req" >&2
+    done
+    exit 1
+  fi
+}
+
+check_fonts() {
+  if [[ "$NO_FONTS" -eq 1 ]]; then
+    return 0
+  fi
+  if ! command -v fc-list >/dev/null 2>&1; then
+    return 0
+  fi
+  local missing=()
+  local fam
+  for fam in "Plus Jakarta Sans" "JetBrains Mono"; do
+    if ! fc-list : family 2>/dev/null | grep -qiF "$fam"; then
+      missing+=("$fam")
+    fi
+  done
+  if [[ ${#missing[@]} -gt 0 ]]; then
+    echo "Font check: missing fonts used by Slab Light: ${missing[*]}"
+    echo "  Bundled fonts live in ${PREFIX}/fonts/${SLUG}; run fc-cache -f ${PREFIX}/fonts if they are not detected."
+    echo "  Tip (Fedora): sudo dnf install jetbrains-mono-fonts"
+    echo "  Tip (Arch):   sudo pacman -S ttf-jetbrains-mono"
+    echo "  Tip (Ubuntu): sudo apt install fonts-jetbrains-mono"
+  else
+    echo "Font check: Plus Jakarta Sans and JetBrains Mono detected."
+  fi
+}
+
+backup_into() {
+  local target="$1"
+  local origin="$2"
+  local ts="$3"
+  local backed_list=()
+  local rel src dst
+  mkdir -p "$target"
+  for rel in "${BACKUP_FILES[@]}"; do
+    src="${CONFIG_DIR}/${rel}"
+    if [[ -f "$src" ]]; then
+      dst="${target}/${rel}"
+      mkdir -p "$(dirname "$dst")"
+      cp -a "$src" "$dst"
+      backed_list+=("$rel")
+    fi
+  done
+  python3 - "$target" "$ts" "$origin" "$VERSION" "${backed_list[@]}" <<'PY'
+import json, sys
+from pathlib import Path
+
+bdir = Path(sys.argv[1])
+ts = sys.argv[2]
+origin = sys.argv[3]
+version = sys.argv[4]
+items = sys.argv[5:]
+payload = {
+    "timestamp": ts,
+    "version": version,
+    "origin": origin,
+    "files": items,
+}
+(bdir / "manifest.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+PY
+}
+
+create_backup() {
+  local ts backup_dir origin
+  ts="$(date +%Y%m%d-%H%M%S)"
+  backup_dir="${BACKUP_ROOT}/${ts}"
+  local n=0
+  while [[ -e "$backup_dir" ]]; do
+    n=$((n + 1))
+    backup_dir="${BACKUP_ROOT}/${ts}-${n}"
+  done
+  origin="reinstall"
+  if [[ ! -f "${BASELINE_DIR}/manifest.json" ]]; then
+    origin="pre-slab"
+  fi
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] create ${origin} backup snapshot at ${backup_dir}/ with manifest.json"
+    if [[ ! -f "${BASELINE_DIR}/manifest.json" ]]; then
+      echo "[dry-run] write immutable pre-Slab baseline at ${BASELINE_DIR}/ (once only)"
+    fi
+    return 0
+  fi
+  if [[ ! -f "${BASELINE_DIR}/manifest.json" ]]; then
+    backup_into "$BASELINE_DIR" "pre-slab" "$ts"
+  fi
+  backup_into "$backup_dir" "$origin" "$ts"
+  echo "Saved ${origin} config backup snapshot to ${backup_dir}"
+  if [[ -f "${BASELINE_DIR}/manifest.json" ]]; then
+    echo "Immutable pre-Slab baseline: ${BASELINE_DIR}"
+  fi
+}
+
+BACKUP_FILES=(
+  "kdeglobals"
+  "kwinrc"
+  "kglobalshortcutsrc"
+  "plasmarc"
+  "plasmashellrc"
+  "plasma-org.kde.plasma.desktop-appletsrc"
+  "ksplashrc"
+  "kscreenlockerrc"
+  "Kvantum/kvantum.kvconfig"
+  "konsolerc"
+  "fastfetch/config.jsonc"
+  "kcminputrc"
+  "krunnerrc"
+  "plasmanotifyrc"
+  "plasmaparc"
+  "gtk-3.0/gtk.css"
+  "gtk-4.0/gtk.css"
+)
+
+preflight
+
+echo "Installing Slab Light (${SLUG}) v${VERSION} to ${PREFIX} ..."
+
+if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
+  create_backup
+fi
+
+copy_tree "${DIST_DIR}/plasma/look-and-feel/${LNF_ID}" "${PREFIX}/plasma/look-and-feel/${LNF_ID}"
+if [[ -d "${DIST_DIR}/plasma/look-and-feel/${DARK_LNF_ID}" ]]; then
+  copy_tree "${DIST_DIR}/plasma/look-and-feel/${DARK_LNF_ID}" "${PREFIX}/plasma/look-and-feel/${DARK_LNF_ID}"
+fi
+copy_file "${DIST_DIR}/color-schemes/${SCHEME}.colors" "${PREFIX}/color-schemes/${SCHEME}.colors"
+if [[ -f "${DIST_DIR}/color-schemes/${DARK_SCHEME}.colors" ]]; then
+  copy_file "${DIST_DIR}/color-schemes/${DARK_SCHEME}.colors" "${PREFIX}/color-schemes/${DARK_SCHEME}.colors"
+fi
+copy_tree "${DIST_DIR}/plasma/desktoptheme/${SLUG}" "${PREFIX}/plasma/desktoptheme/${SLUG}"
+if [[ -d "${DIST_DIR}/plasma/desktoptheme/${DARK_SLUG}" ]]; then
+  copy_tree "${DIST_DIR}/plasma/desktoptheme/${DARK_SLUG}" "${PREFIX}/plasma/desktoptheme/${DARK_SLUG}"
+fi
+copy_tree "${DIST_DIR}/aurorae/themes/${SLUG}" "${PREFIX}/aurorae/themes/${SLUG}"
+if [[ -d "${DIST_DIR}/aurorae/themes/${DARK_SLUG}" ]]; then
+  copy_tree "${DIST_DIR}/aurorae/themes/${DARK_SLUG}" "${PREFIX}/aurorae/themes/${DARK_SLUG}"
+fi
+copy_tree "${DIST_DIR}/icons/slab-icons-light" "${PREFIX}/icons/slab-icons-light"
+if [[ -d "${DIST_DIR}/icons/slab-icons-dark" ]]; then
+  copy_tree "${DIST_DIR}/icons/slab-icons-dark" "${PREFIX}/icons/slab-icons-dark"
+fi
+copy_tree "${DIST_DIR}/icons/slab-cursors-light" "${PREFIX}/icons/slab-cursors-light"
+copy_tree "${DIST_DIR}/kwin/tabbox/${SLUG}" "${PREFIX}/kwin/tabbox/${SLUG}"
+copy_tree "${DIST_DIR}/kwin/scripts/slab-krunner-pos" "${PREFIX}/kwin/scripts/slab-krunner-pos"
+copy_tree "${DIST_DIR}/kwin/scripts/slab-window-gaps" "${PREFIX}/kwin/scripts/slab-window-gaps"
+copy_file "${DIST_DIR}/konsole/${SCHEME}.colorscheme" "${PREFIX}/konsole/${SCHEME}.colorscheme"
+if [[ -f "${DIST_DIR}/konsole/${DARK_SCHEME}.colorscheme" ]]; then
+  copy_file "${DIST_DIR}/konsole/${DARK_SCHEME}.colorscheme" "${PREFIX}/konsole/${DARK_SCHEME}.colorscheme"
+fi
+copy_tree "${DIST_DIR}/wallpapers/${SCHEME}" "${PREFIX}/wallpapers/${SCHEME}"
+if [[ -d "${DIST_DIR}/wallpapers/${DARK_SCHEME}" ]]; then
+  copy_tree "${DIST_DIR}/wallpapers/${DARK_SCHEME}" "${PREFIX}/wallpapers/${DARK_SCHEME}"
+fi
+rm -rf "${PREFIX}/wallpapers/${DARK_SLUG}" 2>/dev/null || true
+copy_tree "${DIST_DIR}/Kvantum/${SCHEME}" "${CONFIG_DIR}/Kvantum/${SCHEME}"
+if [[ -d "${DIST_DIR}/Kvantum/${DARK_SCHEME}" ]]; then
+  copy_tree "${DIST_DIR}/Kvantum/${DARK_SCHEME}" "${CONFIG_DIR}/Kvantum/${DARK_SCHEME}"
+fi
+if [[ -f "${SCRIPTS_DIR}/slab_theme_mode.py" ]]; then
+  copy_file "${SCRIPTS_DIR}/slab_theme_mode.py" "${PREFIX}/slab-light/scripts/slab_theme_mode.py"
+fi
+if [[ -f "${EXTRAS_DIR}/gtk/${DARK_SLUG}-override.css" ]]; then
+  copy_file "${EXTRAS_DIR}/gtk/${DARK_SLUG}-override.css" "${PREFIX}/slab-light/gtk/${DARK_SLUG}-override.css"
+fi
+if [[ -f "${EXTRAS_DIR}/gtk/${SLUG}-override.css" ]]; then
+  copy_file "${EXTRAS_DIR}/gtk/${SLUG}-override.css" "${PREFIX}/slab-light/gtk/${SLUG}-override.css"
+fi
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.island" "${PREFIX}/plasma/plasmoids/org.kde.slab.island"
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.deck" "${PREFIX}/plasma/plasmoids/org.kde.slab.deck"
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.pager" "${PREFIX}/plasma/plasmoids/org.kde.slab.pager"
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.hub" "${PREFIX}/plasma/plasmoids/org.kde.slab.hub"
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.widget.clock" "${PREFIX}/plasma/plasmoids/org.kde.slab.widget.clock"
+rm -rf "${PREFIX}/plasma/plasmoids/org.kde.slab.widget.weather" 2>/dev/null || true
+if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
+  rm -rf "${HOME}/.local/share/plasma/plasmoids/org.kde.slab.widget.weather" 2>/dev/null || true
+fi
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.widget.notes" "${PREFIX}/plasma/plasmoids/org.kde.slab.widget.notes"
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.widget.media" "${PREFIX}/plasma/plasmoids/org.kde.slab.widget.media"
+copy_tree "${DIST_DIR}/plasmoids/org.kde.slab.widget.timer" "${PREFIX}/plasma/plasmoids/org.kde.slab.widget.timer"
+rm -rf "${PREFIX}/plasma/plasmoids/org.kde.slab.widget.sticker" 2>/dev/null || true
+if [[ -f "${SCRIPTS_DIR}/slab_widgets_mgr.py" ]]; then
+  copy_file "${SCRIPTS_DIR}/slab_widgets_mgr.py" "${PREFIX}/slab-light/scripts/slab_widgets_mgr.py"
+fi
+rm -rf "${PREFIX}/slab-light/sticker-venv" 2>/dev/null || true
+if [[ -f "${SCRIPTS_DIR}/slab_timer_state.py" ]]; then
+  copy_file "${SCRIPTS_DIR}/slab_timer_state.py" "${PREFIX}/slab-light/scripts/slab_timer_state.py"
+fi
+
+if [[ -d "${DIST_DIR}/fonts" ]]; then
+  copy_tree "${DIST_DIR}/fonts" "${PREFIX}/fonts/${SLUG}"
+  if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]] && command -v fc-cache >/dev/null 2>&1; then
+    run_cmd fc-cache -f "${PREFIX}/fonts" || true
+  fi
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
+  check_fonts
+fi
+
+if [[ "$NO_EXTRAS" -eq 0 ]]; then
+  copy_file "${EXTRAS_DIR}/konsole/${SCHEME}.profile" "${PREFIX}/konsole/${SCHEME}.profile"
+  if [[ -f "${EXTRAS_DIR}/konsole/${DARK_SCHEME}.profile" ]]; then
+    copy_file "${EXTRAS_DIR}/konsole/${DARK_SCHEME}.profile" "${PREFIX}/konsole/${DARK_SCHEME}.profile"
+  fi
+  if [[ -f "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc" ]]; then
+    copy_file "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc" "${CONFIG_DIR}/fastfetch/${DARK_SLUG}.jsonc"
+  fi
+  copy_file "${EXTRAS_DIR}/fastfetch/${SLUG}.jsonc" "${CONFIG_DIR}/fastfetch/${SLUG}.jsonc"
+  if [[ "$WITH_EXTRAS" -eq 1 ]]; then
+    copy_file "${EXTRAS_DIR}/kate/${SLUG}.theme" "${PREFIX}/org.kde.syntax-highlighting/themes/${SLUG}.theme"
+    copy_file "${EXTRAS_DIR}/kate/${DARK_SLUG}.theme" "${PREFIX}/org.kde.syntax-highlighting/themes/${DARK_SLUG}.theme"
+    copy_file "${EXTRAS_DIR}/kitty/${SLUG}.conf" "${CONFIG_DIR}/kitty/themes/${SLUG}.conf"
+    copy_file "${EXTRAS_DIR}/kitty/${DARK_SLUG}.conf" "${CONFIG_DIR}/kitty/themes/${DARK_SLUG}.conf"
+    copy_file "${EXTRAS_DIR}/alacritty/${SLUG}.toml" "${CONFIG_DIR}/alacritty/themes/${SLUG}.toml"
+    copy_file "${EXTRAS_DIR}/alacritty/${DARK_SLUG}.toml" "${CONFIG_DIR}/alacritty/themes/${DARK_SLUG}.toml"
+  fi
+fi
+
+if [[ "$WITH_GTK_CSS" -eq 1 ]]; then
+  ts_gtk="$(date +%Y%m%d%H%M%S)"
+  for gtk_ver in gtk-3.0 gtk-4.0; do
+    gtk_dir="${CONFIG_DIR}/${gtk_ver}"
+    override_dst="${gtk_dir}/${SLUG}-override.css"
+    gtk_css="${gtk_dir}/gtk.css"
+    import_line="@import url(\"${SLUG}-override.css\");"
+    copy_file "${EXTRAS_DIR}/gtk/${SLUG}-override.css" "$override_dst"
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+      echo "[dry-run] backup (if present) and link $override_dst in $gtk_css"
+    else
+      mkdir -p "$gtk_dir"
+      if [[ -f "$gtk_css" ]]; then
+        cp -a "$gtk_css" "${gtk_css}.bak.${ts_gtk}"
+      fi
+      if [[ ! -f "$gtk_css" ]] || ! grep -Fq "$import_line" "$gtk_css"; then
+        {
+          echo "/* BEGIN SLAB LIGHT OVERRIDE */"
+          echo "$import_line"
+          echo "/* END SLAB LIGHT OVERRIDE */"
+        } >> "$gtk_css"
+      fi
+    fi
+  done
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
+  CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] rm -rf ${CACHE_DIR}/plasma_theme_${SLUG}* ${CACHE_DIR}/plasma_theme_${DARK_SLUG}* ${CACHE_DIR}/plasma-svgelements*"
+  else
+    rm -rf "${CACHE_DIR}/plasma_theme_${SLUG}"* "${CACHE_DIR}/plasma_theme_${DARK_SLUG}"* "${CACHE_DIR}/plasma-svgelements"* 2>/dev/null || true
+  fi
+fi
+
+if [[ "$APPLY" -eq 1 && "$IS_SANDBOX_HOME" -eq 1 ]]; then
+  echo "WARNING: Detected sandboxed HOME; skipping live D-Bus session apply to protect host desktop."
+  APPLY=0
+fi
+
+if [[ "$APPLY" -eq 1 ]]; then
+  if [[ "$CUSTOM_PREFIX" -eq 1 ]]; then
+    echo "WARNING: Detected sandboxed HOME; skipping live D-Bus session apply to protect host desktop."
+  else
+    echo "Applying Slab Light to current KDE Plasma 6 session..."
+    if command -v kpackagetool6 >/dev/null 2>&1; then
+      for pid in org.kde.slab.island org.kde.slab.deck org.kde.slab.pager org.kde.slab.hub org.kde.slab.widget.clock org.kde.slab.widget.notes org.kde.slab.widget.media org.kde.slab.widget.timer; do
+        if [[ "$DRY_RUN" -eq 1 ]]; then
+          echo "[dry-run] kpackagetool6 -t Plasma/Applet -u ${DIST_DIR}/plasmoids/${pid}"
+        else
+          kpackagetool6 -t Plasma/Applet -u "${DIST_DIR}/plasmoids/${pid}" >/dev/null 2>&1 \
+            || kpackagetool6 -t Plasma/Applet -i "${DIST_DIR}/plasmoids/${pid}" >/dev/null 2>&1 \
+            || echo "WARNING: kpackagetool6 could not register ${pid}" >&2
+        fi
+      done
+    fi
+    command -v gtk-update-icon-cache >/dev/null 2>&1 && run_cmd gtk-update-icon-cache -f -t "${PREFIX}/icons/slab-icons-light" || true
+    command -v gtk-update-icon-cache >/dev/null 2>&1 && run_cmd gtk-update-icon-cache -f -t "${PREFIX}/icons/slab-icons-dark" || true
+    command -v gtk-update-icon-cache >/dev/null 2>&1 && run_cmd gtk-update-icon-cache -f -t "${PREFIX}/icons/slab-cursors-light" || true
+    command -v plasma-apply-colorscheme >/dev/null 2>&1 && run_cmd plasma-apply-colorscheme "${SCHEME}" || true
+    command -v plasma-apply-desktoptheme >/dev/null 2>&1 && run_cmd plasma-apply-desktoptheme "${SLUG}" || true
+    CURRENT_SLAB_WALL="$(python3 - "${CONFIG_DIR}/plasma-org.kde.plasma.desktop-appletsrc" "${PREFIX}/wallpapers/${SCHEME}" <<'PY'
+import configparser
+import sys
+from pathlib import Path
+cfg_path = Path(sys.argv[1])
+root = Path(sys.argv[2]).resolve()
+if cfg_path.is_file():
+    cfg = configparser.RawConfigParser(strict=False, interpolation=None)
+    cfg.optionxform = str
+    cfg.read(cfg_path, encoding="utf-8")
+    for section in cfg.sections():
+        normalized = section if section.endswith("]") else section + "]"
+        if not normalized.endswith("[Wallpaper][org.kde.image][General]"):
+            continue
+        image = (cfg.get(section, "Image", fallback="") or "").strip()
+        if image.startswith("file://"):
+            image = image[7:]
+        if not image:
+            continue
+        try:
+            resolved = Path(image).resolve()
+        except OSError:
+            continue
+        if resolved.parent == root and resolved.is_file():
+            print(str(resolved))
+            break
+PY
+)"
+    if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+      if [[ -n "${CURRENT_SLAB_WALL}" ]]; then
+        run_cmd plasma-apply-wallpaperimage "${CURRENT_SLAB_WALL}" || true
+      else
+        run_cmd plasma-apply-wallpaperimage "${PREFIX}/wallpapers/${SCHEME}/slab-light-editorial-4k.png" || true
+      fi
+    fi
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage "${LNF_ID}" || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file ksplashrc --group KSplash --key Theme "${LNF_ID}" || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group Icons --key Theme slab-icons-light || true
+    command -v plasma-apply-cursortheme >/dev/null 2>&1 && run_cmd plasma-apply-cursortheme slab-cursors-light || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "${SLUG}" || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kwinrc --group Plugins --key slab-krunner-posEnabled true || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kwinrc --group Plugins --key slab-window-gapsEnabled true || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition TopRight || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key ShowPopupTimeout false || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupTimeout 5000 || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key LowPriorityPopups false || true
+
+    if [[ "$NO_EXTRAS" -eq 0 ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
+      run_cmd kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "${SCHEME}.profile" || true
+      run_cmd kwriteconfig6 --file konsolerc --group TabBar --key TabBarPosition Top || true
+      run_cmd kwriteconfig6 --file konsolerc --group TabBar --key TabBarVisibility ShowTabBarWhenNeeded || true
+      run_cmd kwriteconfig6 --file konsolerc --group TabBar --key ExpandTabWidth false || true
+      run_cmd kwriteconfig6 --file konsolerc --group TabBar --key CloseTabButton OnEachTab || true
+    fi
+
+    if [[ -x "/usr/libexec/plasma-apply-aurorae" ]]; then
+      run_cmd /usr/libexec/plasma-apply-aurorae "__aurorae__svg__${SLUG}" || true
+    elif command -v kwriteconfig6 >/dev/null 2>&1; then
+      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae.v2
+      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${SLUG}"
+    fi
+
+    if command -v kvantummanager >/dev/null 2>&1; then
+      run_cmd kvantummanager --set "${SCHEME}" || true
+      command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum || true
+    fi
+
+    if [[ "$NO_LAYOUT" -eq 0 && -f "${SCRIPTS_DIR}/setup_slab_layout.sh" ]]; then
+      if [[ "$RESET_LAYOUT" -eq 1 ]]; then
+        run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh" --reset-layout
+      else
+        run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh"
+      fi
+    fi
+
+    if command -v kwriteconfig6 >/dev/null 2>&1; then
+      run_cmd kwriteconfig6 --file kwinrc --group Plugins --key slidingpopupsEnabled true
+      run_cmd kwriteconfig6 --file kwinrc --group Plugins --key fadingpopupsEnabled --delete
+      run_cmd kwriteconfig6 --file kwinrc --group Effect-slidingpopups --key SlideInTime 180
+      run_cmd kwriteconfig6 --file kwinrc --group Effect-slidingpopups --key SlideOutTime 140
+    fi
+
+    if command -v qdbus6 >/dev/null 2>&1; then
+      run_cmd qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups || true
+      run_cmd qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups || true
+      run_cmd qdbus6 org.kde.KWin /KWin reconfigure || true
+    elif command -v qdbus-qt6 >/dev/null 2>&1; then
+      run_cmd qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups || true
+      run_cmd qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups || true
+      run_cmd qdbus-qt6 org.kde.KWin /KWin reconfigure || true
+    fi
+  fi
+fi
+
+if [[ "$WITH_SDDM" -eq 1 ]]; then
+  echo "Installing opt-in SDDM login theme..."
+  SDDM_BIN="$(command -v sddm || true)"
+  SDDM_QT6=0
+  if command -v sddm-greeter-qt6 >/dev/null 2>&1; then
+    SDDM_QT6=1
+  elif [[ -n "$SDDM_BIN" ]]; then
+    if sddm --version 2>/dev/null | grep -qiE 'qt[[:space:]]*6|qt6'; then
+      SDDM_QT6=1
+    elif ldd "$SDDM_BIN" 2>/dev/null | grep -q 'Qt6'; then
+      SDDM_QT6=1
+    fi
+  fi
+  SDDM_TARGET_RO="$(python3 -c 'import os; p="/usr/share/sddm/themes" if os.path.exists("/usr/share/sddm/themes") else "/usr"; print(1 if (os.statvfs(p).f_flag & os.ST_RDONLY) else 0)' 2>/dev/null || echo 0)"
+  if [[ "$SDDM_TARGET_RO" -eq 1 ]]; then
+    echo "WARNING: /usr is mounted read-only (immutable distro such as Kinoite/Bazzite/SteamOS); skipping system-wide SDDM theme install." >&2
+  elif [[ -z "$SDDM_BIN" ]]; then
+    echo "WARNING: SDDM is not installed (GDM/LightDM?); skipping SDDM theme install." >&2
+  elif [[ "$SDDM_QT6" -ne 1 ]]; then
+    echo "WARNING: SDDM appears to be Qt5-only; skipping SDDM theme install to avoid breaking login." >&2
+  elif [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] sudo install -d -m 0755 /usr/share/sddm/themes /etc/sddm.conf.d"
+    echo "[dry-run] backup /etc/sddm.conf.d/slab-light.conf if present"
+    echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG}"
+    echo "[dry-run] sudo cp -r --no-preserve=mode,ownership ${DIST_DIR}/sddm/${SLUG} /usr/share/sddm/themes/${SLUG}"
+    echo "[dry-run] sudo chown -R root:root /usr/share/sddm/themes/${SLUG} && chmod dirs 0755 files 0644"
+    echo "[dry-run] sudo cp -r ${DIST_DIR}/sddm/${DARK_SLUG} /usr/share/sddm/themes/${DARK_SLUG} with 0755/0644 modes"
+    echo "[dry-run] write /etc/sddm.conf.d/slab-light.conf ([Theme] Current=${SLUG}) with mode 0644"
+  else
+    sudo install -d -m 0755 /usr/share/sddm/themes /etc/sddm.conf.d
+    if sudo test -f /etc/sddm.conf.d/slab-light.conf; then
+      SDDM_BAK="/etc/sddm.conf.d/slab-light.conf.bak.$(date +%Y%m%d%H%M%S)"
+      sudo cp -p /etc/sddm.conf.d/slab-light.conf "$SDDM_BAK"
+      sudo chmod 0644 "$SDDM_BAK"
+      echo "Backed up existing SDDM config to $SDDM_BAK"
+    fi
+    sudo rm -rf "/usr/share/sddm/themes/${SLUG}"
+    sudo cp -r --no-preserve=mode,ownership "${DIST_DIR}/sddm/${SLUG}" "/usr/share/sddm/themes/${SLUG}"
+    sudo chown -R root:root "/usr/share/sddm/themes/${SLUG}"
+    sudo find "/usr/share/sddm/themes/${SLUG}" -type d -exec chmod 0755 {} +
+    sudo find "/usr/share/sddm/themes/${SLUG}" -type f -exec chmod 0644 {} +
+    if [[ -d "${DIST_DIR}/sddm/${DARK_SLUG}" ]]; then
+      sudo rm -rf "/usr/share/sddm/themes/${DARK_SLUG}"
+      sudo cp -r --no-preserve=mode,ownership "${DIST_DIR}/sddm/${DARK_SLUG}" "/usr/share/sddm/themes/${DARK_SLUG}"
+      sudo chown -R root:root "/usr/share/sddm/themes/${DARK_SLUG}"
+      sudo find "/usr/share/sddm/themes/${DARK_SLUG}" -type d -exec chmod 0755 {} +
+      sudo find "/usr/share/sddm/themes/${DARK_SLUG}" -type f -exec chmod 0644 {} +
+    fi
+    SDDM_CONF_TMP="$(mktemp)"
+    printf "[Theme]\nCurrent=%s\n" "${SLUG}" > "$SDDM_CONF_TMP"
+    sudo install -m 0644 "$SDDM_CONF_TMP" /etc/sddm.conf.d/slab-light.conf
+    rm -f "$SDDM_CONF_TMP"
+    echo "SDDM theme installed with root:root 0755/0644 permissions."
+  fi
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]] && command -v systemctl >/dev/null 2>&1; then
+  for _slu in $(systemctl --user list-units 'app-plasmashell@*.service' --no-legend --plain 2>/dev/null | awk '{print $1}'); do systemctl --user restart "$_slu" >/dev/null 2>&1 || true; done
+  systemctl --user restart plasma-plasmashell.service >/dev/null 2>&1 || true
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]] && command -v kbuildsycoca6 >/dev/null 2>&1; then
+  kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+fi
+
+cat <<EOF
+
+Slab Light (${SLUG}) v${VERSION} installation complete!
+Extras:
+  - Fastfetch: fastfetch --config ${CONFIG_DIR}/fastfetch/${SLUG}.jsonc
+  - Konsole:   Select profile "Slab Light" (${PREFIX}/konsole/${SCHEME}.profile)
+  - Chrome:    chrome://extensions -> Developer Mode -> Load unpacked -> extras/chrome-${SLUG}
+Layout:
+  - Default: preserve existing panels and pinned dock launchers.
+  - Clean rebuild: ./install.sh --apply --reset-layout
+EOF

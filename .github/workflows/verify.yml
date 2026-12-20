@@ -1,0 +1,83 @@
+name: Verify Slab Light Theme
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-verify-package:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: Install Fedora runtime and test packages
+        run: |
+          dnf -y install shadow-utils git bash coreutils findutils diffutils tar zip gawk python3 python3-pillow python3-lxml python3-pyyaml python3-pyside6 kvantum kf6-kirigami plasma-workspace plasma-workspace-wallpapers layer-shell-qt plasma5support qt6-qtdeclarative kf6-bluez-qt kf6-networkmanager-qt plasma-nm kwin google-noto-sans-fonts source-foundry-hack-fonts
+          dnf -y clean all
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Mark workspace safe for Git inside container
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse --is-inside-work-tree
+
+      - name: Compile all deliverables deterministically from tokens.json (offline, no .tools/)
+        run: python3 scripts/build_all.py
+
+      - name: Assert zero uncommitted text drift in dist/ and extras/
+        run: git -c core.fileMode=false diff --exit-code HEAD -- dist/ extras/ ':(exclude)*.png' ':(exclude)*.jpg' ':(exclude)*.jpeg'
+
+      - name: Render 100/125/150/200 percent previews and seam composites
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python3 scripts/render_preview.py
+
+      - name: Build local release archives
+        run: bash scripts/package_release.sh
+
+      - name: Run full verification gate and pixel-seam check
+        run: |
+          id -u ci >/dev/null 2>&1 || useradd -m -s /bin/bash ci
+          rm -rf /tmp/slab-kde-sandbox /tmp/ci-runtime
+          mkdir -p /home/ci/.cache /home/ci/.config /home/ci/.local/share /home/ci/.local/state /tmp/ci-runtime
+          chown -R ci:ci "$GITHUB_WORKSPACE" /home/ci /tmp/ci-runtime
+          chmod 700 /tmp/ci-runtime
+          runuser -u ci -- env HOME=/home/ci XDG_RUNTIME_DIR=/tmp/ci-runtime git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          runuser -u ci -- env -u XDG_CACHE_HOME -u XDG_CONFIG_HOME -u XDG_DATA_HOME -u XDG_STATE_HOME HOME=/home/ci XDG_RUNTIME_DIR=/tmp/ci-runtime QT_QPA_PLATFORM=offscreen python3 scripts/verify_all.py --check-rendered-seams --print-wcag
+
+      - name: Clean-prefix smoke install and uninstall
+        run: |
+          rm -rf /tmp/slab-ci-prefix
+          mkdir -p /tmp/slab-ci-prefix
+          chown -R ci:ci /tmp/slab-ci-prefix
+          runuser -u ci -- env -u XDG_CACHE_HOME -u XDG_CONFIG_HOME -u XDG_DATA_HOME -u XDG_STATE_HOME HOME=/home/ci bash install.sh --prefix /tmp/slab-ci-prefix --no-fonts
+          runuser -u ci -- env -u XDG_CACHE_HOME -u XDG_CONFIG_HOME -u XDG_DATA_HOME -u XDG_STATE_HOME HOME=/home/ci bash uninstall.sh --prefix /tmp/slab-ci-prefix
+          rm -rf /tmp/slab-ci-prefix /tmp/ci-runtime
+
+      - name: Assert every tracked shell script is git mode 100755
+        run: |
+          non_exec="$(git ls-files -s -- '*.sh' | awk '$1 != "100755"')"
+          if [ -n "$non_exec" ]; then
+            echo "Non-executable tracked shell scripts:" >&2
+            echo "$non_exec" >&2
+            exit 1
+          fi
+          test -n "$(git ls-files -s -- '*.sh')"
+
+      - name: Syntax-check all shell scripts
+        run: bash -n install.sh uninstall.sh scripts/*.sh
+
+      - name: Upload release archives on tagged builds
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: slab-light-release-archives
+          path: |
+            release/*.tar.gz
+            release/*.zip
+            release/SHA256SUMS.txt

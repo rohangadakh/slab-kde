@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Slab Dark — Neo-Brutalist Warm Obsidian Theme",
+  "version": "1.1.9",
+  "description": "Warm obsidian canvas, deep gold titlebar, and crisp chalk contrast for Chrome and Chromium.",
+  "theme": {
+    "colors": {
+      "frame": [
+        255,
+        224,
+        102
+      ],
+      "frame_inactive": [
+        33,
+        31,
+        28
+      ],
+      "toolbar": [
+        24,
+        23,
+        21
+      ],
+      "tab_text": [
+        244,
+        239,
+        230
+      ],
+      "tab_background_text": [
+        28,
+        27,
+        25
+      ],
+      "bookmark_text": [
+        244,
+        239,
+        230
+      ],
+      "omnibox_background": [
+        36,
+        34,
+        31
+      ],
+      "omnibox_text": [
+        244,
+        239,
+        230
+      ],
+      "ntp_background": [
+        24,
+        23,
+        21
+      ],
+      "ntp_text": [
+        244,
+        239,
+        230
+      ],
+      "ntp_link": [
+        141,
+        180,
+        255
+      ],
+      "button_background": [
+        36,
+        34,
+        31
+      ]
+    }
+  }
+}

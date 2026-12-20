@@ -1,0 +1,37 @@
+{
+  "KPackageStructure": "Plasma/Theme",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Category": "Plasma Theme",
+    "Description": "Slab Light Swiss Print and Tactile Bento theme for KDE Plasma 6",
+    "Id": "slab-light",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Light",
+    "ServiceTypes": [
+      "Plasma/Theme"
+    ],
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "ServiceTypes": [
+    "Plasma/Theme"
+  ],
+  "X-KDE-PluginInfo-Author": "Rohan Gadakh",
+  "X-KDE-PluginInfo-Email": "",
+  "X-KDE-PluginInfo-Name": "slab-light",
+  "X-KDE-PluginInfo-Version": "1.1.9",
+  "X-KDE-PluginInfo-License": "GPL-3.0-or-later",
+  "X-Plasma-API": "6.0",
+  "ContrastEffect": {
+    "enabled": false
+  },
+  "BlurBehindEffect": {
+    "enabled": false
+  },
+  "X-Slab-Accent": "#FFE066"
+}

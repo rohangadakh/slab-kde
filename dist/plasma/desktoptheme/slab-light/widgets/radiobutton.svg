@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="160" height="80" viewBox="0 0 160 80" shape-rendering="geometricPrecision">
+  <rect x="4" y="4" width="18" height="18" rx="0" ry="0" fill="#ff00ff" fill-opacity="0" shape-rendering="crispEdges" id="hint-size" inkscape:label="#hint-size"/>
+  <g id="normal" inkscape:label="#normal" transform="translate(10, 28)">
+    <path d="M 1 9 A 8 8 0 1 0 17 9 A 8 8 0 1 0 1 9 Z" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2"/>
+  </g>
+  <g id="hover" inkscape:label="#hover" transform="translate(34, 28)">
+    <path d="M 1 9 A 8 8 0 1 0 17 9 A 8 8 0 1 0 1 9 Z" fill="#FFE066" stroke="#1C1B19" stroke-width="2"/>
+  </g>
+  <g id="focus" inkscape:label="#focus" transform="translate(58, 28)">
+    <path d="M 1 9 A 8 8 0 1 0 17 9 A 8 8 0 1 0 1 9 Z" fill="#FFFFFF" stroke="#FFE066" stroke-width="2"/>
+  </g>
+  <g id="pressed" inkscape:label="#pressed" transform="translate(82, 28)">
+    <path d="M 1 9 A 8 8 0 1 0 17 9 A 8 8 0 1 0 1 9 Z" fill="#FFE066" stroke="#1C1B19" stroke-width="2"/>
+  </g>
+  <g id="checked" inkscape:label="#checked" transform="translate(106, 28)">
+    <path d="M 1 9 A 8 8 0 1 0 17 9 A 8 8 0 1 0 1 9 Z" fill="#FFE066" stroke="#1C1B19" stroke-width="2"/>
+    <path d="M 6 9 A 3 3 0 1 0 12 9 A 3 3 0 1 0 6 9 Z" fill="#1C1B19"/>
+  </g>
+  <g id="symbol" inkscape:label="#symbol" transform="translate(130, 28)">
+    <path d="M 5 9 A 4 4 0 1 0 13 9 A 4 4 0 1 0 5 9 Z" fill="#1C1B19"/>
+  </g>
+</svg>

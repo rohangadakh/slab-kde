@@ -1,0 +1,21 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Description": "Padded floating maximized windows with 8px side/bottom and 2px top gaps for Slab Light",
+    "Icon": "preferences-system-windows",
+    "Id": "slab-window-gaps",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Window Gaps",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "X-KDE-PluginInfo-EnabledByDefault": true,
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

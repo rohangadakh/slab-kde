@@ -1,0 +1,35 @@
+# Slab Light Alacritty Theme v1.1.9
+# Author: Rohan Gadakh <>
+# License: GPL-3.0-or-later
+
+[colors.primary]
+background = "#FBF7F0"
+foreground = "#1C1B19"
+
+[colors.cursor]
+text = "#1C1B19"
+cursor = "#FFE066"
+
+[colors.selection]
+text = "#1C1B19"
+background = "#FFF3BF"
+
+[colors.normal]
+black = "#1C1B19"
+red = "#B53322"
+green = "#0E6642"
+yellow = "#784A0A"
+blue = "#1D4E89"
+magenta = "#6D3278"
+cyan = "#1A5E7A"
+white = "#4E4942"
+
+[colors.bright]
+black = "#3B3833"
+red = "#9A2416"
+green = "#0A5234"
+yellow = "#613A05"
+blue = "#153D6E"
+magenta = "#54225E"
+cyan = "#12485E"
+white = "#2F2C28"

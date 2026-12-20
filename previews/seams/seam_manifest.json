@@ -1,0 +1,472 @@
+{
+  "composites": [
+    {
+      "label": "dialog_bg@100%",
+      "name": "dialog_bg",
+      "scale": "100",
+      "path": "previews/seams/dialog_bg_100.png",
+      "opaque_box": [
+        1,
+        1,
+        159,
+        79
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "dialog_bg@125%",
+      "name": "dialog_bg",
+      "scale": "125",
+      "path": "previews/seams/dialog_bg_125.png",
+      "opaque_box": [
+        1,
+        1,
+        199,
+        99
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "dialog_bg@150%",
+      "name": "dialog_bg",
+      "scale": "150",
+      "path": "previews/seams/dialog_bg_150.png",
+      "opaque_box": [
+        1,
+        1,
+        239,
+        119
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "dialog_bg@200%",
+      "name": "dialog_bg",
+      "scale": "200",
+      "path": "previews/seams/dialog_bg_200.png",
+      "opaque_box": [
+        1,
+        1,
+        319,
+        159
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "panel_bg@100%",
+      "name": "panel_bg",
+      "scale": "100",
+      "path": "previews/seams/panel_bg_100.png",
+      "opaque_box": [
+        1,
+        1,
+        199,
+        47
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "panel_bg@125%",
+      "name": "panel_bg",
+      "scale": "125",
+      "path": "previews/seams/panel_bg_125.png",
+      "opaque_box": [
+        1,
+        1,
+        249,
+        59
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "panel_bg@150%",
+      "name": "panel_bg",
+      "scale": "150",
+      "path": "previews/seams/panel_bg_150.png",
+      "opaque_box": [
+        1,
+        1,
+        299,
+        71
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "panel_bg@200%",
+      "name": "panel_bg",
+      "scale": "200",
+      "path": "previews/seams/panel_bg_200.png",
+      "opaque_box": [
+        1,
+        1,
+        399,
+        95
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "button_normal@100%",
+      "name": "button_normal",
+      "scale": "100",
+      "path": "previews/seams/button_normal_100.png",
+      "opaque_box": [
+        3,
+        3,
+        117,
+        37
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "button_normal@125%",
+      "name": "button_normal",
+      "scale": "125",
+      "path": "previews/seams/button_normal_125.png",
+      "opaque_box": [
+        3,
+        3,
+        147,
+        47
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "button_normal@150%",
+      "name": "button_normal",
+      "scale": "150",
+      "path": "previews/seams/button_normal_150.png",
+      "opaque_box": [
+        4,
+        4,
+        176,
+        56
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "button_normal@200%",
+      "name": "button_normal",
+      "scale": "200",
+      "path": "previews/seams/button_normal_200.png",
+      "opaque_box": [
+        5,
+        5,
+        235,
+        75
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "button_pressed@100%",
+      "name": "button_pressed",
+      "scale": "100",
+      "path": "previews/seams/button_pressed_100.png",
+      "opaque_box": [
+        4,
+        4,
+        119,
+        39
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "button_pressed@125%",
+      "name": "button_pressed",
+      "scale": "125",
+      "path": "previews/seams/button_pressed_125.png",
+      "opaque_box": [
+        5,
+        5,
+        149,
+        49
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "button_pressed@150%",
+      "name": "button_pressed",
+      "scale": "150",
+      "path": "previews/seams/button_pressed_150.png",
+      "opaque_box": [
+        5,
+        5,
+        179,
+        59
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "button_pressed@200%",
+      "name": "button_pressed",
+      "scale": "200",
+      "path": "previews/seams/button_pressed_200.png",
+      "opaque_box": [
+        7,
+        7,
+        239,
+        79
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "tasks_focus@100%",
+      "name": "tasks_focus",
+      "scale": "100",
+      "path": "previews/seams/tasks_focus_100.png",
+      "opaque_box": [
+        5,
+        8,
+        145,
+        33
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "tasks_focus@125%",
+      "name": "tasks_focus",
+      "scale": "125",
+      "path": "previews/seams/tasks_focus_125.png",
+      "opaque_box": [
+        6,
+        10,
+        181,
+        41
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "tasks_focus@150%",
+      "name": "tasks_focus",
+      "scale": "150",
+      "path": "previews/seams/tasks_focus_150.png",
+      "opaque_box": [
+        7,
+        11,
+        218,
+        50
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "tasks_focus@200%",
+      "name": "tasks_focus",
+      "scale": "200",
+      "path": "previews/seams/tasks_focus_200.png",
+      "opaque_box": [
+        9,
+        15,
+        291,
+        67
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "tooltip@100%",
+      "name": "tooltip",
+      "scale": "100",
+      "path": "previews/seams/tooltip_100.png",
+      "opaque_box": [
+        5,
+        6,
+        155,
+        34
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "tooltip@125%",
+      "name": "tooltip",
+      "scale": "125",
+      "path": "previews/seams/tooltip_125.png",
+      "opaque_box": [
+        6,
+        7,
+        194,
+        43
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "tooltip@150%",
+      "name": "tooltip",
+      "scale": "150",
+      "path": "previews/seams/tooltip_150.png",
+      "opaque_box": [
+        7,
+        9,
+        233,
+        51
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "tooltip@200%",
+      "name": "tooltip",
+      "scale": "200",
+      "path": "previews/seams/tooltip_200.png",
+      "opaque_box": [
+        9,
+        11,
+        311,
+        69
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "plasmoid_header@100%",
+      "name": "plasmoid_header",
+      "scale": "100",
+      "path": "previews/seams/plasmoid_header_100.png",
+      "opaque_box": [
+        3,
+        4,
+        157,
+        43
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "plasmoid_header@125%",
+      "name": "plasmoid_header",
+      "scale": "125",
+      "path": "previews/seams/plasmoid_header_125.png",
+      "opaque_box": [
+        3,
+        5,
+        197,
+        54
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "plasmoid_header@150%",
+      "name": "plasmoid_header",
+      "scale": "150",
+      "path": "previews/seams/plasmoid_header_150.png",
+      "opaque_box": [
+        4,
+        5,
+        236,
+        65
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "plasmoid_header@200%",
+      "name": "plasmoid_header",
+      "scale": "200",
+      "path": "previews/seams/plasmoid_header_200.png",
+      "opaque_box": [
+        5,
+        7,
+        315,
+        87
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "lineedit_focus@100%",
+      "name": "lineedit_focus",
+      "scale": "100",
+      "path": "previews/seams/lineedit_focus_100.png",
+      "opaque_box": [
+        3,
+        3,
+        157,
+        37
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "lineedit_focus@125%",
+      "name": "lineedit_focus",
+      "scale": "125",
+      "path": "previews/seams/lineedit_focus_125.png",
+      "opaque_box": [
+        3,
+        3,
+        197,
+        47
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "lineedit_focus@150%",
+      "name": "lineedit_focus",
+      "scale": "150",
+      "path": "previews/seams/lineedit_focus_150.png",
+      "opaque_box": [
+        4,
+        4,
+        236,
+        56
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "lineedit_focus@200%",
+      "name": "lineedit_focus",
+      "scale": "200",
+      "path": "previews/seams/lineedit_focus_200.png",
+      "opaque_box": [
+        5,
+        5,
+        315,
+        75
+      ],
+      "corner_inset": 24
+    },
+    {
+      "label": "aurorae_active@100%",
+      "name": "aurorae_active",
+      "scale": "100",
+      "path": "previews/seams/aurorae_active_100.png",
+      "opaque_box": [
+        5,
+        5,
+        169,
+        85
+      ],
+      "corner_inset": 12
+    },
+    {
+      "label": "aurorae_active@125%",
+      "name": "aurorae_active",
+      "scale": "125",
+      "path": "previews/seams/aurorae_active_125.png",
+      "opaque_box": [
+        6,
+        6,
+        211,
+        107
+      ],
+      "corner_inset": 15
+    },
+    {
+      "label": "aurorae_active@150%",
+      "name": "aurorae_active",
+      "scale": "150",
+      "path": "previews/seams/aurorae_active_150.png",
+      "opaque_box": [
+        7,
+        7,
+        254,
+        128
+      ],
+      "corner_inset": 18
+    },
+    {
+      "label": "aurorae_active@200%",
+      "name": "aurorae_active",
+      "scale": "200",
+      "path": "previews/seams/aurorae_active_200.png",
+      "opaque_box": [
+        9,
+        9,
+        339,
+        171
+      ],
+      "corner_inset": 24
+    }
+  ]
+}

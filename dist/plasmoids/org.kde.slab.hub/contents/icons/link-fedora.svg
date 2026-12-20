@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="20" height="20" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+  <circle cx="12" cy="12" r="10" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" shape-rendering="geometricPrecision"/>
+  <path d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z" stroke="#1C1B19" stroke-linejoin="round" stroke-width="1.5" stroke-linecap="round" fill="none" shape-rendering="geometricPrecision"/>
+  <path d="M21 15H3" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+  <path d="M21 9H3" stroke="#1C1B19" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none" shape-rendering="geometricPrecision"/>
+</svg>

@@ -1,0 +1,91 @@
+@define-color window_bg_color #181715;
+@define-color window_fg_color #F4EFE6;
+@define-color view_bg_color #24221F;
+@define-color view_fg_color #F4EFE6;
+@define-color headerbar_bg_color #FFE066;
+@define-color headerbar_fg_color #F4EFE6;
+@define-color accent_bg_color #FFE066;
+@define-color accent_fg_color #F4EFE6;
+
+window, dialog, .background {
+    background-color: #181715;
+    color: #F4EFE6;
+    font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
+}
+
+.view, treeview.view, list, iconview, textview text {
+    background-color: #24221F;
+    color: #F4EFE6;
+}
+
+.sidebar, placessidebar {
+    background-color: #2F2C27;
+    color: #F4EFE6;
+    border-right: 2px solid #F4EFE6;
+}
+
+headerbar, .titlebar {
+    background-color: #FFE066;
+    color: #F4EFE6;
+    border-bottom: 2px solid #F4EFE6;
+    box-shadow: none;
+}
+
+button {
+    background-color: #24221F;
+    color: #F4EFE6;
+    border: 2px solid #F4EFE6;
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 #F4EFE6;
+}
+
+button:hover {
+    background-color: #33302B;
+}
+
+button:active, button:checked {
+    background-color: #FFE066;
+    box-shadow: none;
+}
+
+entry, searchentry {
+    background-color: #24221F;
+    color: #F4EFE6;
+    border: 2px solid #F4EFE6;
+    border-radius: 8px;
+}
+
+entry:focus, searchentry:focus {
+    border: 2px solid #F4EFE6;
+    outline: 2px solid #FFE066;
+    outline-offset: -4px;
+}
+
+row:selected, treeview.view:selected {
+    background-color: #36301C;
+    color: #F4EFE6;
+}
+
+modelbutton:hover, menuitem:hover {
+    background-color: #33302B;
+    color: #F4EFE6;
+}
+
+popover, menu, .menu {
+    background-color: #24221F;
+    color: #F4EFE6;
+    border: 2px solid #F4EFE6;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #F4EFE6;
+}
+
+scrollbar slider {
+    background-color: #B3AA9C;
+    border-radius: 4px;
+    min-width: 7px;
+    min-height: 7px;
+}
+
+scrollbar slider:hover {
+    background-color: #F4EFE6;
+}

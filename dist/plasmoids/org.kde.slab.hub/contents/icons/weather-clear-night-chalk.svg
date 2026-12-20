@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="48" height="48" viewBox="0 0 48 48" shape-rendering="geometricPrecision">
+  <g transform="translate(-14.37,-15.6) scale(1.65)">
+    <path d="M 27 14 A 11 11 0 1 0 32 29 A 8 8 0 1 1 27 14 Z" fill="#8DB4FF" stroke="#F4EFE6" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 31 15 L 32.5 18 L 35.5 19.5 L 32.5 21 L 31 24 L 29.5 21 L 26.5 19.5 L 29.5 18 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="1.0" stroke-linejoin="round"/>
+  </g>
+</svg>

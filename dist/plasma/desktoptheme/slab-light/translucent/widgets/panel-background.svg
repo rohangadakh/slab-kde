@@ -1,0 +1,359 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="260" height="260" viewBox="0 0 260 260" shape-rendering="geometricPrecision">
+  <g id="topleft" inkscape:label="#topleft">
+    <rect x="10" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="top" inkscape:label="#top">
+    <rect x="16" y="10" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="topright" inkscape:label="#topright">
+    <rect x="36" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="left" inkscape:label="#left">
+    <rect x="10" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="center" inkscape:label="#center">
+    <rect x="16" y="16" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="right" inkscape:label="#right">
+    <rect x="36" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="bottomleft" inkscape:label="#bottomleft">
+    <rect x="10" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="bottom" inkscape:label="#bottom">
+    <rect x="16" y="36" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="bottomright" inkscape:label="#bottomright">
+    <rect x="36" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-topleft" inkscape:label="#shadow-topleft">
+    <rect x="50" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-top" inkscape:label="#shadow-top">
+    <rect x="56" y="10" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-topright" inkscape:label="#shadow-topright">
+    <rect x="76" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-left" inkscape:label="#shadow-left">
+    <rect x="50" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-center" inkscape:label="#shadow-center">
+    <rect x="56" y="16" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-right" inkscape:label="#shadow-right">
+    <rect x="76" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-bottomleft" inkscape:label="#shadow-bottomleft">
+    <rect x="50" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-bottom" inkscape:label="#shadow-bottom">
+    <rect x="56" y="36" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="shadow-bottomright" inkscape:label="#shadow-bottomright">
+    <rect x="76" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-topleft" inkscape:label="#mask-topleft">
+    <rect x="90" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-top" inkscape:label="#mask-top">
+    <rect x="96" y="10" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-topright" inkscape:label="#mask-topright">
+    <rect x="116" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-left" inkscape:label="#mask-left">
+    <rect x="90" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-center" inkscape:label="#mask-center">
+    <rect x="96" y="16" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-right" inkscape:label="#mask-right">
+    <rect x="116" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-bottomleft" inkscape:label="#mask-bottomleft">
+    <rect x="90" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-bottom" inkscape:label="#mask-bottom">
+    <rect x="96" y="36" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="mask-bottomright" inkscape:label="#mask-bottomright">
+    <rect x="116" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-topleft" inkscape:label="#floating-topleft">
+    <rect x="130" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-top" inkscape:label="#floating-top">
+    <rect x="136" y="10" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-topright" inkscape:label="#floating-topright">
+    <rect x="156" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-left" inkscape:label="#floating-left">
+    <rect x="130" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-center" inkscape:label="#floating-center">
+    <rect x="136" y="16" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-right" inkscape:label="#floating-right">
+    <rect x="156" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-bottomleft" inkscape:label="#floating-bottomleft">
+    <rect x="130" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-bottom" inkscape:label="#floating-bottom">
+    <rect x="136" y="36" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="floating-bottomright" inkscape:label="#floating-bottomright">
+    <rect x="156" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-topleft" inkscape:label="#thick-topleft">
+    <rect x="170" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-top" inkscape:label="#thick-top">
+    <rect x="176" y="10" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-topright" inkscape:label="#thick-topright">
+    <rect x="196" y="10" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-left" inkscape:label="#thick-left">
+    <rect x="170" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-center" inkscape:label="#thick-center">
+    <rect x="176" y="16" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-right" inkscape:label="#thick-right">
+    <rect x="196" y="16" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-bottomleft" inkscape:label="#thick-bottomleft">
+    <rect x="170" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-bottom" inkscape:label="#thick-bottom">
+    <rect x="176" y="36" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="thick-bottomright" inkscape:label="#thick-bottomright">
+    <rect x="196" y="36" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-topleft" inkscape:label="#north-topleft">
+    <rect x="10" y="55" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-top" inkscape:label="#north-top">
+    <rect x="16" y="55" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-topright" inkscape:label="#north-topright">
+    <rect x="36" y="55" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-left" inkscape:label="#north-left">
+    <rect x="10" y="61" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-center" inkscape:label="#north-center">
+    <rect x="16" y="61" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-right" inkscape:label="#north-right">
+    <rect x="36" y="61" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-bottomleft" inkscape:label="#north-bottomleft">
+    <rect x="10" y="81" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-bottom" inkscape:label="#north-bottom">
+    <rect x="16" y="81" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-bottomright" inkscape:label="#north-bottomright">
+    <rect x="36" y="81" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-topleft" inkscape:label="#north-shadow-topleft">
+    <rect x="55" y="55" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-top" inkscape:label="#north-shadow-top">
+    <rect x="61" y="55" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-topright" inkscape:label="#north-shadow-topright">
+    <rect x="81" y="55" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-left" inkscape:label="#north-shadow-left">
+    <rect x="55" y="61" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-center" inkscape:label="#north-shadow-center">
+    <rect x="61" y="61" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-right" inkscape:label="#north-shadow-right">
+    <rect x="81" y="61" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-bottomleft" inkscape:label="#north-shadow-bottomleft">
+    <rect x="55" y="81" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-bottom" inkscape:label="#north-shadow-bottom">
+    <rect x="61" y="81" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="north-shadow-bottomright" inkscape:label="#north-shadow-bottomright">
+    <rect x="81" y="81" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-topleft" inkscape:label="#south-topleft">
+    <rect x="10" y="100" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-top" inkscape:label="#south-top">
+    <rect x="16" y="100" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-topright" inkscape:label="#south-topright">
+    <rect x="36" y="100" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-left" inkscape:label="#south-left">
+    <rect x="10" y="106" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-center" inkscape:label="#south-center">
+    <rect x="16" y="106" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-right" inkscape:label="#south-right">
+    <rect x="36" y="106" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-bottomleft" inkscape:label="#south-bottomleft">
+    <rect x="10" y="126" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-bottom" inkscape:label="#south-bottom">
+    <rect x="16" y="126" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-bottomright" inkscape:label="#south-bottomright">
+    <rect x="36" y="126" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-topleft" inkscape:label="#south-shadow-topleft">
+    <rect x="55" y="100" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-top" inkscape:label="#south-shadow-top">
+    <rect x="61" y="100" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-topright" inkscape:label="#south-shadow-topright">
+    <rect x="81" y="100" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-left" inkscape:label="#south-shadow-left">
+    <rect x="55" y="106" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-center" inkscape:label="#south-shadow-center">
+    <rect x="61" y="106" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-right" inkscape:label="#south-shadow-right">
+    <rect x="81" y="106" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-bottomleft" inkscape:label="#south-shadow-bottomleft">
+    <rect x="55" y="126" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-bottom" inkscape:label="#south-shadow-bottom">
+    <rect x="61" y="126" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="south-shadow-bottomright" inkscape:label="#south-shadow-bottomright">
+    <rect x="81" y="126" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-topleft" inkscape:label="#west-topleft">
+    <rect x="10" y="145" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-top" inkscape:label="#west-top">
+    <rect x="16" y="145" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-topright" inkscape:label="#west-topright">
+    <rect x="36" y="145" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-left" inkscape:label="#west-left">
+    <rect x="10" y="151" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-center" inkscape:label="#west-center">
+    <rect x="16" y="151" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-right" inkscape:label="#west-right">
+    <rect x="36" y="151" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-bottomleft" inkscape:label="#west-bottomleft">
+    <rect x="10" y="171" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-bottom" inkscape:label="#west-bottom">
+    <rect x="16" y="171" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-bottomright" inkscape:label="#west-bottomright">
+    <rect x="36" y="171" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-topleft" inkscape:label="#west-shadow-topleft">
+    <rect x="55" y="145" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-top" inkscape:label="#west-shadow-top">
+    <rect x="61" y="145" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-topright" inkscape:label="#west-shadow-topright">
+    <rect x="81" y="145" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-left" inkscape:label="#west-shadow-left">
+    <rect x="55" y="151" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-center" inkscape:label="#west-shadow-center">
+    <rect x="61" y="151" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-right" inkscape:label="#west-shadow-right">
+    <rect x="81" y="151" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-bottomleft" inkscape:label="#west-shadow-bottomleft">
+    <rect x="55" y="171" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-bottom" inkscape:label="#west-shadow-bottom">
+    <rect x="61" y="171" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="west-shadow-bottomright" inkscape:label="#west-shadow-bottomright">
+    <rect x="81" y="171" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-topleft" inkscape:label="#east-topleft">
+    <rect x="10" y="190" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-top" inkscape:label="#east-top">
+    <rect x="16" y="190" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-topright" inkscape:label="#east-topright">
+    <rect x="36" y="190" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-left" inkscape:label="#east-left">
+    <rect x="10" y="196" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-center" inkscape:label="#east-center">
+    <rect x="16" y="196" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-right" inkscape:label="#east-right">
+    <rect x="36" y="196" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-bottomleft" inkscape:label="#east-bottomleft">
+    <rect x="10" y="216" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-bottom" inkscape:label="#east-bottom">
+    <rect x="16" y="216" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-bottomright" inkscape:label="#east-bottomright">
+    <rect x="36" y="216" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-topleft" inkscape:label="#east-shadow-topleft">
+    <rect x="55" y="190" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-top" inkscape:label="#east-shadow-top">
+    <rect x="61" y="190" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-topright" inkscape:label="#east-shadow-topright">
+    <rect x="81" y="190" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-left" inkscape:label="#east-shadow-left">
+    <rect x="55" y="196" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-center" inkscape:label="#east-shadow-center">
+    <rect x="61" y="196" width="20" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-right" inkscape:label="#east-shadow-right">
+    <rect x="81" y="196" width="6" height="20" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-bottomleft" inkscape:label="#east-shadow-bottomleft">
+    <rect x="55" y="216" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-bottom" inkscape:label="#east-shadow-bottom">
+    <rect x="61" y="216" width="20" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <g id="east-shadow-bottomright" inkscape:label="#east-shadow-bottomright">
+    <rect x="81" y="216" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges"/>
+  </g>
+  <rect x="10" y="225" width="4" height="4" rx="0" ry="0" fill="#ff00ff" fill-opacity="0" shape-rendering="crispEdges" id="hint-top-margin" inkscape:label="#hint-top-margin"/>
+  <rect x="16" y="225" width="4" height="1" rx="0" ry="0" fill="#ff00ff" fill-opacity="0" shape-rendering="crispEdges" id="hint-bottom-margin" inkscape:label="#hint-bottom-margin"/>
+  <rect x="22" y="225" width="4" height="4" rx="0" ry="0" fill="#ff00ff" fill-opacity="0" shape-rendering="crispEdges" id="hint-left-margin" inkscape:label="#hint-left-margin"/>
+  <rect x="30" y="225" width="4" height="4" rx="0" ry="0" fill="#ff00ff" fill-opacity="0" shape-rendering="crispEdges" id="hint-right-margin" inkscape:label="#hint-right-margin"/>
+  <rect x="10" y="240" width="1" height="1" rx="0" ry="0" fill="#ff00ff" fill-opacity="0" shape-rendering="crispEdges" id="hint-stretch-borders" inkscape:label="#hint-stretch-borders"/>
+</svg>

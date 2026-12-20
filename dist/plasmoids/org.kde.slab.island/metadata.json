@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Category": "System Information",
+    "Description": "Slab Strip dynamic island with full-bleed hero media card, wavy progress, live Open-Meteo weather, calendar, and timer",
+    "Icon": "slab-bento",
+    "Id": "org.kde.slab.island",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Strip",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

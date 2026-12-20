@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Slab Light — Neo-Brutalist Paper Theme",
+  "version": "1.1.9",
+  "description": "Warm paper canvas, hero yellow titlebar, and crisp ink contrast for Chrome & Chromium.",
+  "theme": {
+    "colors": {
+      "frame": [
+        255,
+        224,
+        102
+      ],
+      "frame_inactive": [
+        234,
+        226,
+        211
+      ],
+      "toolbar": [
+        251,
+        247,
+        240
+      ],
+      "tab_text": [
+        28,
+        27,
+        25
+      ],
+      "tab_background_text": [
+        78,
+        73,
+        66
+      ],
+      "bookmark_text": [
+        28,
+        27,
+        25
+      ],
+      "omnibox_background": [
+        255,
+        255,
+        255
+      ],
+      "omnibox_text": [
+        28,
+        27,
+        25
+      ],
+      "ntp_background": [
+        251,
+        247,
+        240
+      ],
+      "ntp_text": [
+        28,
+        27,
+        25
+      ],
+      "ntp_link": [
+        0,
+        95,
+        115
+      ],
+      "button_background": [
+        242,
+        236,
+        225
+      ]
+    }
+  }
+}

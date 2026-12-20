@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="22" height="22" viewBox="0 0 48 48">
+  <circle cx="26" cy="26" r="19" fill="#1C1B19"/>
+  <circle cx="24" cy="24" r="19" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2"/>
+  <path d="M 24,24 L 8,16 A 18,18 0 0 1 40,16 Z" fill="#EA4335" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24,24 L 40,16 A 18,18 0 0 1 24,42 Z" fill="#FBBC05" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24,24 L 24,42 A 18,18 0 0 1 8,16 Z" fill="#34A853" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="24" r="10" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2"/>
+  <circle cx="24" cy="24" r="6" fill="#4285F4" stroke="#1C1B19" stroke-width="1.5"/>
+</svg>

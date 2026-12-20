@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Category": "Office",
+    "Description": "Spiral-bound mint desk pad synced with the Slab planner tasks",
+    "Icon": "text-editor",
+    "Id": "org.kde.slab.widget.notes",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Desk Notepad",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

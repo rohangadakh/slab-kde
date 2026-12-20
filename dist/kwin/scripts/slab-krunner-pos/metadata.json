@@ -1,0 +1,21 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Description": "Upper spotlight float positioning for free-floating KRunner on Slab Light",
+    "Icon": "system-search",
+    "Id": "slab-krunner-pos",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab KRunner Upper Float",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "X-KDE-PluginInfo-EnabledByDefault": true,
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

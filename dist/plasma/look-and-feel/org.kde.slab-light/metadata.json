@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "",
+        "Name": "Rohan Gadakh"
+      }
+    ],
+    "Category": "",
+    "Description": "Neo-Brutalist Warm Risograph Paper Global Theme for KDE Plasma 6",
+    "Id": "org.kde.slab-light",
+    "License": "GPL-3.0-or-later",
+    "Name": "Slab Light",
+    "Version": "1.1.9",
+    "Website": "https://github.com/rohangadakh/slab-kde"
+  },
+  "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Neo-Brutalism;Slab;Light;Splash;Lock;",
+  "X-Plasma-APIVersion": "2"
+}

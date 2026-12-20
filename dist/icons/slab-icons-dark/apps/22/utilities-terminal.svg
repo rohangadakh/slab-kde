@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="22" height="22" viewBox="0 0 48 48">
+  <path d="M 5,10 Q 5,7 8,7 L 40,7 Q 43,7 43,10 L 43,38 Q 43,41 40,41 L 8,41 Q 5,41 5,38 Z" fill="#1C1B19" transform="translate(2,2)"/>
+  <path d="M 5,10 Q 5,7 8,7 L 40,7 Q 43,7 43,10 L 43,38 Q 43,41 40,41 L 8,41 Q 5,41 5,38 Z" fill="#1C1B19" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 6,15 L 42,15" fill="none" stroke="#FFE066" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 13,22 L 19,27 L 13,32" fill="none" stroke="#FFE066" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 23,32 L 33,32" fill="none" stroke="#FFE066" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
