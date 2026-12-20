@@ -150,12 +150,6 @@ if [[ -d "${ROOT_DIR}/dist/icons/slab-icons-dark" ]]; then
   fi
 fi
 
-rm -rf "${HOME}/.local/share/icons/slab-cursors-light"
-cp -R "${ROOT_DIR}/dist/icons/slab-cursors-light" "${HOME}/.local/share/icons/slab-cursors-light"
-if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-  gtk-update-icon-cache -f -t "${HOME}/.local/share/icons/slab-cursors-light" || true
-fi
-
 rm -rf "${HOME}/.local/share/kwin/tabbox/slab-light"
 cp -R "${ROOT_DIR}/dist/kwin/tabbox/slab-light" "${HOME}/.local/share/kwin/tabbox/slab-light"
 
@@ -339,9 +333,9 @@ kwriteconfig6 --file kdeglobals --group Icons --key Theme slab-icons-light
 kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.kde.slab-light
 kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.kde.slab-light
 kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
-kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme slab-cursors-light
+kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme Breeze_Light
 if command -v plasma-apply-cursortheme >/dev/null 2>&1; then
-  plasma-apply-cursortheme slab-cursors-light || true
+  plasma-apply-cursortheme Breeze_Light || true
 fi
 kwriteconfig6 --file kwinrc --group KDE --key AnimationDurationFactor --delete
 kwriteconfig6 --file kwinrc --group Plugins --key slidingpopupsEnabled true

@@ -6,7 +6,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
   exit 1
 fi
 
-VERSION="1.1.9"
+VERSION="1.2.0"
 SLUG="slab-light"
 SCHEME="SlabLight"
 LNF_ID="org.kde.slab-light"
@@ -19,6 +19,7 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}"
 BACKUP_ROOT="${STATE_DIR}/slab-light/backups"
 BASELINE_DIR="${BACKUP_ROOT}/baseline"
+DARK_BASELINE_DIR="${STATE_DIR}/slab-dark/backups/baseline"
 CUSTOM_PREFIX=0
 DRY_RUN=0
 RESTORE_LATEST=0
@@ -29,17 +30,21 @@ REMOVE_SDDM=0
 
 usage() {
   cat <<EOF
-Slab Light (slab-light) v${VERSION} — Uninstaller
+Slab KDE (slab-light / slab-dark) v${VERSION} — Uninstaller
 
 Usage:
   ./uninstall.sh [OPTIONS]
 
+Running ./uninstall.sh removes all Slab files and legacy cursor themes, restores your
+pre-Slab baseline backup (or cleans stale Slab config keys and resets to Breeze if no
+backup exists), and restarts Plasma Shell so changes apply immediately.
+
 Options:
   --prefix <dir>      Uninstall from custom XDG data prefix (default: ~/.local/share)
-  --restore-latest    Restore the immutable pre-Slab baseline (or newest snapshot if absent)
+  --restore-latest    Restore the immutable pre-Slab baseline (or newest snapshot if absent; default behavior)
   --restore-baseline  Restore the immutable pre-Slab baseline snapshot only
   --list-backups      List available baseline and timestamped backup snapshots
-  --reset-appearance  With --restore-latest and no backup: explicitly reset appearance to Breeze
+  --reset-appearance  Explicitly reset appearance to Breeze when no backup exists
   --remove-sddm       Remove opt-in SDDM theme from /usr/share/sddm/themes (uses sudo)
   --dry-run           Print removals and restore actions without modifying files
   -h, --help          Show this help message
@@ -206,12 +211,19 @@ PY
   exit 0
 fi
 
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$RESTORE_BASELINE" -eq 0 && "$RESTORE_LATEST" -eq 0 ]]; then
+  RESTORE_LATEST=1
+fi
+
 restore_dir=""
 restore_origin=""
 if [[ "$RESTORE_BASELINE" -eq 1 ]]; then
   if [[ -f "${BASELINE_DIR}/manifest.json" ]]; then
     restore_dir="$BASELINE_DIR"
     restore_origin="immutable pre-Slab baseline"
+  elif [[ -f "${DARK_BASELINE_DIR}/manifest.json" ]]; then
+    restore_dir="$DARK_BASELINE_DIR"
+    restore_origin="immutable pre-Slab Dark baseline"
   else
     echo "ERROR: no immutable baseline backup found at ${BASELINE_DIR}" >&2
     exit 1
@@ -220,6 +232,9 @@ elif [[ "$RESTORE_LATEST" -eq 1 ]]; then
   if [[ -f "${BASELINE_DIR}/manifest.json" ]]; then
     restore_dir="$BASELINE_DIR"
     restore_origin="immutable pre-Slab baseline (preferred over newer snapshots)"
+  elif [[ -f "${DARK_BASELINE_DIR}/manifest.json" ]]; then
+    restore_dir="$DARK_BASELINE_DIR"
+    restore_origin="immutable pre-Slab Dark baseline (preferred over newer snapshots)"
   else
     restore_dir="$(python3 - "$BACKUP_ROOT" <<'PY'
 import sys
@@ -240,7 +255,7 @@ PY
   fi
 fi
 
-echo "Removing Slab Light (${SLUG}) from ${PREFIX} ..."
+echo "Removing Slab KDE (${SLUG} / ${DARK_SLUG}) from ${PREFIX} ..."
 
 if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
   QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
@@ -284,7 +299,16 @@ remove_target "${PREFIX}/aurorae/themes/${SLUG}"
 remove_target "${PREFIX}/aurorae/themes/${DARK_SLUG}"
 remove_target "${PREFIX}/icons/slab-icons-light"
 remove_target "${PREFIX}/icons/slab-icons-dark"
-remove_target "${PREFIX}/icons/slab-cursors-light"
+shopt -s nullglob
+for _legacy_cur in "${PREFIX}/icons/slab-cursors-"*; do
+  remove_target "$_legacy_cur"
+done
+if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
+  for _legacy_cur in "${HOME}/.icons/slab-cursors-"*; do
+    remove_target "$_legacy_cur"
+  done
+fi
+shopt -u nullglob
 remove_target "${PREFIX}/kwin/tabbox/${SLUG}"
 remove_target "${PREFIX}/kwin/scripts/slab-krunner-pos"
 remove_target "${PREFIX}/kwin/scripts/slab-window-gaps"
@@ -437,23 +461,20 @@ PY
     fi
   done <<< "$RESTORE_LIST"
 elif [[ "$RESTORE_LATEST" -eq 1 ]]; then
-  if [[ "$RESET_APPEARANCE" -eq 1 ]]; then
-    echo "No backup snapshot found; resetting KDE Plasma appearance to Breeze as requested..."
+  if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
+    echo "No backup snapshot found; cleaning stale Slab references and resetting appearance to Breeze..."
     if [[ "$DRY_RUN" -eq 1 ]]; then
-      echo "[dry-run] kwriteconfig6 reset LookAndFeelPackage=org.kde.breeze.desktop and KSplash=org.kde.breeze.desktop"
-    else
-      if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
-        command -v plasma-apply-colorscheme >/dev/null 2>&1 && plasma-apply-colorscheme BreezeLight || true
-        command -v plasma-apply-desktoptheme >/dev/null 2>&1 && plasma-apply-desktoptheme default || true
-      fi
+      echo "[dry-run] kwriteconfig6 reset ColorScheme/Theme/LookAndFeelPackage/KSplash/kwinrc decoration to Breeze"
+      echo "[dry-run] plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout"
+    elif [[ "$IS_SANDBOX_HOME" -eq 0 ]]; then
+      command -v plasma-apply-colorscheme >/dev/null 2>&1 && plasma-apply-colorscheme BreezeLight >/dev/null 2>&1 || true
+      command -v plasma-apply-desktoptheme >/dev/null 2>&1 && plasma-apply-desktoptheme default >/dev/null 2>&1 || true
       command -v kwriteconfig6 >/dev/null 2>&1 && kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group KDE --key LookAndFeelPackage org.kde.breeze.desktop || true
       command -v kwriteconfig6 >/dev/null 2>&1 && kwriteconfig6 --file "${CONFIG_DIR}/ksplashrc" --group KSplash --key Theme org.kde.breeze.desktop || true
       command -v kwriteconfig6 >/dev/null 2>&1 && kwriteconfig6 --file "${CONFIG_DIR}/kwinrc" --group org.kde.kdecoration2 --key library org.kde.breeze || true
       command -v kwriteconfig6 >/dev/null 2>&1 && kwriteconfig6 --file "${CONFIG_DIR}/kwinrc" --group org.kde.kdecoration2 --key theme Breeze || true
+      command -v plasma-apply-lookandfeel >/dev/null 2>&1 && plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout >/dev/null 2>&1 || true
     fi
-  else
-    echo "No backup snapshot found; appearance left untouched."
-    echo "Pass --reset-appearance with --restore-latest to explicitly reset KDE appearance to Breeze."
   fi
 fi
 
@@ -476,7 +497,7 @@ restore_key "$plasmanotifyrc" "${restore_dir}/plasmanotifyrc" "Notifications" "P
 restore_key "$plasmanotifyrc" "${restore_dir}/plasmanotifyrc" "Notifications" "LowPriorityPopups" "false"
 
 kdeglobals="${CONFIG_DIR}/kdeglobals"
-baseline_kdeglobals="${BASELINE_DIR}/kdeglobals"
+baseline_kdeglobals="${restore_dir:-$BASELINE_DIR}/kdeglobals"
 restore_key "$kdeglobals" "$baseline_kdeglobals" "KDE" "LookAndFeelPackage" "$LNF_ID"
 restore_key "$kdeglobals" "$baseline_kdeglobals" "KDE" "LookAndFeelPackage" "$DARK_LNF_ID"
 restore_key "$kdeglobals" "$baseline_kdeglobals" "Icons" "Theme" "slab-icons-light"
@@ -484,18 +505,133 @@ restore_key "$kdeglobals" "$baseline_kdeglobals" "Icons" "Theme" "slab-icons-dar
 restore_key "$kdeglobals" "$baseline_kdeglobals" "KDE" "widgetStyle" "kvantum"
 restore_key "$kdeglobals" "$baseline_kdeglobals" "General" "ColorScheme" "$SCHEME"
 restore_key "$kdeglobals" "$baseline_kdeglobals" "General" "ColorScheme" "$DARK_SCHEME"
-restore_key "${CONFIG_DIR}/kcminputrc" "${BASELINE_DIR}/kcminputrc" "Mouse" "cursorTheme" "slab-cursors-light"
-restore_key "${CONFIG_DIR}/plasmarc" "${BASELINE_DIR}/plasmarc" "Theme" "name" "$SLUG"
-restore_key "${CONFIG_DIR}/plasmarc" "${BASELINE_DIR}/plasmarc" "Theme" "name" "$DARK_SLUG"
-restore_key "${CONFIG_DIR}/kwinrc" "${BASELINE_DIR}/kwinrc" "TabBox" "LayoutName" "$SLUG"
-restore_key "${CONFIG_DIR}/kwinrc" "${BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "theme" "__aurorae__svg__${SLUG}"
-restore_key "${CONFIG_DIR}/kwinrc" "${BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "theme" "__aurorae__svg__${DARK_SLUG}"
-restore_key "${CONFIG_DIR}/kwinrc" "${BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "library" "org.kde.kwin.aurorae.v2"
-restore_key "${CONFIG_DIR}/ksplashrc" "${BASELINE_DIR}/ksplashrc" "KSplash" "Theme" "$LNF_ID"
-restore_key "${CONFIG_DIR}/ksplashrc" "${BASELINE_DIR}/ksplashrc" "KSplash" "Theme" "$DARK_LNF_ID"
-restore_key "${CONFIG_DIR}/ksplashrc" "${BASELINE_DIR}/ksplashrc" "KSplash" "Engine" "KSplashQML"
-restore_key "${CONFIG_DIR}/kscreenlockerrc" "${BASELINE_DIR}/kscreenlockerrc" "Daemon" "Theme" "$LNF_ID"
-restore_key "${CONFIG_DIR}/kscreenlockerrc" "${BASELINE_DIR}/kscreenlockerrc" "Daemon" "Theme" "$DARK_LNF_ID"
+if [[ -z "$restore_dir" && -f "$kdeglobals" ]]; then
+  for _font_spec in "General:font" "General:fixed" "General:menuFont" "General:toolBarFont" "General:smallestReadableFont" "WM:activeFont"; do
+    _fgroup="${_font_spec%%:*}"
+    _fkey="${_font_spec#*:}"
+    _fval="$(ini_read "$kdeglobals" "$_fgroup" "$_fkey")"
+    if [[ "$_fval" == "Plus Jakarta Sans"* || "$_fval" == "JetBrains Mono"* ]]; then
+      delete_key "$kdeglobals" "$_fgroup" "$_fkey"
+    fi
+  done
+fi
+cur_cursor="$(ini_read "${CONFIG_DIR}/kcminputrc" "Mouse" "cursorTheme")"
+if [[ "$cur_cursor" == slab-cursors-* ]]; then
+  base_cursor="$(ini_read "${restore_dir:-$BASELINE_DIR}/kcminputrc" "Mouse" "cursorTheme")"
+  if [[ -n "$base_cursor" && "$base_cursor" != slab-cursors-* ]]; then
+    restore_key "${CONFIG_DIR}/kcminputrc" "${restore_dir:-$BASELINE_DIR}/kcminputrc" "Mouse" "cursorTheme" "$cur_cursor"
+  elif [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] reset Mouse/cursorTheme in ${CONFIG_DIR}/kcminputrc from ${cur_cursor} to breeze_cursors"
+  elif command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file "${CONFIG_DIR}/kcminputrc" --group Mouse --key cursorTheme breeze_cursors
+  fi
+  if [[ "$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]] && command -v plasma-apply-cursortheme >/dev/null 2>&1; then
+    plasma-apply-cursortheme "${base_cursor:-breeze_cursors}" >/dev/null 2>&1 || true
+  fi
+fi
+appletsrc="${CONFIG_DIR}/plasma-org.kde.plasma.desktop-appletsrc"
+if [[ -f "$appletsrc" ]]; then
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] clean SlabLight/SlabDark wallpaper paths and removed Slab widget entries from ${appletsrc}"
+  else
+    APPLETS_CLEANED="$(python3 - "$appletsrc" <<'PY'
+import re, sys
+from pathlib import Path
+
+cfg_path = Path(sys.argv[1])
+text = cfg_path.read_text(encoding="utf-8", errors="replace")
+blocks = []
+cur_head = None
+cur_lines = []
+for line in text.splitlines():
+    if line.startswith("[") and line.endswith("]"):
+        if cur_head is not None or cur_lines:
+            blocks.append((cur_head, cur_lines))
+        cur_head = line
+        cur_lines = []
+    else:
+        cur_lines.append(line)
+if cur_head is not None or cur_lines:
+    blocks.append((cur_head, cur_lines))
+
+slab_wall_tokens = (
+    "slab-light-studio-4k.png",
+    "slab-light-editorial-4k.png",
+    "slab-dark-studio-4k.png",
+    "slab-dark-editorial-4k.png",
+    "/wallpapers/SlabLight",
+    "/wallpapers/SlabDark",
+    "/wallpapers/slab-light",
+    "/wallpapers/slab-dark",
+)
+
+removed_applet_prefixes = set()
+removed_applet_ids = {}
+for head, lines in blocks:
+    if not head:
+        continue
+    m = re.match(r"^(\[Containments\]\[(\d+)\]\[Applets\]\[(\d+)\])$", head)
+    if m and any(l.strip().startswith("plugin=org.kde.slab.") for l in lines):
+        removed_applet_prefixes.add(m.group(1))
+        removed_applet_ids.setdefault(m.group(2), set()).add(m.group(3))
+
+changed = False
+out_blocks = []
+for head, lines in blocks:
+    if head and any(head == p or head.startswith(p[:-1] + "][") for p in removed_applet_prefixes):
+        changed = True
+        continue
+    if head:
+        m_ord = re.match(r"^\[Containments\]\[(\d+)\]\[General\]$", head)
+        if m_ord and m_ord.group(1) in removed_applet_ids:
+            drop = removed_applet_ids[m_ord.group(1)]
+            new_lines = []
+            for l in lines:
+                if l.startswith("AppletOrder="):
+                    items = [x for x in l.split("=", 1)[1].split(";") if x and x not in drop]
+                    nl = "AppletOrder=" + ";".join(items)
+                    if nl != l:
+                        changed = True
+                    new_lines.append(nl)
+                else:
+                    new_lines.append(l)
+            lines = new_lines
+        if head.endswith("[Wallpaper][org.kde.image][General]"):
+            new_lines = []
+            for l in lines:
+                if l.startswith(("Image=", "PreviewImage=")) and any(tok in l for tok in slab_wall_tokens):
+                    changed = True
+                    continue
+                new_lines.append(l)
+            lines = new_lines
+    out_blocks.append((head, lines))
+
+if changed:
+    rendered = []
+    for head, lines in out_blocks:
+        if head is not None:
+            rendered.append(head)
+        rendered.extend(lines)
+    cfg_path.write_text("\n".join(rendered).rstrip() + "\n", encoding="utf-8", newline="\n")
+print("1" if changed else "0")
+PY
+)"
+    if [[ "$APPLETS_CLEANED" == "1" && -z "$restore_dir" && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
+      command -v plasma-apply-lookandfeel >/dev/null 2>&1 && plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout >/dev/null 2>&1 || true
+    fi
+  fi
+fi
+restore_key "${CONFIG_DIR}/plasmarc" "${restore_dir:-$BASELINE_DIR}/plasmarc" "Theme" "name" "$SLUG"
+restore_key "${CONFIG_DIR}/plasmarc" "${restore_dir:-$BASELINE_DIR}/plasmarc" "Theme" "name" "$DARK_SLUG"
+restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "TabBox" "LayoutName" "$SLUG"
+restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "theme" "__aurorae__svg__${SLUG}"
+restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "theme" "__aurorae__svg__${DARK_SLUG}"
+restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "library" "org.kde.kwin.aurorae.v2"
+restore_key "${CONFIG_DIR}/ksplashrc" "${restore_dir:-$BASELINE_DIR}/ksplashrc" "KSplash" "Theme" "$LNF_ID"
+restore_key "${CONFIG_DIR}/ksplashrc" "${restore_dir:-$BASELINE_DIR}/ksplashrc" "KSplash" "Theme" "$DARK_LNF_ID"
+restore_key "${CONFIG_DIR}/ksplashrc" "${restore_dir:-$BASELINE_DIR}/ksplashrc" "KSplash" "Engine" "KSplashQML"
+restore_key "${CONFIG_DIR}/kscreenlockerrc" "${restore_dir:-$BASELINE_DIR}/kscreenlockerrc" "Daemon" "Theme" "$LNF_ID"
+restore_key "${CONFIG_DIR}/kscreenlockerrc" "${restore_dir:-$BASELINE_DIR}/kscreenlockerrc" "Daemon" "Theme" "$DARK_LNF_ID"
 if [[ "$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
   GTK_TOUCHED="$(python3 - "${CONFIG_DIR}" "${BASELINE_DIR}" <<'PY'
 import configparser, os, sys, tempfile
@@ -601,4 +737,4 @@ if [[ "$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]] 
   systemctl --user restart plasma-plasmashell.service >/dev/null 2>&1 || true
 fi
 
-echo "Slab Light (${SLUG}) uninstalled cleanly."
+echo "Slab KDE (${SLUG} / ${DARK_SLUG}) uninstalled cleanly."

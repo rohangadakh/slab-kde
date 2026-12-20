@@ -11,7 +11,7 @@ DIST_DIR="${SCRIPT_DIR}/dist"
 EXTRAS_DIR="${SCRIPT_DIR}/extras"
 SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
 
-VERSION="1.1.9"
+VERSION="1.2.0"
 SLUG="slab-light"
 SCHEME="SlabLight"
 LNF_ID="org.kde.slab-light"
@@ -26,7 +26,8 @@ BACKUP_ROOT="${STATE_DIR}/slab-light/backups"
 BASELINE_DIR="${BACKUP_ROOT}/baseline"
 CUSTOM_PREFIX=0
 DRY_RUN=0
-APPLY=0
+APPLY=1
+NO_APPLY=0
 WITH_EXTRAS=0
 NO_EXTRAS=0
 WITH_GTK_CSS=0
@@ -34,36 +35,59 @@ WITH_SDDM=0
 NO_SDDM_THEME=0
 NO_LAYOUT=0
 NO_FONTS=0
-RESET_LAYOUT=0
+FONTS_OK=0
+BUNDLED_FONTS_COPIED=0
+RESET_LAYOUT=1
 FORCE_LIVE_SESSION=0
+THEME_MODE="light"
+MODE_LIGHT=0
+MODE_DARK=0
+LAST_BACKUP_DIR=""
 
 usage() {
   cat <<EOF
-Slab Light (slab-light) v${VERSION} — Neo-Brutalism KDE Plasma 6 Installer
+Slab KDE (slab-light / slab-dark) v${VERSION} — Neo-Brutalism KDE Plasma 6 Installer
 Author: Rohan Gadakh | Zero-Sudo Safe User Install
 
 Usage:
   ./install.sh [OPTIONS]
 
+Running ./install.sh with no flags installs both Light and Dark assets, copies bundled
+fonts and refreshes fc-cache, saves an immutable pre-Slab backup snapshot, applies the
+selected theme with Breeze cursors, and cleanly rebuilds the primary-screen top bar and
+floating centered dock.
+
 Options:
-  --prefix <dir>    Install under custom XDG data prefix (default: ~/.local/share)
-  --apply           Apply Global Theme, Color Scheme, Plasma Style, Aurorae, Splash, and Layout
-  --with-extras     Also install Kate syntax theme, Kitty config, and Alacritty config
-  --no-extras       Skip Konsole profile, Fastfetch config, and terminal/editor extras
-  --with-gtk-css    Opt-in: install GTK3/GTK4 Neo-Brutalist 8px-radius bordered CSS override (creates .bak backup)
-  --no-sddm-theme   Default: skip system-wide SDDM login theme (100% zero-sudo user install)
-  --with-sddm       Explicit opt-in: install SDDM login theme to /usr/share/sddm/themes (uses sudo)
-  --no-layout       Skip applying the custom Slab top-bar and floating dock layout
-  --reset-layout    Explicitly rebuild the primary-screen top/bottom panels (removes them first)
-  --no-fonts        Skip font availability checks and tips
+  --light               Select and apply Slab Light (non-interactive default)
+  --dark                Select and apply Slab Dark
+  --prefix <dir>        Install under custom XDG data prefix (default: ~/.local/share)
+  --no-apply            Copy files only without changing the active Plasma session
+  --keep-layout         Keep existing Plasma panels untouched instead of rebuilding them
+  --no-layout           Alias for --keep-layout
+  --with-extras         Also install Kate syntax theme, Kitty config, and Alacritty config
+  --no-extras           Skip Konsole profile, Fastfetch config, and terminal/editor extras
+  --with-gtk-css        Opt-in: install GTK3/GTK4 Neo-Brutalist bordered CSS override (creates .bak backup)
+  --no-sddm-theme       Default: skip system-wide SDDM login theme (100% zero-sudo user install)
+  --with-sddm           Explicit opt-in: install SDDM login theme to /usr/share/sddm/themes (uses sudo)
+  --no-fonts            Skip font availability checks and tips
   --force-live-session  Apply to the live D-Bus session even when HOME is redirected (sandbox guard override)
-  --dry-run         Print planned backups, copies, and KDE commands without modifying files
-  -h, --help        Show this help message
+  --dry-run             Print planned backups, copies, and KDE commands without modifying files
+  -h, --help            Show this help message
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --light)
+      MODE_LIGHT=1
+      THEME_MODE="light"
+      shift
+      ;;
+    --dark)
+      MODE_DARK=1
+      THEME_MODE="dark"
+      shift
+      ;;
     --prefix)
       if [[ $# -lt 2 || -z "${2:-}" || "${2}" == -* ]]; then
         echo "ERROR: --prefix requires a directory argument (got: ${2:-<missing>})" >&2
@@ -76,6 +100,12 @@ while [[ $# -gt 0 ]]; do
       ;;
     --apply)
       APPLY=1
+      NO_APPLY=0
+      shift
+      ;;
+    --no-apply)
+      APPLY=0
+      NO_APPLY=1
       shift
       ;;
     --with-extras)
@@ -98,11 +128,13 @@ while [[ $# -gt 0 ]]; do
       WITH_SDDM=1
       shift
       ;;
-    --no-layout)
+    --keep-layout|--no-layout)
       NO_LAYOUT=1
+      RESET_LAYOUT=0
       shift
       ;;
     --reset-layout)
+      NO_LAYOUT=0
       RESET_LAYOUT=1
       shift
       ;;
@@ -137,6 +169,11 @@ if [[ "$WITH_EXTRAS" -eq 1 && "$NO_EXTRAS" -eq 1 ]]; then
 fi
 if [[ "$WITH_SDDM" -eq 1 && "$NO_SDDM_THEME" -eq 1 ]]; then
   echo "ERROR: --with-sddm and --no-sddm-theme are mutually exclusive." >&2
+  usage >&2
+  exit 2
+fi
+if [[ "$MODE_LIGHT" -eq 1 && "$MODE_DARK" -eq 1 ]]; then
+  echo "ERROR: --light and --dark are mutually exclusive." >&2
   usage >&2
   exit 2
 fi
@@ -177,6 +214,14 @@ run_cmd() {
   fi
 }
 
+run_quiet() {
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] $*"
+  else
+    "$@" >/dev/null 2>&1 || true
+  fi
+}
+
 copy_tree() {
   local src="$1"
   local dst="$2"
@@ -212,7 +257,6 @@ preflight() {
     "${DIST_DIR}/aurorae/themes/${DARK_SLUG}"
     "${DIST_DIR}/icons/slab-icons-light"
     "${DIST_DIR}/icons/slab-icons-dark"
-    "${DIST_DIR}/icons/slab-cursors-light"
     "${DIST_DIR}/kwin/tabbox/${SLUG}"
     "${DIST_DIR}/kwin/scripts/slab-krunner-pos"
     "${DIST_DIR}/kwin/scripts/slab-window-gaps"
@@ -270,20 +314,24 @@ check_fonts() {
   if ! command -v fc-list >/dev/null 2>&1; then
     return 0
   fi
+  local fc_families
+  fc_families="$(fc-list : family 2>/dev/null || true)"
   local missing=()
   local fam
   for fam in "Plus Jakarta Sans" "JetBrains Mono"; do
-    if ! fc-list : family 2>/dev/null | grep -qiF "$fam"; then
+    if ! grep -qiF "$fam" <<< "$fc_families"; then
       missing+=("$fam")
     fi
   done
   if [[ ${#missing[@]} -gt 0 ]]; then
-    echo "Font check: missing fonts used by Slab Light: ${missing[*]}"
-    echo "  Bundled fonts live in ${PREFIX}/fonts/${SLUG}; run fc-cache -f ${PREFIX}/fonts if they are not detected."
+    FONTS_OK=0
+    echo "Font check: missing fonts used by ${ACTIVE_LABEL}: ${missing[*]}"
+    echo "  Bundled shared fonts live in ${PREFIX}/fonts/${SLUG}; run fc-cache -f ${PREFIX}/fonts if they are not detected."
     echo "  Tip (Fedora): sudo dnf install jetbrains-mono-fonts"
     echo "  Tip (Arch):   sudo pacman -S ttf-jetbrains-mono"
     echo "  Tip (Ubuntu): sudo apt install fonts-jetbrains-mono"
   else
+    FONTS_OK=1
     echo "Font check: Plus Jakarta Sans and JetBrains Mono detected."
   fi
 }
@@ -337,6 +385,7 @@ create_backup() {
     origin="pre-slab"
   fi
   if [[ "$DRY_RUN" -eq 1 ]]; then
+    LAST_BACKUP_DIR="$backup_dir"
     echo "[dry-run] create ${origin} backup snapshot at ${backup_dir}/ with manifest.json"
     if [[ ! -f "${BASELINE_DIR}/manifest.json" ]]; then
       echo "[dry-run] write immutable pre-Slab baseline at ${BASELINE_DIR}/ (once only)"
@@ -347,6 +396,7 @@ create_backup() {
     backup_into "$BASELINE_DIR" "pre-slab" "$ts"
   fi
   backup_into "$backup_dir" "$origin" "$ts"
+  LAST_BACKUP_DIR="$backup_dir"
   echo "Saved ${origin} config backup snapshot to ${backup_dir}"
   if [[ -f "${BASELINE_DIR}/manifest.json" ]]; then
     echo "Immutable pre-Slab baseline: ${BASELINE_DIR}"
@@ -375,7 +425,38 @@ BACKUP_FILES=(
 
 preflight
 
-echo "Installing Slab Light (${SLUG}) v${VERSION} to ${PREFIX} ..."
+if [[ "$MODE_LIGHT" -eq 0 && "$MODE_DARK" -eq 0 && "$APPLY" -eq 1 && "$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && -t 0 ]]; then
+  echo "Select Slab KDE variant to apply:"
+  echo "  1) Slab Light (Warm Risograph Paper, default)"
+  echo "  2) Slab Dark (Warm Obsidian)"
+  printf "Choice [1/2]: "
+  read -r _slab_choice || _slab_choice=""
+  if [[ "${_slab_choice}" == "2" || "${_slab_choice,,}" == "dark" ]]; then
+    THEME_MODE="dark"
+  else
+    THEME_MODE="light"
+  fi
+fi
+
+if [[ "$THEME_MODE" == "dark" ]]; then
+  ACTIVE_SLUG="$DARK_SLUG"
+  ACTIVE_SCHEME="$DARK_SCHEME"
+  ACTIVE_LNF="$DARK_LNF_ID"
+  ACTIVE_ICONS="slab-icons-dark"
+  ACTIVE_CURSOR="breeze_cursors"
+  ACTIVE_LABEL="Slab Dark"
+  ACTIVE_WALL_DEFAULT="slab-dark-editorial-4k.png"
+else
+  ACTIVE_SLUG="$SLUG"
+  ACTIVE_SCHEME="$SCHEME"
+  ACTIVE_LNF="$LNF_ID"
+  ACTIVE_ICONS="slab-icons-light"
+  ACTIVE_CURSOR="Breeze_Light"
+  ACTIVE_LABEL="Slab Light"
+  ACTIVE_WALL_DEFAULT="slab-light-editorial-4k.png"
+fi
+
+echo "Installing ${ACTIVE_LABEL} (${ACTIVE_SLUG}) v${VERSION} to ${PREFIX} ..."
 
 if [[ "$CUSTOM_PREFIX" -eq 0 ]]; then
   create_backup
@@ -401,7 +482,6 @@ copy_tree "${DIST_DIR}/icons/slab-icons-light" "${PREFIX}/icons/slab-icons-light
 if [[ -d "${DIST_DIR}/icons/slab-icons-dark" ]]; then
   copy_tree "${DIST_DIR}/icons/slab-icons-dark" "${PREFIX}/icons/slab-icons-dark"
 fi
-copy_tree "${DIST_DIR}/icons/slab-cursors-light" "${PREFIX}/icons/slab-cursors-light"
 copy_tree "${DIST_DIR}/kwin/tabbox/${SLUG}" "${PREFIX}/kwin/tabbox/${SLUG}"
 copy_tree "${DIST_DIR}/kwin/scripts/slab-krunner-pos" "${PREFIX}/kwin/scripts/slab-krunner-pos"
 copy_tree "${DIST_DIR}/kwin/scripts/slab-window-gaps" "${PREFIX}/kwin/scripts/slab-window-gaps"
@@ -450,12 +530,19 @@ fi
 
 if [[ -d "${DIST_DIR}/fonts" ]]; then
   copy_tree "${DIST_DIR}/fonts" "${PREFIX}/fonts/${SLUG}"
+  BUNDLED_FONTS_COPIED=1
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] chmod dirs 0755 files 0644 on ${PREFIX}/fonts/${SLUG}"
+  else
+    find "${PREFIX}/fonts/${SLUG}" -type d -exec chmod 0755 {} +
+    find "${PREFIX}/fonts/${SLUG}" -type f -exec chmod 0644 {} +
+  fi
   if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]] && command -v fc-cache >/dev/null 2>&1; then
     run_cmd fc-cache -f "${PREFIX}/fonts" || true
   fi
 fi
 
-if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
   check_fonts
 fi
 
@@ -522,7 +609,7 @@ if [[ "$APPLY" -eq 1 ]]; then
   if [[ "$CUSTOM_PREFIX" -eq 1 ]]; then
     echo "WARNING: Detected sandboxed HOME; skipping live D-Bus session apply to protect host desktop."
   else
-    echo "Applying Slab Light to current KDE Plasma 6 session..."
+    echo "Applying ${ACTIVE_LABEL} to current KDE Plasma 6 session..."
     if command -v kpackagetool6 >/dev/null 2>&1; then
       for pid in org.kde.slab.island org.kde.slab.deck org.kde.slab.pager org.kde.slab.hub org.kde.slab.widget.clock org.kde.slab.widget.notes org.kde.slab.widget.media org.kde.slab.widget.timer; do
         if [[ "$DRY_RUN" -eq 1 ]]; then
@@ -536,10 +623,9 @@ if [[ "$APPLY" -eq 1 ]]; then
     fi
     command -v gtk-update-icon-cache >/dev/null 2>&1 && run_cmd gtk-update-icon-cache -f -t "${PREFIX}/icons/slab-icons-light" || true
     command -v gtk-update-icon-cache >/dev/null 2>&1 && run_cmd gtk-update-icon-cache -f -t "${PREFIX}/icons/slab-icons-dark" || true
-    command -v gtk-update-icon-cache >/dev/null 2>&1 && run_cmd gtk-update-icon-cache -f -t "${PREFIX}/icons/slab-cursors-light" || true
-    command -v plasma-apply-colorscheme >/dev/null 2>&1 && run_cmd plasma-apply-colorscheme "${SCHEME}" || true
-    command -v plasma-apply-desktoptheme >/dev/null 2>&1 && run_cmd plasma-apply-desktoptheme "${SLUG}" || true
-    CURRENT_SLAB_WALL="$(python3 - "${CONFIG_DIR}/plasma-org.kde.plasma.desktop-appletsrc" "${PREFIX}/wallpapers/${SCHEME}" <<'PY'
+    command -v plasma-apply-colorscheme >/dev/null 2>&1 && run_cmd plasma-apply-colorscheme "${ACTIVE_SCHEME}" || true
+    command -v plasma-apply-desktoptheme >/dev/null 2>&1 && run_cmd plasma-apply-desktoptheme "${ACTIVE_SLUG}" || true
+    CURRENT_SLAB_WALL="$(python3 - "${CONFIG_DIR}/plasma-org.kde.plasma.desktop-appletsrc" "${PREFIX}/wallpapers/${ACTIVE_SCHEME}" <<'PY'
 import configparser
 import sys
 from pathlib import Path
@@ -571,14 +657,31 @@ PY
       if [[ -n "${CURRENT_SLAB_WALL}" ]]; then
         run_cmd plasma-apply-wallpaperimage "${CURRENT_SLAB_WALL}" || true
       else
-        run_cmd plasma-apply-wallpaperimage "${PREFIX}/wallpapers/${SCHEME}/slab-light-editorial-4k.png" || true
+        run_cmd plasma-apply-wallpaperimage "${PREFIX}/wallpapers/${ACTIVE_SCHEME}/${ACTIVE_WALL_DEFAULT}" || true
       fi
     fi
-    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage "${LNF_ID}" || true
-    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file ksplashrc --group KSplash --key Theme "${LNF_ID}" || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage "${ACTIVE_LNF}" || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file ksplashrc --group KSplash --key Theme "${ACTIVE_LNF}" || true
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML || true
-    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group Icons --key Theme slab-icons-light || true
-    command -v plasma-apply-cursortheme >/dev/null 2>&1 && run_cmd plasma-apply-cursortheme slab-cursors-light || true
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group Icons --key Theme "${ACTIVE_ICONS}" || true
+    if [[ "$NO_FONTS" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]] && [[ "$FONTS_OK" -eq 1 || "$BUNDLED_FONTS_COPIED" -eq 1 ]]; then
+      if command -v kwriteconfig6 >/dev/null 2>&1; then
+        UI_FONT="Plus Jakarta Sans"
+        MONO_FONT="JetBrains Mono"
+        if [[ -f "${SCRIPT_DIR}/design/tokens.json" ]] && command -v python3 >/dev/null 2>&1; then
+          UI_FONT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["typography"]["ui_font"])' "${SCRIPT_DIR}/design/tokens.json" 2>/dev/null || echo "Plus Jakarta Sans")"
+          MONO_FONT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["typography"]["mono_font"])' "${SCRIPT_DIR}/design/tokens.json" 2>/dev/null || echo "JetBrains Mono")"
+        fi
+        run_cmd kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group General --key font "${UI_FONT},10,-1,5,400,0,0,0,0,0" || true
+        run_cmd kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group General --key menuFont "${UI_FONT},10,-1,5,400,0,0,0,0,0" || true
+        run_cmd kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group General --key toolBarFont "${UI_FONT},10,-1,5,400,0,0,0,0,0" || true
+        run_cmd kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group General --key smallestReadableFont "${UI_FONT},8,-1,5,400,0,0,0,0,0" || true
+        run_cmd kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group General --key fixed "${MONO_FONT},10,-1,5,400,0,0,0,0,0" || true
+        run_cmd kwriteconfig6 --file "${CONFIG_DIR}/kdeglobals" --group WM --key activeFont "${UI_FONT},10,-1,5,600,0,0,0,0,0" || true
+      fi
+    fi
+    command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme "${ACTIVE_CURSOR}" || true
+    command -v plasma-apply-cursortheme >/dev/null 2>&1 && run_cmd plasma-apply-cursortheme "${ACTIVE_CURSOR}" || true
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "${SLUG}" || true
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kwinrc --group Plugins --key slab-krunner-posEnabled true || true
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kwinrc --group Plugins --key slab-window-gapsEnabled true || true
@@ -586,9 +689,15 @@ PY
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key ShowPopupTimeout false || true
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupTimeout 5000 || true
     command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file plasmanotifyrc --group Notifications --key LowPriorityPopups false || true
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+      echo "[dry-run] write ${STATE_DIR}/slab-light/theme_mode.json -> {\"mode\": \"${THEME_MODE}\"}"
+    else
+      mkdir -p "${STATE_DIR}/slab-light"
+      printf '{"mode": "%s"}\n' "${THEME_MODE}" > "${STATE_DIR}/slab-light/theme_mode.json"
+    fi
 
     if [[ "$NO_EXTRAS" -eq 0 ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
-      run_cmd kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "${SCHEME}.profile" || true
+      run_cmd kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "${ACTIVE_SCHEME}.profile" || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key TabBarPosition Top || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key TabBarVisibility ShowTabBarWhenNeeded || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key ExpandTabWidth false || true
@@ -596,22 +705,23 @@ PY
     fi
 
     if [[ -x "/usr/libexec/plasma-apply-aurorae" ]]; then
-      run_cmd /usr/libexec/plasma-apply-aurorae "__aurorae__svg__${SLUG}" || true
+      run_cmd /usr/libexec/plasma-apply-aurorae "__aurorae__svg__${ACTIVE_SLUG}" || true
     elif command -v kwriteconfig6 >/dev/null 2>&1; then
       run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae.v2
-      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${SLUG}"
+      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${ACTIVE_SLUG}"
     fi
 
     if command -v kvantummanager >/dev/null 2>&1; then
-      run_cmd kvantummanager --set "${SCHEME}" || true
+      run_cmd kvantummanager --set "${ACTIVE_SCHEME}" || true
       command -v kwriteconfig6 >/dev/null 2>&1 && run_cmd kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum || true
     fi
 
     if [[ "$NO_LAYOUT" -eq 0 && -f "${SCRIPTS_DIR}/setup_slab_layout.sh" ]]; then
+      echo "Rebuilding primary-screen panels (backup snapshot: ${LAST_BACKUP_DIR:-${BASELINE_DIR}})..."
       if [[ "$RESET_LAYOUT" -eq 1 ]]; then
-        run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh" --reset-layout
+        run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh" --reset-layout "--${THEME_MODE}"
       else
-        run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh"
+        run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh" "--${THEME_MODE}"
       fi
     fi
 
@@ -623,13 +733,13 @@ PY
     fi
 
     if command -v qdbus6 >/dev/null 2>&1; then
-      run_cmd qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups || true
-      run_cmd qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups || true
-      run_cmd qdbus6 org.kde.KWin /KWin reconfigure || true
+      run_quiet qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups
+      run_quiet qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups
+      run_quiet qdbus6 org.kde.KWin /KWin reconfigure
     elif command -v qdbus-qt6 >/dev/null 2>&1; then
-      run_cmd qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups || true
-      run_cmd qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups || true
-      run_cmd qdbus-qt6 org.kde.KWin /KWin reconfigure || true
+      run_quiet qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups
+      run_quiet qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups
+      run_quiet qdbus-qt6 org.kde.KWin /KWin reconfigure
     fi
   fi
 fi
@@ -701,12 +811,19 @@ fi
 
 cat <<EOF
 
-Slab Light (${SLUG}) v${VERSION} installation complete!
+${ACTIVE_LABEL} (${ACTIVE_SLUG}) v${VERSION} installation complete!
+Backup:
+  - Baseline snapshot: ${BASELINE_DIR}
+  - Latest snapshot:   ${LAST_BACKUP_DIR:-none}
 Extras:
-  - Fastfetch: fastfetch --config ${CONFIG_DIR}/fastfetch/${SLUG}.jsonc
-  - Konsole:   Select profile "Slab Light" (${PREFIX}/konsole/${SCHEME}.profile)
-  - Chrome:    chrome://extensions -> Developer Mode -> Load unpacked -> extras/chrome-${SLUG}
-Layout:
-  - Default: preserve existing panels and pinned dock launchers.
-  - Clean rebuild: ./install.sh --apply --reset-layout
+  - Fastfetch: fastfetch --config ${CONFIG_DIR}/fastfetch/${ACTIVE_SLUG}.jsonc
+  - Konsole:   Select profile "${ACTIVE_LABEL}" (${PREFIX}/konsole/${ACTIVE_SCHEME}.profile)
+  - Chrome:    chrome://extensions -> Developer Mode -> Load unpacked -> extras/chrome-${ACTIVE_SLUG}
+Notes:
+  - Plasma Shell restarts automatically to apply panels and theme caches.
+  - Reopen open apps or log out and back in if updated fonts do not appear immediately.
+Optional flags:
+  - Keep existing panels: ./install.sh --keep-layout
+  - Copy files only:      ./install.sh --no-apply
+  - Switch variant:       ./install.sh --dark  (or ./install.sh --light)
 EOF

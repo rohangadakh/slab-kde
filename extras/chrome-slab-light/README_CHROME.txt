@@ -1,4 +1,4 @@
-Slab Light v1.1.9 — Google Chrome / Chromium Theme
+Slab Light v1.2.0 — Google Chrome / Chromium Theme
 Author: Rohan Gadakh <>
 
 Install locally in Chrome / Chromium:

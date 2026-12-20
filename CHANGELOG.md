@@ -2,6 +2,16 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.0] - 2026-12-20 (Zero-Flag Install, Clean Uninstall Restore, Breeze Default Cursors)
+
+- Changed bare `./install.sh` to install both Light and Dark packages, copy bundled fonts and run `fc-cache`, save an immutable pre-Slab backup snapshot (printing the path before panel changes), apply the selected variant, and rebuild primary-screen top and bottom panels automatically without requiring `--apply` or `--reset-layout`.
+- Added interactive Light/Dark choice in `./install.sh` with `--light` and `--dark` flags for non-interactive runs, plus `--keep-layout` (`--no-layout` alias) and `--no-apply`. Kept `--apply` and `--reset-layout` as silent compatibility aliases.
+- Suppressed stray `true`/`false` stdout from KWin `loadEffect` D-Bus calls and `evaluateScript` output so layout configuration no longer prints a trailing `false`.
+- Upgraded `./uninstall.sh` to automatically restore the pre-Slab baseline backup by default, clean stale Slab keys in `kdeglobals`, `kcminputrc` (resetting `slab-cursors-*`), and `plasma-org.kde.plasma.desktop-appletsrc` (Slab wallpaper paths and widget entries), fall back to `plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout` when no baseline backup exists, remove legacy `slab-cursors-*` folders/symlinks, and restart `plasma-plasmashell.service`.
+- Removed custom `slab-cursors-light` from this release (`dist/`, `release/`, installers, and build wiring) while keeping `scripts/build_cursors.py` parked for a future relaunch. Default cursors are now `Breeze_Light` (Light) and `breeze_cursors` (Dark) across Global Theme `contents/defaults` and installers.
+- Skipped `check_fonts` during `--dry-run` so bundled Plus Jakarta Sans and JetBrains Mono are only checked after real installation and `fc-cache -f`.
+- Updated `README.md`, `STORE_LISTING.md` (covering both Dark `p/2384864` and Light `p/2384881` pages), and `LAUNCH_CHECKLIST.md` to v1.2.0.
+
 ## [1.1.9] - 2026-12-19 (Final Backlash Shield: Sandbox Guard, Locale Hardening, ANSI Contrast & Repo Dedupe)
 
 - Added `IS_SANDBOX_HOME` protection in `install.sh` and `uninstall.sh` so redirected-`HOME` runs never invoke `systemctl --user restart`, `busctl --user`, `qdbus*`, `gsettings`, `fc-cache`, or `kbuildsycoca6` against the host session.

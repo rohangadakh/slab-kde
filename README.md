@@ -2,14 +2,14 @@
 
 <img src="previews/showcase/logo.png" alt="Slab logo" width="520" />
 
-# Slab KDE v1.1.9
+# Slab KDE v1.2.0
 
 **Neo-Brutalist KDE Plasma 6 suite in Warm Risograph Light and Warm Obsidian Dark.**
 
 > **Warm Risograph Paper · Crisp `#1C1B19` Ink Frames · Hard Offset Shadows · Zero Blur · Zero `sudo` by Default**
 
 [![CI Verify](https://github.com/rohangadakh/slab-kde/actions/workflows/verify.yml/badge.svg)](https://github.com/rohangadakh/slab-kde/actions/workflows/verify.yml)
-[![Release v1.1.9](https://img.shields.io/badge/release-v1.1.9-F2B13C?style=flat-square)](https://github.com/rohangadakh/slab-kde/releases)
+[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-F2B13C?style=flat-square)](https://github.com/rohangadakh/slab-kde/releases)
 [![KDE Plasma 6.2+ (Wayland)](https://img.shields.io/badge/KDE_Plasma-6.2%2B_%28Wayland%29-8DB4FF?style=flat-square)](https://kde.org/plasma-desktop/)
 [![License: GPL-3.0 / CC-BY-SA-4.0](https://img.shields.io/badge/license-GPL--3.0_%2F_CC--BY--SA--4.0-1C1B19?style=flat-square)](https://github.com/rohangadakh/slab-kde/blob/main/LICENSE)
 
@@ -20,121 +20,57 @@
 
 ## Showcase
 
-Widgets, desktop, and the Control Center in both finishes:
+Dashboard, Konsole, and Dolphin in both finishes:
 
 | Slab Dark | Slab Light |
 | :---: | :---: |
-| ![Slab Dark widgets, desktop and Control Center](previews/showcase/dark-theme/widgets-desktop-control-center-dark.png) | ![Slab Light widgets, desktop and Control Center](previews/showcase/light-theme/widgets-desktop-control-center-light.png) |
+| **Dashboard**<br>![Slab Dark dashboard](previews/showcase/dark-theme/dashboard-dark.png) | **Dashboard**<br>![Slab Light dashboard](previews/showcase/light-theme/dashboard-light.png) |
+| **Konsole & Dolphin**<br>![Slab Dark Konsole and Dolphin](previews/showcase/dark-theme/konsole-dolphin-dark.png) | **Konsole & Dolphin**<br>![Slab Light Konsole and Dolphin](previews/showcase/light-theme/konsole-dolphin-light.png) |
 
-## Quick Install & Extras
+## Quick Start
 
 ```bash
 git clone https://github.com/rohangadakh/slab-kde.git
 cd slab-kde
-./install.sh --apply
+./install.sh
 ```
 
-**Jump to:** [Quick Install](#quick-install) · [Full Extras Install](#full-extras-install) · [Custom Flag Combos](#custom-flag-combos) · [Installer Options](#installer-options)
+**Jump to:** [Quick Install](#quick-install) · [Full Extras Install](#full-extras-install) · [Custom Flag Combos](#custom-flag-combos) · [Installer Options](#installer-options) · [Chrome Themes](#chrome-themes)
 
 ### Optional Extras
 
-<table width="100%">
-<thead>
-<tr>
-<th align="left" width="24%">Flag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
-<th align="left" width="76%">What it adds</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--with-extras</code></td>
-<td>Kate, Kitty, and Alacritty color themes</td>
-</tr>
-<tr>
-<td><code>--with-gtk-css</code></td>
-<td>Opt-in GTK3/GTK4 <code>gtk.css</code> Neo-Brutalist framed override (backs up your existing <code>gtk.css</code>)</td>
-</tr>
-<tr>
-<td><code>--with-sddm</code></td>
-<td>Opt-in SDDM login screen install (prompts for <code>sudo</code>)</td>
-</tr>
-</tbody>
-</table>
+| Flag | What it adds |
+| :--- | :--- |
+| `--with-extras` | Kate, Kitty, and Alacritty color themes |
+| `--with-gtk-css` | Opt-in GTK3/GTK4 `gtk.css` Neo-Brutalist framed override (backs up your existing `gtk.css`) |
+| `--with-sddm` | Opt-in SDDM login screen install (prompts for `sudo`) |
 
-**Chrome MV3:** open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** → `extras/chrome-slab-light` (Light) or `extras/chrome-slab-dark` (Dark).
+Browser theme setup is covered in [Chrome Themes](#chrome-themes).
 
 ## Index
 
-<table width="100%">
-<thead>
-<tr>
-<th align="center" width="6%">#</th>
-<th align="left" width="34%">Section</th>
-<th align="left" width="60%">Contents</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="center">1</td>
-<td><a href="#showcase">Showcase</a></td>
-<td>Slab Dark and Slab Light hero previews side by side.</td>
-</tr>
-<tr>
-<td align="center">2</td>
-<td><a href="#full-light-dark-gallery">Full Light &amp; Dark Gallery</a></td>
-<td>Desktop, Dashboard, Kickoff, KRunner, Control Center, notifications, media player, weather, stopwatch, Konsole, and Dolphin in both finishes.</td>
-</tr>
-<tr>
-<td align="center">3</td>
-<td><a href="#compatibility-matrix">Compatibility Matrix</a></td>
-<td>Verified platform, Plasma and Qt minimums, X11 limits, and distro notes.</td>
-</tr>
-<tr>
-<td align="center">4</td>
-<td><a href="#complete-v119-stack">Complete v1.1.9 Stack</a></td>
-<td>Global Theme, SDDM, Plasma widgets, and terminal and browser extras.</td>
-</tr>
-<tr>
-<td align="center">5</td>
-<td><a href="#slab-dark-warm-obsidian--instant-lightdark-toggle">Slab Dark &amp; Instant Toggle</a></td>
-<td>The Warm Obsidian variant and instant Light/Dark switching commands.</td>
-</tr>
-<tr>
-<td align="center">6</td>
-<td><a href="#installation">Installation</a></td>
-<td>Quick Install, full extras, flag combinations, KDE Store cat121, installer options, and uninstall.</td>
-</tr>
-<tr>
-<td align="center">7</td>
-<td><a href="#licenses--third-party-assets">Licenses &amp; Third-Party Assets</a></td>
-<td>GPL-3.0-or-later, wallpaper and asset licenses, and the Fedora trademark notice.</td>
-</tr>
-<tr>
-<td align="center">8</td>
-<td><a href="#faq">FAQ</a></td>
-<td>Distro support, panel safety, uninstall, weather privacy, and the Kickoff avatar color.</td>
-</tr>
-<tr>
-<td align="center">9</td>
-<td><a href="#contributing--development">Contributing &amp; Development</a></td>
-<td>Build dependencies and the CI verification gate.</td>
-</tr>
-<tr>
-<td align="center">10</td>
-<td><a href="#deterministic-build-verification--local-packaging">Deterministic Build, Verification &amp; Local Packaging</a></td>
-<td>Offline deterministic build, verification, and local release packaging.</td>
-</tr>
-</tbody>
-</table>
+- [Showcase](#showcase)
+- [Quick Start](#quick-start)
+- [Full Light and Dark Gallery](#full-light-and-dark-gallery)
+- [Compatibility Matrix](#compatibility-matrix)
+- [Complete v1.2.0 Stack](#complete-v120-stack)
+- [Slab Dark and Instant Light/Dark Toggle](#slab-dark-and-instant-lightdark-toggle)
+- [Installation](#installation)
+- [Chrome Themes](#chrome-themes)
+- [Licenses and Third-Party Assets](#licenses-and-third-party-assets)
+- [FAQ](#faq)
+- [Contributing and Development](#contributing-and-development)
+- [Deterministic Build, Verification, and Local Packaging](#deterministic-build-verification-and-local-packaging)
 
-<a id="full-light-dark-gallery"></a>
+## Full Light and Dark Gallery
+
 <details open>
-<summary><strong>View Full Light & Dark Gallery</strong></summary>
+<summary><strong>View Full Light &amp; Dark Gallery</strong></summary>
 
 | Slab Dark | Slab Light |
 | :---: | :---: |
+| **Widgets, Desktop & Control Center**<br>![Slab Dark widgets, desktop and Control Center](previews/showcase/dark-theme/widgets-desktop-control-center-dark.png) | **Widgets, Desktop & Control Center**<br>![Slab Light widgets, desktop and Control Center](previews/showcase/light-theme/widgets-desktop-control-center-light.png) |
 | **Desktop**<br>![Slab Dark desktop](previews/showcase/dark-theme/desktop.png) | **Desktop**<br>![Slab Light desktop](previews/showcase/light-theme/desktop-light.png) |
-| **Dashboard**<br>![Slab Dark dashboard](previews/showcase/dark-theme/dashboard-dark.png) | **Dashboard**<br>![Slab Light dashboard](previews/showcase/light-theme/dashboard-light.png) |
 | **Kickoff**<br>![Slab Dark Kickoff](previews/showcase/dark-theme/kickoff-dark.png) | **Kickoff**<br>![Slab Light Kickoff](previews/showcase/light-theme/kickoff-light.png) |
 | **KRunner**<br>![Slab Dark KRunner](previews/showcase/dark-theme/krunner-dark.png) | **KRunner**<br>![Slab Light KRunner](previews/showcase/light-theme/krunner-light.png) |
 | **Control Center**<br>![Slab Dark Control Center](previews/showcase/dark-theme/control-center-dark.png) | **Control Center**<br>![Slab Light Control Center](previews/showcase/light-theme/control-center-light.png) |
@@ -147,50 +83,53 @@ cd slab-kde
 
 </details>
 
-<a id="compatibility-matrix"></a>
+## Compatibility Matrix
+
 <details>
-<summary><strong>Compatibility Matrix</strong></summary>
+<summary><strong>View Compatibility Matrix</strong></summary>
 
 | Platform | Status | Notes |
 | :--- | :--- | :--- |
 | **KDE Plasma 6.8.1 · Wayland (Fedora 45 KDE)** | **Verified** | Primary live desktop development and verification target for every release gate. |
 | KDE Plasma 6.2+ (Qt 6.7+) | Supported | Core theme packages and widgets require Plasma 6.2+ and Qt 6.7+ (per-corner radii in QML). Plasma 5 is blocked cleanly upfront by `install.sh`. |
 | X11 session | Partial | Designed for Plasma 6 Wayland. On X11, colors, Kvantum, Aurorae, icons, Dynamic Island, Control Center, and widgets work, while the full-screen Slab Hub overlay requires Wayland layer-shell (`layer-shell-qt`). |
-| Fedora | Supported | Live-verified; `dnf5` / `dnf` install guidance in the installer. |
+| Fedora | Supported | Live-verified with `dnf5` / `dnf` install guidance in the installer. |
 | Arch / CachyOS / EndeavourOS | Tested offline/sandboxed | `pacman` / `checkupdates` detection and distro Kickoff icon gate. |
 | openSUSE | Tested offline/sandboxed | `zypper` detection and distro Kickoff icon gate. |
 | Debian / Kubuntu | Tested offline/sandboxed | `apt` / `pkcon` detection and Plasma 5 guard for Kubuntu 24.04 LTS. |
-| Fedora Kinoite / Bazzite / SteamOS | User-space supported | Default `./install.sh --apply` works with read-only `/usr`; `--with-sddm` detects read-only `/usr` and skips cleanly. |
+| Fedora Kinoite / Bazzite / SteamOS | User-space supported | Default `./install.sh` works with read-only `/usr`. `--with-sddm` detects read-only `/usr` and skips cleanly. |
 
 Slab KDE is a data-only Plasma theme plus opt-in widgets. No system-wide files are written unless you explicitly request SDDM with `--with-sddm`.
 
 </details>
 
-<a id="complete-v119-stack"></a>
+## Complete v1.2.0 Stack
+
 <details>
-<summary><strong>Complete v1.1.9 Stack</strong></summary>
+<summary><strong>View Complete v1.2.0 Stack</strong></summary>
 
-Four core desktop widgets ship with Slab Hub → Widgets: Flip Clock, Desk Notepad, Vinyl Player, and Stopwatch, each with a real miniature preview and a one-click full-width Add button.
+Four core desktop widgets ship with Slab Hub Widgets: Flip Clock, Desk Notepad, Vinyl Player, and Stopwatch, each with a real miniature preview and a one-click full-width Add button.
 
-- **Global Theme (`org.kde.slab-light`):** Self-contained `Plasma/LookAndFeel` package with Neo-Brutalist Boot Splash (`Splash.qml`), multi-monitor Lock Screen (`LockScreen.qml` + Bento flip clock + Caps Lock badge + power actions), On-Screen Display (`Osd.qml`), bundled `1.5px` Hugeicons SVGs, and System Settings previews (`preview.png`, `fullscreenpreview.jpg`).
-- **Opt-In Qt6 SDDM Login Screen (`dist/sddm/slab-light`):** Visual twin of the Lock Screen with user switcher, session selector, keyboard layout pill, and power controls (`./install.sh --with-sddm`).
+- **Global Themes (`org.kde.slab-light` / `org.kde.slab-dark`):** Self-contained `Plasma/LookAndFeel` packages with Neo-Brutalist Boot Splash (`Splash.qml`), multi-monitor Lock Screen (`LockScreen.qml` + Bento flip clock + Caps Lock badge + power actions), On-Screen Display (`Osd.qml`), bundled `1.5px` Hugeicons SVGs, Breeze cursor defaults, and System Settings previews (`preview.png`, `fullscreenpreview.jpg`).
+- **Opt-In Qt6 SDDM Login Screens (`dist/sddm/slab-light` / `dist/sddm/slab-dark`):** Visual twin of the Lock Screen with user switcher, session selector, keyboard layout pill, and power controls (`./install.sh --with-sddm`).
 - **Plasma 6 Desktop & Widgets:**
-  - `slab-light` Plasma Style + `SlabLight.colors` + `SlabLight` Kvantum theme
-  - Aurorae v2 Window Decoration (`decoration.svg` + 10-button × 8-state SVG matrix) + KWin TabBox + `slab-krunner-pos` + `slab-window-gaps`
-  - `org.kde.slab.island` (`Slab Strip` `384×282` Dynamic Island + calendar reminders), `org.kde.slab.deck` (`Slab Deck` `376×374` Control Center), `org.kde.slab.pager` (`Slab Pager`), and `org.kde.slab.hub` (`Slab Hub` `Meta+Shift+D` + `30×30` top-bar chip with `#8DB4FF` brightness slider).
+  - `slab-light` and `slab-dark` Plasma Styles + `SlabLight.colors` / `SlabDark.colors` + `SlabLight` / `SlabDark` Kvantum themes
+  - Aurorae v2 Window Decorations (`decoration.svg` + 10-button x 8-state SVG matrix) + KWin TabBox + `slab-krunner-pos` + `slab-window-gaps`
+  - `org.kde.slab.island` (`Slab Strip` `384x282` Dynamic Island + calendar reminders), `org.kde.slab.deck` (`Slab Deck` `376x374` Control Center), `org.kde.slab.pager` (`Slab Pager`), and `org.kde.slab.hub` (`Slab Hub` `Meta+Shift+D` + `30x30` top-bar chip with `#8DB4FF` brightness slider)
 - **Terminal, Editor & Browser Extras (`extras/`):**
-  - **Fastfetch:** `extras/fastfetch/slab-light.jsonc` (high-contrast boxed card for `#FBF7F0` paper Konsole)
-  - **Konsole:** `dist/konsole/SlabLight.colorscheme` + `extras/konsole/SlabLight.profile`
-  - **Chrome / Chromium (MV3):** `extras/chrome-slab-light/manifest.json` and `extras/chrome-slab-dark/manifest.json` (`chrome://extensions` -> `Load unpacked` on either folder)
+  - **Fastfetch:** `extras/fastfetch/slab-light.jsonc` and `extras/fastfetch/slab-dark.jsonc`
+  - **Konsole:** `dist/konsole/SlabLight.colorscheme` / `SlabDark.colorscheme` + `extras/konsole/SlabLight.profile` / `SlabDark.profile`
+  - **Chrome / Chromium (MV3):** `extras/chrome-slab-light/` and `extras/chrome-slab-dark/` (see [Chrome Themes](#chrome-themes))
   - **Kate / Kitty / Alacritty / Opt-In GTK CSS**
 
 </details>
 
-<a id="slab-dark-warm-obsidian--instant-lightdark-toggle"></a>
-<details>
-<summary><strong>Slab Dark (Warm Obsidian) + Instant Light/Dark Toggle</strong></summary>
+## Slab Dark and Instant Light/Dark Toggle
 
-Slab Dark (`slab-dark`) ships alongside Slab Light: `SlabDark.colors`, `SlabDark` Kvantum, `slab-dark` Plasma Style and Aurorae (Hero Yellow `#FFE066` titlebar), `slab-icons-dark`, Slab Studio Dark wallpaper, `org.kde.slab-dark` Global Theme (Splash, Lock Screen, OSD), opt-in `slab-dark` SDDM, and dark Konsole/Fastfetch/Chrome extras - all generated from the `dark` palette in `design/tokens.json` by Rohan Gadakh.
+<details>
+<summary><strong>View Slab Dark &amp; Instant Toggle Details</strong></summary>
+
+Slab Dark (`slab-dark`) ships alongside Slab Light: `SlabDark.colors`, `SlabDark` Kvantum, `slab-dark` Plasma Style and Aurorae (Hero Yellow `#FFE066` titlebar), `slab-icons-dark`, Slab Studio Dark wallpaper, `org.kde.slab-dark` Global Theme (Splash, Lock Screen, OSD), opt-in `slab-dark` SDDM, and dark Konsole/Fastfetch/Chrome extras. All variants are generated from `design/tokens.json` by Rohan Gadakh.
 
 Flip the whole desktop instantly with the Sun/Moon chip in the Control Center (Slab Deck) header, or from any terminal:
 
@@ -204,108 +143,138 @@ Switching is atomic and non-destructive: no plasmashell restart, no panel or doc
 
 </details>
 
-<a id="installation"></a>
-<details>
-<summary><strong>Installation</strong></summary>
+## Installation
 
-<a id="quick-install"></a>
+<details open>
+<summary><strong>View Installation Options &amp; Uninstall</strong></summary>
 
 ### Quick Install
 
 Recommended for most users:
 
 ```bash
-./install.sh --apply
+./install.sh
 ```
 
-or extract `slab-light-v1.1.9-complete.tar.gz` and run `./install.sh --apply` from inside it. This installs every layer (Global Theme, Color Scheme, Plasma Style, Aurorae, Icons, Cursors, wallpapers, widgets, extras) and auto-detects Kvantum when `kvantummanager` is available.
+Running bare `./install.sh` installs both Light and Dark packages, copies bundled Plus Jakarta Sans and JetBrains Mono fonts and refreshes `fc-cache`, saves an immutable pre-Slab backup snapshot under `~/.local/state/slab-light/backups/baseline/`, lets you choose Light or Dark in interactive terminals (defaults to Light in non-interactive runs), applies the theme with Breeze cursors (`Breeze_Light` for Light, `breeze_cursors` for Dark), replaces your primary-screen top and bottom panels with the Slab top bar and floating centered dock, and auto-detects Kvantum when `kvantummanager` is available.
 
-<a id="full-extras-install"></a>
+Optional flags: `--keep-layout` keeps your existing Plasma panels untouched, `--no-apply` copies files only without changing the active session, `--light` or `--dark` selects a variant non-interactively.
+
+Or extract `slab-light-v1.2.0-complete.tar.gz` and run `./install.sh` from inside it.
+
+If updated fonts do not appear right away, reopen open apps or log out and back in.
 
 ### Full Extras Install
 
 Everything in one pass, including the opt-in SDDM login screen:
 
 ```bash
-./install.sh --apply --with-extras --with-gtk-css --with-sddm
+./install.sh --with-extras --with-gtk-css --with-sddm
 ```
 
-`--with-sddm` prompts for `sudo`; omit it to stay 100% user-space.
-
-<a id="custom-flag-combos"></a>
+`--with-sddm` prompts for `sudo`. Omit it to stay 100% user-space.
 
 ### Custom Flag Combos
 
 Preview every action without touching disk:
 
 ```bash
-./install.sh --dry-run --apply
+./install.sh --dry-run
+```
+
+Apply Slab Dark non-interactively:
+
+```bash
+./install.sh --dark
 ```
 
 Keep your existing Plasma panels:
 
 ```bash
-./install.sh --apply --no-layout
+./install.sh --keep-layout
+```
+
+Copy theme files only without touching your live session:
+
+```bash
+./install.sh --no-apply
 ```
 
 Extras and the GTK override without SDDM:
 
 ```bash
-./install.sh --apply --with-extras --with-gtk-css
+./install.sh --with-extras --with-gtk-css
 ```
 
-Install or refresh only the SDDM login screen (prompts for `sudo`):
+Install or refresh the SDDM login screen alongside the theme (prompts for `sudo`):
 
 ```bash
 ./install.sh --with-sddm
 ```
 
-### KDE Store Standalone `cat121` Global Theme
+### KDE Store Standalone `cat121` Global Themes
 
-`slab-light-cat121-global-theme.tar.gz` contains **only** the `org.kde.slab-light` Look-and-Feel package. It intentionally does **not** force a widget style, so it stays safe on machines without Kvantum. Install the companion packages for the complete look:
+The standalone Global Theme archives (`slab-light-cat121-global-theme.tar.gz` for [Light on KDE Store](https://www.opendesktop.org/p/2384881) and `slab-dark-cat121-global-theme.tar.gz` for [Dark on KDE Store](https://www.opendesktop.org/p/2384864/)) contain **only** the `org.kde.slab-light` or `org.kde.slab-dark` Look-and-Feel package. They deliberately do **not** force a widget style, so they stay safe on machines without Kvantum. Companion packages:
 
-| Category | Companion Package |
-| :--- | :--- |
-| 112 - Color Schemes | `slab-light-cat112-color-scheme.tar.gz` (`SlabLight.colors`) |
-| 104 - Plasma Styles | `slab-light-cat104-plasma-style.tar.gz` (`slab-light`) |
-| 114 - Window Decorations | `slab-light-cat114-aurorae.tar.gz` (`slab-light`) |
-| Icons & Cursors | Bundled in `slab-light-extras-bundle.tar.gz` / complete suite |
-| Kvantum | Optional `SlabLight` Kvantum theme (auto-detected by `install.sh`) |
-
-<a id="installer-options"></a>
+| Category | Light Archive | Dark Archive |
+| :--- | :--- | :--- |
+| 112 - Color Schemes | `slab-light-cat112-color-scheme.tar.gz` (`SlabLight.colors`) | `slab-dark-cat112-color-scheme.tar.gz` (`SlabDark.colors`) |
+| 104 - Plasma Styles | `slab-light-cat104-plasma-style.tar.gz` (`slab-light`) | `slab-dark-cat104-plasma-style.tar.gz` (`slab-dark`) |
+| 114 - Window Decorations | `slab-light-cat114-aurorae.tar.gz` (`slab-light`) | `slab-dark-cat114-aurorae.tar.gz` (`slab-dark`) |
+| Extras Bundle | `slab-light-extras-bundle.tar.gz` (includes Light and Dark extras, Breeze cursors by default) | Included in shared bundle |
+| Kvantum | Optional `SlabLight` theme (auto-detected by `install.sh`) | Optional `SlabDark` theme (auto-detected by `install.sh`) |
 
 ### Installer Options
 
-- `--dry-run` - Preview every planned backup, copy, and KDE CLI command without modifying disk.
-- `--prefix <dir>` - Install to a custom XDG data directory (defaults to `${XDG_DATA_HOME:-$HOME/.local/share}`).
-- `--apply` - Applies Global Theme, Color Scheme, Plasma Style, Aurorae v2, KSplash, Kvantum, Plasmoids, and top-bar/dock layout.
+- `--light` - Selects and applies Slab Light (non-interactive default).
+- `--dark` - Selects and applies Slab Dark.
+- `--dry-run` - Previews every planned backup, copy, and KDE CLI command without modifying disk.
+- `--prefix <dir>` - Installs to a custom XDG data directory (defaults to `${XDG_DATA_HOME:-$HOME/.local/share}`).
+- `--keep-layout` - Keeps your existing Plasma panels untouched instead of rebuilding them (`--no-layout` is an alias).
+- `--no-apply` - Copies files only without changing the active Plasma session.
 - `--no-sddm-theme` - Default: skips system-wide SDDM installation (100% zero-`sudo`).
-- `--with-sddm` - Explicit opt-in: installs `dist/sddm/slab-light` to `/usr/share/sddm/themes/slab-light` and configures `/etc/sddm.conf.d/slab-light.conf` (prompts for `sudo`).
-- `--no-layout` - Keeps your existing Plasma panels untouched.
+- `--with-sddm` - Explicit opt-in: installs SDDM themes to `/usr/share/sddm/themes/` and configures `/etc/sddm.conf.d/slab-light.conf` (prompts for `sudo`).
 - `--no-extras` - Skips Konsole profile and Fastfetch config.
 - `--no-fonts` - Skips font availability checks (`Plus Jakarta Sans`, `JetBrains Mono`).
 - `--with-extras` - Also installs Kate, Kitty, and Alacritty themes.
 - `--with-gtk-css` - Opt-in GTK3/GTK4 Neo-Brutalist framed override (backs up existing `gtk.css`).
 
-Every run creates a timestamped config snapshot + `manifest.json` under `${XDG_STATE_HOME:-$HOME/.local/state}/slab-light/backups/`.
+Every run creates a timestamped config snapshot + `manifest.json` under `${XDG_STATE_HOME:-$HOME/.local/state}/slab-light/backups/` and preserves an immutable `baseline/` snapshot on first install.
 
 ### Uninstall
 
-To uninstall and restore your latest snapshot:
+To remove Slab files, clean legacy cursor/config entries, restore your previous pre-Slab layout backup, and restart Plasma Shell without needing a reboot:
 
 ```bash
-./uninstall.sh --restore-latest
+./uninstall.sh
 ```
+
+If no baseline backup exists, `./uninstall.sh` cleans stale Slab keys in `kdeglobals`, `kcminputrc`, and `plasma-org.kde.plasma.desktop-appletsrc`, resets to Breeze (`plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout`), and restarts `plasma-plasmashell.service`.
 
 > **Keeping Slab Planner data:** back up `~/.local/share/slab-light/tasks.json` and `events.json` before uninstalling if you want to keep your tasks.
 
 </details>
 
-<a id="licenses--third-party-assets"></a>
-<details>
-<summary><strong>Licenses & Third-Party Assets</strong></summary>
+## Chrome Themes
 
-The project is licensed under **GPL-3.0-or-later**; see the root [LICENSE](LICENSE).
+Matching Manifest V3 themes for Google Chrome and Chromium ship in `extras/`:
+
+- **Slab Light (`extras/chrome-slab-light/`):** v1.2.0, warm paper `#FBF7F0` toolbar and new-tab background, Hero Yellow `#FFE066` active window frame, crisp ink `#1C1B19` text, white omnibox.
+- **Slab Dark (`extras/chrome-slab-dark/`):** v1.2.0, warm obsidian `#181715` toolbar and new-tab background, Hero Yellow `#FFE066` active window frame, chalk `#F4EFE6` text, `#24221F` omnibox.
+
+Install steps:
+
+1. Open `chrome://extensions` in a new tab.
+2. Enable **Developer mode** (top-right toggle).
+3. Click **Load unpacked** and select `extras/chrome-slab-light` (Light) or `extras/chrome-slab-dark` (Dark).
+4. Optional: right-click the tab strip and enable **Use system title bar and borders** to frame the browser window with the Slab Aurorae v2 border.
+
+## Licenses and Third-Party Assets
+
+<details>
+<summary><strong>View Licenses &amp; Third-Party Assets</strong></summary>
+
+The project is licensed under **GPL-3.0-or-later**. See the root [LICENSE](LICENSE).
 
 | Asset | License | License Text |
 | :--- | :--- | :--- |
@@ -319,58 +288,61 @@ Fedora and the Infinity design logo are trademarks of Red Hat, Inc., included so
 
 </details>
 
-<a id="faq"></a>
+## FAQ
+
 <details>
-<summary><strong>FAQ</strong></summary>
+<summary><strong>View FAQ</strong></summary>
 
 ### Does this work on Arch / CachyOS / openSUSE / Kubuntu / Kinoite / Bazzite?
 
-Yes on Plasma 6.2+ (Qt 6.7+). Fedora 45 Wayland is live-verified; Arch, openSUSE, and Debian/Kubuntu package-manager and Kickoff-icon helpers are tested offline/sandboxed. On immutable distros (Kinoite, Bazzite, SteamOS), the default zero-`sudo` user-space install works with read-only `/usr`, while `--with-sddm` detects read-only `/usr` and skips cleanly. Kubuntu 24.04 LTS (Plasma 5.27) is politely rejected upfront before modifying any files.
+Yes on Plasma 6.2+ (Qt 6.7+). Fedora 45 Wayland is live-verified. Arch, openSUSE, and Debian/Kubuntu package-manager and Kickoff-icon helpers are tested offline/sandboxed. On immutable distros (Kinoite, Bazzite, SteamOS), the default zero-`sudo` user-space install works with read-only `/usr`, while `--with-sddm` detects read-only `/usr` and skips cleanly. Kubuntu 24.04 LTS (Plasma 5.27) is politely rejected upfront before modifying any files.
 
 ---
 
-### Will it wipe my existing panels, dock pins, or Konsole profile?
+### Will it replace my existing panels, dock pins, or Konsole profile?
 
-No. Secondary/side panels, existing dock pins, and unrelated Konsole profiles are preserved. On the first run, `install.sh` saves an immutable pre-Slab baseline snapshot under `${XDG_STATE_HOME:-$HOME/.local/state}/slab-light/backups/baseline/`.
+By default, `./install.sh` saves an immutable pre-Slab baseline snapshot under `${XDG_STATE_HOME:-$HOME/.local/state}/slab-light/backups/baseline/`, prints its path, and cleanly replaces your primary-screen top and bottom panels with the Slab top bar and floating centered dock. Secondary/side panels and existing dock pins are preserved. Pass `--keep-layout` to leave existing panels untouched.
 
 ---
 
-### How do I uninstall cleanly back to Breeze?
+### How do I uninstall cleanly back to my previous layout?
 
-Run `./uninstall.sh --restore-latest` (or `./uninstall.sh --restore-latest --reset-appearance` if no backup snapshot exists).
+Run `./uninstall.sh`. It removes Slab files and legacy cursor themes, restores your immutable pre-Slab baseline snapshot (or cleans stale Slab references and resets to Breeze if no backup exists), and restarts Plasma Shell without needing a reboot.
 
 ---
 
 ### Does Weather use my location or track me?
 
-Weather uses automatic IP geolocation (get.geojs.io / ipwho.is, cached for 24 hours) only when no manual city is set; setting a city manually skips IP geolocation completely. Forecasts come from open-meteo.com (no hardcoded location, zero tracking).
+Weather uses automatic IP geolocation (get.geojs.io / ipwho.is, cached for 24 hours) only when no manual city is set. Setting a city manually skips IP geolocation completely. Forecasts come from open-meteo.com (no hardcoded location, zero tracking).
 
 ---
 
 ### Why does the Kickoff avatar color look different?
 
-Kickoff's circular user initials avatar color is generated upstream by Kirigami from the user's full name (`NameUtils.colorsFromString`), independent of the Slab color scheme; its pale peach tone on the yellow header is Plasma behavior, not a theme palette value.
+Kickoff's circular user initials avatar color is generated upstream by Kirigami from the user's full name (`NameUtils.colorsFromString`), independent of the Slab color scheme. Its pale peach tone on the yellow header is Plasma behavior, not a theme palette value.
 
 </details>
 
-<a id="contributing--development"></a>
+## Contributing and Development
+
 <details>
-<summary><strong>Contributing & Development</strong></summary>
+<summary><strong>View Contributing &amp; Development</strong></summary>
 
 End-users running `./install.sh` need no Python build dependencies. Contributors rebuilding from `design/tokens.json` need `python3-pillow`, `lxml`, and `pyside6` (plus `pyyaml` if running the full verification suite).
 CI runs `python3 scripts/verify_all.py --check-rendered-seams --print-wcag`, which includes strict LF line-ending checks, WCAG 2.1 AA contrast gates, and the repository's zero-comment code style rule.
 
 </details>
 
-<a id="deterministic-build-verification--local-packaging"></a>
-<details>
-<summary><strong>Deterministic Build, Verification & Local Packaging</strong></summary>
+## Deterministic Build, Verification, and Local Packaging
 
-The build is fully offline: the Hugeicons subset is vendored in `assets/hugeicons_subset.json`, and fonts are vendored in `assets/fonts/`, so a fresh clone needs no `.tools/` directory and no network access.
+<details>
+<summary><strong>View Build, Verification &amp; Packaging Commands</strong></summary>
+
+The build is fully offline: the Hugeicons subset is vendored in `assets/hugeicons_subset.json`, and fonts are vendored in `assets/fonts/`, so a fresh clone needs no network access.
 
 ```bash
-.venv/bin/python3 scripts/build_all.py
-.venv/bin/python3 scripts/verify_all.py --check-rendered-seams --print-wcag
+python3 scripts/build_all.py
+python3 scripts/verify_all.py --check-rendered-seams --print-wcag
 bash scripts/package_release.sh
 ```
 
@@ -380,7 +352,7 @@ bash scripts/package_release.sh
 
 <div align="center">
 
-**Slab v1.1.9** · KDE Plasma 6.2+ · Qt 6.7+ · Wayland-first<br>
+**Slab v1.2.0** · KDE Plasma 6.2+ · Qt 6.7+ · Wayland-first<br>
 Built by [Rohan Gadakh](https://github.com/rohangadakh) · [GitHub](https://github.com/rohangadakh/slab-kde) · [License](LICENSE)
 
 </div>

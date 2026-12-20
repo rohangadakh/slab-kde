@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT_DIR / "scripts"))
 
 from build_aurorae import build_all_aurorae
 from build_colors import build_all_colors
-from build_cursors import build_all_cursors
 from build_dashboard import build_all_dashboard
 from build_dark import build_all_dark
 from build_deck import build_all_deck
@@ -51,7 +50,6 @@ def main() -> None:
     written.extend(build_all_aurorae(tokens, ROOT_DIR))
     written.extend(build_all_wallpaper(tokens, ROOT_DIR))
     written.extend(build_all_icons(tokens, ROOT_DIR))
-    written.extend(build_all_cursors(tokens, ROOT_DIR))
     written.extend(build_all_fonts(tokens, ROOT_DIR))
     written.extend(build_all_kvantum(tokens, ROOT_DIR))
     written.extend(build_all_tabbox(tokens, ROOT_DIR))

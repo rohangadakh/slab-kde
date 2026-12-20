@@ -35,10 +35,13 @@ fi
 
 SANITIZE_APPLETSRC=0
 RESET_LAYOUT=0
+THEME_LABEL="Slab Light"
 for arg in "$@"; do
   case "$arg" in
     --sanitize-appletsrc) SANITIZE_APPLETSRC=1 ;;
     --reset-layout) RESET_LAYOUT=1 ;;
+    --light) THEME_LABEL="Slab Light" ;;
+    --dark) THEME_LABEL="Slab Dark" ;;
     *) echo "ERROR: Unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -590,7 +593,7 @@ if [[ "${LAYOUT_OUTPUT}" == *"SLAB_LAYOUT_ABORT"* ]]; then
   exit 1
 fi
 
-printf '%s\n' "${LAYOUT_OUTPUT}" | grep -v '^SLAB_MANAGED_PANELS:' || true
+printf '%s\n' "${LAYOUT_OUTPUT}" | grep -vE '^(SLAB_MANAGED_PANELS:|true$|false$|[[:space:]]*$)' || true
 
 MANAGED_CSV="$(printf '%s\n' "${LAYOUT_OUTPUT}" | sed -n 's/.*SLAB_MANAGED_PANELS:\([^[:space:]]*\).*/\1/p' | tail -n 1)"
 if [[ -n "${MANAGED_CSV}" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
@@ -610,4 +613,4 @@ if [[ -n "${MANAGED_CSV}" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
   done
 fi
 
-echo "Configured Slab Light layout: transparent top bar (Kickoff + Wallpaper Pager + Slab Hub | Dynamic Island | Tray + Slab Deck) + floating centered bottom dock."
+echo "Configured ${THEME_LABEL} layout: transparent top bar (Kickoff + Wallpaper Pager + Slab Hub | Dynamic Island | Tray + Slab Deck) + floating centered bottom dock."

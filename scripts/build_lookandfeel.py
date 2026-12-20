@@ -87,6 +87,7 @@ def _build_defaults_ini(tokens: dict[str, Any]) -> str:
     slug = m["slug"]
     scheme = m["scheme_basename"]
     icon_slug = tokens["icons"]["theme_slug"]
+    cursor_theme = "breeze_cursors" if slug == "slab-dark" else "Breeze_Light"
     return "\n".join(
         [
             "[kdeglobals][General]",
@@ -96,7 +97,7 @@ def _build_defaults_ini(tokens: dict[str, Any]) -> str:
             f"Theme={icon_slug}",
             "",
             "[kcminputrc][Mouse]",
-            "cursorTheme=slab-cursors-light",
+            f"cursorTheme={cursor_theme}",
             "",
             "[plasmarc][Theme]",
             f"name={slug}",

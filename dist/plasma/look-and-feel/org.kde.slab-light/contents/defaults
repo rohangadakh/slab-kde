@@ -5,7 +5,7 @@ ColorScheme=SlabLight
 Theme=slab-icons-light
 
 [kcminputrc][Mouse]
-cursorTheme=slab-cursors-light
+cursorTheme=Breeze_Light
 
 [plasmarc][Theme]
 name=slab-light

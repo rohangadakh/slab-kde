@@ -359,7 +359,7 @@ def build_all_dark(tokens: dict[str, Any], root: Path) -> list[Path]:
     if manifest_path.is_file():
         payload = json.loads(manifest_path.read_text(encoding="utf-8"))
         payload["name"] = "Slab Dark — Neo-Brutalist Warm Obsidian Theme"
-        payload["description"] = "Warm obsidian canvas, deep gold titlebar, and crisp chalk contrast for Chrome and Chromium."
+        payload["description"] = "Warm obsidian canvas, Hero Yellow #FFE066 active window frame, and crisp chalk contrast for Chrome and Chromium."
         theme_colors = payload.get("theme", {}).get("colors", {})
         theme_colors.update(
             {
