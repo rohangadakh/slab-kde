@@ -718,6 +718,19 @@ PY
 
     if [[ "$NO_LAYOUT" -eq 0 && -f "${SCRIPTS_DIR}/setup_slab_layout.sh" ]]; then
       echo "Rebuilding primary-screen panels (backup snapshot: ${LAST_BACKUP_DIR:-${BASELINE_DIR}})..."
+      if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]] && command -v systemctl >/dev/null 2>&1; then
+        command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+        for _slu in $(systemctl --user list-units 'app-plasmashell@*.service' --no-legend --plain 2>/dev/null | awk '{print $1}'); do systemctl --user restart "$_slu" >/dev/null 2>&1 || true; done
+        systemctl --user restart plasma-plasmashell.service >/dev/null 2>&1 || true
+        _qdbus_wait="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+        if [[ -n "$_qdbus_wait" ]]; then
+          for _wi in $(seq 1 30); do
+            "$_qdbus_wait" org.kde.plasmashell /PlasmaShell org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          sleep 2
+        fi
+      fi
       if [[ "$RESET_LAYOUT" -eq 1 ]]; then
         run_cmd bash "${SCRIPTS_DIR}/setup_slab_layout.sh" --reset-layout "--${THEME_MODE}"
       else

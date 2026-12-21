@@ -552,6 +552,12 @@ JS_LAYOUT='
       itWidget = bottomPanel.addWidget("org.kde.plasma.icontasks");
     }
     if (itWidget) {
+      var botNow = bottomPanel.widgets();
+      for (var bi3 = botNow.length - 1; bi3 >= 0; bi3--) {
+        if (botNow[bi3].id !== itWidget.id) {
+          botNow[bi3].remove();
+        }
+      }
       itWidget.currentConfigGroup = ["General"];
       itWidget.writeConfig("launchers", finalLaunchers);
       itWidget.writeConfig("iconSpacing", 0);
