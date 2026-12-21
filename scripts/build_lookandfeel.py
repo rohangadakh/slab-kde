@@ -59,7 +59,7 @@ def _emit_icons(icons_dir: Path, stroke_color: str) -> list[Path]:
 
 def _build_metadata_json(tokens: dict[str, Any]) -> str:
     m = tokens["meta"]
-    payload = {
+    payload: dict[str, Any] = {
         "KPackageStructure": "Plasma/LookAndFeel",
         "KPlugin": {
             "Authors": [
@@ -77,8 +77,16 @@ def _build_metadata_json(tokens: dict[str, Any]) -> str:
             "Website": m["repo_url"],
         },
         "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Neo-Brutalism;Slab;Light;Splash;Lock;",
-        "X-Plasma-APIVersion": "2",
     }
+    if m["slug"] == "slab-light":
+        payload["X-KPackage-Dependencies"] = [
+            "kns://colorschemes.knsrc/api.kde-look.org/2384983",
+            "kns://plasma-themes.knsrc/api.kde-look.org/2384987",
+            "kns://aurorae.knsrc/api.kde-look.org/2384989",
+            "kns://icons.knsrc/api.kde-look.org/2384986",
+            "kns://wallpaper.knsrc/api.kde-look.org/2384990",
+        ]
+    payload["X-Plasma-APIVersion"] = "2"
     return json.dumps(payload, indent=2) + "\n"
 
 
