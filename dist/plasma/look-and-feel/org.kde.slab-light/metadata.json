@@ -16,5 +16,12 @@
     "Website": "https://github.com/rohangadakh/slab-kde"
   },
   "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Neo-Brutalism;Slab;Light;Splash;Lock;",
+  "X-KPackage-Dependencies": [
+    "kns://colorschemes.knsrc/api.kde-look.org/2384983",
+    "kns://plasma-themes.knsrc/api.kde-look.org/2384987",
+    "kns://aurorae.knsrc/api.kde-look.org/2384989",
+    "kns://icons.knsrc/api.kde-look.org/2384986",
+    "kns://wallpaper.knsrc/api.kde-look.org/2384990"
+  ],
   "X-Plasma-APIVersion": "2"
 }

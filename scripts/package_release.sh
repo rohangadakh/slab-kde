@@ -52,8 +52,8 @@ pack_targz() {
 }
 
 mkdir -p "${STAGE_DIR}/cat121"
-cp -a "${ROOT_DIR}/dist/plasma/look-and-feel/${LNF_ID}" "${STAGE_DIR}/cat121/${LNF_ID}"
-pack_targz "${SLUG}-cat121-global-theme.tar.gz" "${STAGE_DIR}/cat121" "${LNF_ID}"
+cp -a "${ROOT_DIR}/dist/plasma/look-and-feel/${LNF_ID}/." "${STAGE_DIR}/cat121/"
+pack_targz "${SLUG}-cat121-global-theme.tar.gz" "${STAGE_DIR}/cat121" metadata.json contents
 
 mkdir -p "${STAGE_DIR}/cat104"
 cp -a "${ROOT_DIR}/dist/plasma/desktoptheme/${SLUG}" "${STAGE_DIR}/cat104/${SLUG}"
