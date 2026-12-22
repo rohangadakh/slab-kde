@@ -13,7 +13,7 @@
     "Id": "org.kde.slab.deck",
     "License": "GPL-3.0-or-later",
     "Name": "Slab Deck",
-    "Version": "1.2.0",
+    "Version": "1.2.1",
     "Website": "https://github.com/rohangadakh/slab-kde"
   },
   "X-Plasma-API-Minimum-Version": "6.0"

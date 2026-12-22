@@ -2,12 +2,12 @@
 
 <img src="previews/showcase/logo.png" alt="Slab logo" width="520" />
 
-# Slab KDE v1.2.0
+# Slab KDE v1.2.1
 
 **Neo-Brutalist KDE Plasma 6 suite in Warm Risograph Light and Warm Obsidian Dark.**
 
 [![CI Verify](https://github.com/rohangadakh/slab-kde/actions/workflows/verify.yml/badge.svg)](https://github.com/rohangadakh/slab-kde/actions/workflows/verify.yml)
-[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-F2B13C?style=flat-square)](https://github.com/rohangadakh/slab-kde/releases)
+[![Release v1.2.1](https://img.shields.io/badge/release-v1.2.1-F2B13C?style=flat-square)](https://github.com/rohangadakh/slab-kde/releases)
 [![KDE Plasma 6.2+ (Wayland)](https://img.shields.io/badge/KDE_Plasma-6.2%2B_%28Wayland%29-8DB4FF?style=flat-square)](https://kde.org/plasma-desktop/)
 [![License: GPL-3.0 / CC-BY-SA-4.0](https://img.shields.io/badge/license-GPL--3.0_%2F_CC--BY--SA--4.0-1C1B19?style=flat-square)](https://github.com/rohangadakh/slab-kde/blob/main/LICENSE)
 
@@ -59,7 +59,7 @@ cd slab-kde
 - [Installation](#installation)
 - [Chrome Themes](#chrome-themes)
 - [Compatibility Matrix](#compatibility-matrix)
-- [Complete v1.2.0 Stack](#complete-v120-stack)
+- [Complete v1.2.1 Stack](#complete-v121-stack)
 - [Slab Dark and Instant Light/Dark Toggle](#slab-dark-and-instant-lightdark-toggle)
 - [Licenses and Third-Party Assets](#licenses-and-third-party-assets)
 - [FAQ](#faq)
@@ -101,7 +101,7 @@ Running bare `./install.sh` installs both Light and Dark packages, copies bundle
 
 Optional flags: `--keep-layout` keeps your existing Plasma panels untouched, `--no-apply` copies files only without changing the active session, `--light` or `--dark` selects a variant non-interactively.
 
-Or extract `slab-light-v1.2.0-complete.tar.gz` and run `./install.sh` from inside it.
+Or extract `slab-light-v1.2.1-complete.tar.gz` and run `./install.sh` from inside it.
 
 If updated fonts do not appear right away, reopen open apps or log out and back in.
 
@@ -199,8 +199,8 @@ If no baseline backup exists, `./uninstall.sh` cleans stale Slab keys in `kdeglo
 
 Matching Manifest V3 themes for Google Chrome and Chromium ship in `extras/`:
 
-- **Slab Light (`extras/chrome-slab-light/`):** v1.2.0, warm paper `#FBF7F0` toolbar and new-tab background, Hero Yellow `#FFE066` active window frame, crisp ink `#1C1B19` text, white omnibox.
-- **Slab Dark (`extras/chrome-slab-dark/`):** v1.2.0, warm obsidian `#181715` toolbar and new-tab background, Hero Yellow `#FFE066` active window frame, chalk `#F4EFE6` text, `#24221F` omnibox.
+- **Slab Light (`extras/chrome-slab-light/`):** v1.2.1, warm paper `#FBF7F0` toolbar and new-tab background, Hero Yellow `#FFE066` active window frame, crisp ink `#1C1B19` text, white omnibox.
+- **Slab Dark (`extras/chrome-slab-dark/`):** v1.2.1, warm obsidian `#181715` toolbar and new-tab background, Hero Yellow `#FFE066` active window frame, chalk `#F4EFE6` text, `#24221F` omnibox.
 
 Install steps:
 
@@ -228,9 +228,9 @@ Install steps:
 
 </details>
 
-<a id="complete-v120-stack"></a>
+<a id="complete-v121-stack"></a>
 <details>
-<summary><strong>Complete v1.2.0 Stack</strong></summary>
+<summary><strong>Complete v1.2.1 Stack</strong></summary>
 
 Four core desktop widgets ship with Slab Hub Widgets: Flip Clock, Desk Notepad, Vinyl Player, and Stopwatch.
 
@@ -336,6 +336,6 @@ bash scripts/package_release.sh
 
 <div align="center">
 
-**Slab v1.2.0** · KDE Plasma 6.2+ · Qt 6.7+ · Wayland-first
+**Slab v1.2.1** · KDE Plasma 6.2+ · Qt 6.7+ · Wayland-first
 
 </div>

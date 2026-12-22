@@ -11,7 +11,7 @@ DIST_DIR="${SCRIPT_DIR}/dist"
 EXTRAS_DIR="${SCRIPT_DIR}/extras"
 SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
 
-VERSION="1.2.0"
+VERSION="1.2.1"
 SLUG="slab-light"
 SCHEME="SlabLight"
 LNF_ID="org.kde.slab-light"

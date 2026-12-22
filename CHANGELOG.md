@@ -2,6 +2,12 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.1] - 2026-12-22 (SDDM, Logout Icons, Dark Mode Polish, and README Cleanup)
+
+- Fixed Plasma logout screen black-on-black icons in Slab Light by adding `FollowsColorScheme=true` to both `slab-icons-light` and `slab-icons-dark` `index.theme` files and removing the duplicate `apps/*/system-log-out.svg` 2x2 logo tile that shadowed `actions/*/system-log-out.svg`.
+- Updated SDDM theming for both Slab Dark and Slab Light: switched drop-in config to `/etc/sddm.conf.d/10-slab.conf` (backing up and removing legacy `slab-light.conf`), added `plasmalogin` skip detection in `install.sh`, added `AutoFocusPassword` toggle in `theme.conf`, moved Session and Keyboard Layout chips to the bottom utility strip, fixed Dark border/shadow/button hover contrast, fixed calendar weekday width, and changed error banner text to `#1C1B19`.
+- Fixed Dynamic Island Dark mode media/timer icon badges and filled weather icons, Slab Deck vertical alignment and icon sizing, Slab Hub dark section icons and neutral fallback strings, `qdbus` fallbacks, cursor theme syncing in `slab_theme_mode.py`, and cleaned `README.md`.
+
 ## [1.2.0] - 2026-12-20 (Zero-Flag Install, Clean Uninstall Restore, Breeze Default Cursors)
 
 - Changed bare `./install.sh` to install both Light and Dark packages, copy bundled fonts and run `fc-cache`, save an immutable pre-Slab backup snapshot (printing the path before panel changes), apply the selected variant, and rebuild primary-screen top and bottom panels automatically without requiring `--apply` or `--reset-layout`.
