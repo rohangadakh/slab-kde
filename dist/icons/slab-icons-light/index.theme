@@ -2,6 +2,7 @@
 Name=Slab Icons Light
 Comment=Die-cut Swiss Neo-Brutalist icon theme with Hugeicons Stroke Rounded for Slab Light
 Inherits=breeze,hicolor
+FollowsColorScheme=true
 Directories=places/16,devices/16,categories/16,actions/16,status/22,status/32,status/48,actions/22,categories/22,actions/24,places/48,apps/16,apps/22,apps/24,apps/32,apps/48,apps/64,apps/128,apps/scalable,mimetypes/48
 
 [places/16]

@@ -56,7 +56,7 @@ def _split_nmcli_line(line: str) -> list[str]:
 
 
 def _qdbus_bin() -> str | None:
-    return shutil.which("qdbus6") or shutil.which("qdbus-qt6")
+    return shutil.which("qdbus6") or shutil.which("qdbus-qt6") or shutil.which("qdbus")
 
 
 def _night_config_temps() -> tuple[int, int]:

@@ -12,7 +12,6 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
-    Plasmoid.constraintHints: Plasmoid.CanFillArea
     toolTipMainText: ""
     toolTipSubText: ""
     property bool themeSwitching: false
@@ -554,176 +553,192 @@ PlasmoidItem {
         readonly property bool pillHovered: statusZone.containsMouse || bellZone.containsMouse
         readonly property bool pillPressed: statusZone.pressed || bellZone.pressed
 
-        Kirigami.ShadowedRectangle {
-            x: 4
-            y: 8
-            width: compactPillRoot.pillW
+        Item {
+            width: parent.width
             height: 30
-            radius: root.rCard
-            shadow.size: 0
-            color: root.shadowHardColor
-        }
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: -1
 
-        Kirigami.ShadowedRectangle {
-            x: compactPillRoot.pillPressed ? 4 : (compactPillRoot.pillHovered ? 1 : 2)
-            y: compactPillRoot.pillPressed ? 8 : (compactPillRoot.pillHovered ? 5 : 6)
-            width: compactPillRoot.pillW
-            height: 30
-            radius: root.rCard
-            shadow.size: 0
-            color: root.peachBg
-            border.color: root.frameColor
-            border.width: 2
-            clip: true
-
-            Behavior on x {
-                NumberAnimation {
-                    duration: compactPillRoot.pillPressed ? 55 : 130
-                    easing.type: compactPillRoot.pillPressed ? Easing.OutQuad : (compactPillRoot.pillHovered ? Easing.OutCubic : Easing.OutBack)
-                }
-            }
-            Behavior on y {
-                NumberAnimation {
-                    duration: compactPillRoot.pillPressed ? 55 : 130
-                    easing.type: compactPillRoot.pillPressed ? Easing.OutQuad : (compactPillRoot.pillHovered ? Easing.OutCubic : Easing.OutBack)
-                }
-            }
-            Behavior on color {
-                ColorAnimation { duration: 110; easing.type: Easing.OutCubic }
+            Kirigami.ShadowedRectangle {
+                x: 4
+                y: 2
+                width: compactPillRoot.pillW
+                height: 30
+                radius: root.rCard
+                shadow.size: 0
+                color: root.shadowHardColor
             }
 
             Kirigami.ShadowedRectangle {
-                visible: opacity > 0.01
-                opacity: statusZone.containsMouse ? 1.0 : 0.0
-                x: 3
-                y: 3
-                width: Math.max(8, compactPillRoot.splitBoundX - 5)
-                height: Math.max(8, parent.height - 6)
-                radius: 6
+                x: compactPillRoot.pillPressed ? 4 : (compactPillRoot.pillHovered ? 1 : 2)
+                y: compactPillRoot.pillPressed ? 2 : (compactPillRoot.pillHovered ? -1 : 0)
+                width: compactPillRoot.pillW
+                height: 30
+                radius: root.rCard
                 shadow.size: 0
-                border.width: 0
-                color: root.peachHover
-                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
-            }
+                color: root.peachBg
+                border.color: root.frameColor
+                border.width: 2
+                clip: true
 
-            Kirigami.ShadowedRectangle {
-                visible: opacity > 0.01
-                opacity: bellZone.containsMouse ? 1.0 : 0.0
-                x: compactPillRoot.splitBoundX + 2
-                y: 3
-                width: Math.max(8, parent.width - x - 3)
-                height: Math.max(8, parent.height - 6)
-                radius: 6
-                shadow.size: 0
-                border.width: 0
-                color: root.peachHover
-                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
-            }
-
-            RowLayout {
-                id: compactInnerRow
-                anchors.centerIn: parent
-                spacing: compactPillRoot.showNotifSlot ? 8 : 10
-
-                Item {
-                    width: 18
-                    height: 18
-                    Layout.alignment: Qt.AlignVCenter
-
-                    SlabIcon {
-                        anchors.fill: parent
-                        source: Qt.resolvedUrl(root.wifiCompactIcon)
+                Behavior on x {
+                    NumberAnimation {
+                        duration: compactPillRoot.pillPressed ? 55 : 130
+                        easing.type: compactPillRoot.pillPressed ? Easing.OutQuad : (compactPillRoot.pillHovered ? Easing.OutCubic : Easing.OutBack)
                     }
                 }
-
-                SlabIcon {
-                    visible: root.btPillConnected
-                    width: 18
-                    height: 18
-                    Layout.alignment: Qt.AlignVCenter
-                    source: Qt.resolvedUrl((root.isDark ? "../icons/bt-ink-chalk.svg" : (root.isDark ? "../icons/bt-ink-chalk.svg" : "../icons/bt-ink.svg")))
+                Behavior on y {
+                    NumberAnimation {
+                        duration: compactPillRoot.pillPressed ? 55 : 130
+                        easing.type: compactPillRoot.pillPressed ? Easing.OutQuad : (compactPillRoot.pillHovered ? Easing.OutCubic : Easing.OutBack)
+                    }
+                }
+                Behavior on color {
+                    ColorAnimation { duration: 110; easing.type: Easing.OutCubic }
                 }
 
-                SlabIcon {
-                    width: 18
-                    height: 18
-                    Layout.alignment: Qt.AlignVCenter
-                    source: Qt.resolvedUrl(root.volumeIconFile())
+                Kirigami.ShadowedRectangle {
+                    visible: opacity > 0.01
+                    opacity: statusZone.containsMouse ? 1.0 : 0.0
+                    x: 3
+                    y: 3
+                    width: Math.max(8, compactPillRoot.splitBoundX - 5)
+                    height: Math.max(8, parent.height - 6)
+                    radius: 6
+                    shadow.size: 0
+                    border.width: 0
+                    color: root.peachHover
+                    Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
                 }
 
-                Row {
-                    Layout.alignment: Qt.AlignVCenter
-                    spacing: 4
+                Kirigami.ShadowedRectangle {
+                    visible: opacity > 0.01
+                    opacity: bellZone.containsMouse ? 1.0 : 0.0
+                    x: compactPillRoot.splitBoundX + 2
+                    y: 3
+                    width: Math.max(8, parent.width - x - 3)
+                    height: Math.max(8, parent.height - 6)
+                    radius: 6
+                    shadow.size: 0
+                    border.width: 0
+                    color: root.peachHover
+                    Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                }
+
+                RowLayout {
+                    id: compactInnerRow
+                    anchors.centerIn: parent
+                    spacing: compactPillRoot.showNotifSlot ? 8 : 10
+
+                    Item {
+                        width: 18
+                        height: 18
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        Layout.alignment: Qt.AlignVCenter
+
+                        SlabIcon {
+                            anchors.fill: parent
+                            source: Qt.resolvedUrl(root.wifiCompactIcon)
+                        }
+                    }
+
+                    SlabIcon {
+                        visible: root.btPillConnected
+                        width: 18
+                        height: 18
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        Layout.alignment: Qt.AlignVCenter
+                        source: Qt.resolvedUrl((root.isDark ? "../icons/bt-ink-chalk.svg" : (root.isDark ? "../icons/bt-ink-chalk.svg" : "../icons/bt-ink.svg")))
+                    }
 
                     SlabIcon {
                         width: 18
                         height: 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        source: Qt.resolvedUrl(root.compactBatteryIconFile())
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        Layout.alignment: Qt.AlignVCenter
+                        source: Qt.resolvedUrl(root.volumeIconFile())
                     }
 
-                    Text {
-                        visible: compactPillRoot.showBatPct
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.batVal + "%"
-                        color: root.inkColor
-                        font.family: root.monoFont
-                        font.pixelSize: 11
-                        font.weight: Font.Bold
-                        font.hintingPreference: Font.PreferDefaultHinting
-                        renderType: Text.NativeRendering
+                    Row {
+                        id: batCompactRow
+                        Layout.preferredWidth: batCompactRow.implicitWidth
+                        Layout.preferredHeight: 18
+                        Layout.alignment: Qt.AlignVCenter
+                        spacing: 4
+
+                        SlabIcon {
+                            width: 18
+                            height: 18
+                            anchors.verticalCenter: parent.verticalCenter
+                            source: Qt.resolvedUrl(root.compactBatteryIconFile())
+                        }
+
+                        Text {
+                            visible: compactPillRoot.showBatPct
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.batVal + "%"
+                            color: root.inkColor
+                            font.family: root.monoFont
+                            font.pixelSize: 11
+                            font.weight: Font.Bold
+                            font.hintingPreference: Font.PreferDefaultHinting
+                            renderType: Text.NativeRendering
+                        }
+                    }
+
+                    Item {
+                        id: bellSlot
+                        visible: compactPillRoot.showNotifSlot
+                        width: 18
+                        height: 18
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        Layout.alignment: Qt.AlignVCenter
+
+                        SlabIcon {
+                            anchors.fill: parent
+                            source: Qt.resolvedUrl(root.dndOn ? (root.isDark ? "../icons/dnd-ink-chalk.svg" : (root.isDark ? "../icons/dnd-ink-chalk.svg" : "../icons/dnd-ink.svg")) : (root.isDark ? "../icons/notif-ink-chalk.svg" : (root.isDark ? "../icons/notif-ink-chalk.svg" : "../icons/notif-ink.svg")))
+                        }
+
+                        Kirigami.ShadowedRectangle {
+                            visible: !root.dndOn && root.historyCount > 0
+                            width: 7
+                            height: 7
+                            radius: 4
+                            shadow.size: 0
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.rightMargin: -1
+                            anchors.topMargin: -1
+                            color: root.dangerColor
+                            border.color: bellZone.containsMouse ? root.peachHover : root.peachBg
+                            border.width: 1.5
+                        }
                     }
                 }
 
-                Item {
-                    id: bellSlot
-                    visible: compactPillRoot.showNotifSlot
-                    width: 18
-                    height: 18
-                    Layout.preferredWidth: 18
-                    Layout.preferredHeight: 18
-                    Layout.alignment: Qt.AlignVCenter
-
-                    SlabIcon {
-                        anchors.fill: parent
-                        source: Qt.resolvedUrl(root.dndOn ? (root.isDark ? "../icons/dnd-ink-chalk.svg" : (root.isDark ? "../icons/dnd-ink-chalk.svg" : "../icons/dnd-ink.svg")) : (root.isDark ? "../icons/notif-ink-chalk.svg" : (root.isDark ? "../icons/notif-ink-chalk.svg" : "../icons/notif-ink.svg")))
-                    }
-
-                    Kirigami.ShadowedRectangle {
-                        visible: !root.dndOn && root.historyCount > 0
-                        width: 7
-                        height: 7
-                        radius: 4
-                        shadow.size: 0
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.rightMargin: -1
-                        anchors.topMargin: -1
-                        color: root.dangerColor
-                        border.color: bellZone.containsMouse ? root.peachHover : root.peachBg
-                        border.width: 1.5
-                    }
+                MouseArea {
+                    id: statusZone
+                    x: 0
+                    y: 0
+                    width: compactPillRoot.splitBoundX
+                    height: parent.height
+                    hoverEnabled: true
+                    onClicked: root.activateCompactZone(false)
                 }
-            }
 
-            MouseArea {
-                id: statusZone
-                x: 0
-                y: 0
-                width: compactPillRoot.splitBoundX
-                height: parent.height
-                hoverEnabled: true
-                onClicked: root.activateCompactZone(false)
-            }
-
-            MouseArea {
-                id: bellZone
-                x: compactPillRoot.splitBoundX
-                y: 0
-                width: Math.max(1, parent.width - compactPillRoot.splitBoundX)
-                height: parent.height
-                hoverEnabled: true
-                onClicked: root.activateCompactZone(true)
+                MouseArea {
+                    id: bellZone
+                    x: compactPillRoot.splitBoundX
+                    y: 0
+                    width: Math.max(1, parent.width - compactPillRoot.splitBoundX)
+                    height: parent.height
+                    hoverEnabled: true
+                    onClicked: root.activateCompactZone(true)
+                }
             }
         }
     }

@@ -102,9 +102,9 @@ Item {
 
     property string specUser: ""
     property string specFullName: "Slab User"
-    property string specHost: "fedora"
-    property string specOs: "Fedora 45"
-    property string specDesktop: "Plasma 6.8"
+    property string specHost: "localhost"
+    property string specOs: "Loading..."
+    property string specDesktop: "Plasma 6"
     property string specShell: "bash"
     property string specUptime: "0m"
     property string specPackages: "..."
@@ -285,14 +285,16 @@ Item {
 
     function themeModeCmd() {
         var base = "python3 " + shellQuote(themeModeScript) + " toggle"
-        var xdg = "python3 \"$HOME/.local/share/slab-light/scripts/slab_theme_mode.py\" toggle"
-        return "(test -f \"$HOME/.local/share/slab-light/scripts/slab_theme_mode.py\" && " + xdg + ") || " + base
+        var lightPath = "${XDG_DATA_HOME:-$HOME/.local/share}/slab-light/scripts/slab_theme_mode.py"
+        var darkPath = "${XDG_DATA_HOME:-$HOME/.local/share}/slab-dark/scripts/slab_theme_mode.py"
+        return "(test -f " + shellQuote(themeModeScript) + " && " + base + ") || (test -f \"" + lightPath + "\" && python3 \"" + lightPath + "\" toggle) || (test -f \"" + darkPath + "\" && python3 \"" + darkPath + "\" toggle)"
     }
 
     function widgetsMgrCmd(rest) {
         var base = "python3 " + shellQuote(widgetsMgrScript) + " " + rest
-        var xdg = "python3 \"$HOME/.local/share/slab-light/scripts/slab_widgets_mgr.py\" " + rest
-        return "(test -f \"$HOME/.local/share/slab-light/scripts/slab_widgets_mgr.py\" && " + xdg + ") || " + base
+        var lightPath = "${XDG_DATA_HOME:-$HOME/.local/share}/slab-light/scripts/slab_widgets_mgr.py"
+        var darkPath = "${XDG_DATA_HOME:-$HOME/.local/share}/slab-dark/scripts/slab_widgets_mgr.py"
+        return "(test -f " + shellQuote(widgetsMgrScript) + " && " + base + ") || (test -f \"" + lightPath + "\" && python3 \"" + lightPath + "\" " + rest + ") || (test -f \"" + darkPath + "\" && python3 \"" + darkPath + "\" " + rest + ")"
     }
 
     function refreshWidgetState() {
@@ -376,7 +378,7 @@ Item {
                     overlayWin.specUser = String(obj.user || "")
                     overlayWin.specFullName = String(obj.full_name || obj.user || "User")
                     overlayWin.specHost = String(obj.host || "localhost")
-                    overlayWin.specOs = String(obj.os || "Fedora")
+                    overlayWin.specOs = String(obj.os || "Linux")
                     overlayWin.specDesktop = String(obj.desktop || "Plasma 6")
                     overlayWin.specShell = String(obj.shell || "bash")
                     overlayWin.specUptime = String(obj.uptime || "0m")
@@ -1520,7 +1522,7 @@ Item {
                                     SlabIcon {
                                         width: 14
                                         height: 14
-                                        source: Qt.resolvedUrl("../icons/spec-header.svg")
+                                        source: Qt.resolvedUrl(overlayWin.isDark ? "../icons/spec-header-chalk.svg" : "../icons/spec-header.svg")
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
 
@@ -1915,7 +1917,7 @@ Item {
                                     SlabIcon {
                                         width: 14
                                         height: 14
-                                        source: Qt.resolvedUrl("../icons/spec-header.svg")
+                                        source: Qt.resolvedUrl(overlayWin.isDark ? "../icons/spec-header-chalk.svg" : "../icons/spec-header.svg")
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
 

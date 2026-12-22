@@ -8,7 +8,7 @@
       }
     ],
     "Category": "System Information",
-    "Description": "Slab Hub Neo-Brutalist 10-module bento dashboard and desktop widgets studio for KDE Plasma 6",
+    "Description": "Quick overview/launcher overlay (Meta+Shift+D) and desktop widgets manager for KDE Plasma 6",
     "Icon": "view-grid",
     "Id": "org.kde.slab.hub",
     "License": "GPL-3.0-or-later",

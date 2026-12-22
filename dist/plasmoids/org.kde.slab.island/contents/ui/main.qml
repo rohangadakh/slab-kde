@@ -240,7 +240,7 @@ PlasmoidItem {
             if (out.length === 0) return
             try {
                 var obj = JSON.parse(out)
-                if (obj && obj.claimed) triggerToast("TIMER DONE", (root.isDark ? "../icons/timer-ink-chalk.svg" : "../icons/timer-ink.svg"), root.signalYellow, root.inkColor, 2500)
+                if (obj && obj.claimed) triggerToast("TIMER DONE", "../icons/timer-ink.svg", root.signalYellow, root.inkColor, 2500)
             } catch (e) {}
         }
     }
@@ -446,7 +446,7 @@ PlasmoidItem {
         if (remaining <= 0) {
             timerSeconds = 0
             timerRunning = false
-            triggerToast("TIMER DONE", (root.isDark ? "../icons/timer-ink-chalk.svg" : "../icons/timer-ink.svg"), root.signalYellow, root.inkColor, 2500)
+            triggerToast("TIMER DONE", "../icons/timer-ink.svg", root.signalYellow, root.inkColor, 2500)
         } else {
             timerSeconds = remaining
         }
@@ -522,7 +522,7 @@ PlasmoidItem {
         if (!BluezQt.Manager.bluetoothOperational) return
         for (var i = 0; i < names.length; i++) {
             if (prev.indexOf(names[i]) === -1) {
-                root.triggerToast("BT CONNECTED" + (names[i].length > 0 ? " · " + names[i] : ""), (root.isDark ? "../icons/bt-ink-chalk.svg" : "../icons/bt-ink.svg"), root.skyAccent, root.inkColor, 2200)
+                root.triggerToast("BT CONNECTED" + (names[i].length > 0 ? " · " + names[i] : ""), "../icons/bt-ink.svg", root.skyAccent, root.inkColor, 2200)
                 return
             }
         }
@@ -599,7 +599,7 @@ PlasmoidItem {
     function satIconFile(mode, useInk) {
         if (mode === "media") return useInk ? "../icons/music-ink.svg" : "../icons/music-ink-chalk.svg"
         if (mode === "timer") return useInk ? "../icons/timer-ink.svg" : "../icons/timer-ink-chalk.svg"
-        if (mode === "weather") return "../icons/weather-" + root.weatherIconName + (useInk ? ".svg" : "-chalk.svg")
+        if (mode === "weather") return "../icons/weather-" + root.weatherIconName + (useInk ? ".svg" : "-dark.svg")
         return useInk ? "../icons/calendar-ink.svg" : "../icons/calendar-ink-chalk.svg"
     }
     function volumeIconFile(percent, muted) {
@@ -792,9 +792,9 @@ PlasmoidItem {
     onPluggedInChanged: {
         if (hasBattery && batInitialized) {
             if (pluggedIn) {
-                triggerToast("CHARGING " + batteryPercent + "%", (root.isDark ? "../icons/bat-chg-ink-chalk.svg" : "../icons/bat-chg-ink.svg"), root.mintAccent, root.inkColor, 2400)
+                triggerToast("CHARGING " + batteryPercent + "%", "../icons/bat-chg-ink.svg", root.mintAccent, root.inkColor, 2400)
             } else if (batteryPercent <= 15) {
-                triggerToast("LOW BATTERY " + batteryPercent + "%", (root.isDark ? "../icons/bat-low-ink-chalk.svg" : "../icons/bat-low-ink.svg"), root.coralAccent, root.inkColor, 2400)
+                triggerToast("LOW BATTERY " + batteryPercent + "%", "../icons/bat-low-ink.svg", root.coralAccent, root.inkColor, 2400)
             } else {
                 triggerToast("ON BATTERY " + batteryPercent + "%", (root.isDark ? "../icons/bat-full-ink-chalk.svg" : "../icons/bat-full-ink.svg"), root.barMutedColor, root.inkColor, 2400)
             }
@@ -804,7 +804,7 @@ PlasmoidItem {
     onBatteryPercentChanged: {
         if (hasBattery && batInitialized) {
             if (!pluggedIn && batteryPercent <= 15 && (prevBatteryPct > 15 || prevBatteryPct < 0)) {
-                triggerToast("LOW BATTERY " + batteryPercent + "%", (root.isDark ? "../icons/bat-low-ink-chalk.svg" : "../icons/bat-low-ink.svg"), root.coralAccent, root.inkColor, 2400)
+                triggerToast("LOW BATTERY " + batteryPercent + "%", "../icons/bat-low-ink.svg", root.coralAccent, root.inkColor, 2400)
             }
             prevBatteryPct = batteryPercent
         }
@@ -815,7 +815,7 @@ PlasmoidItem {
         key: Qt.Key_CapsLock
         onLockedChanged: {
             if (root.keysInitialized) {
-                if (capsKeyState.locked) root.triggerToast("CAPS ON", (root.isDark ? "../icons/key-caps-ink-chalk.svg" : "../icons/key-caps-ink.svg"), root.signalYellow, root.inkColor, 2000)
+                if (capsKeyState.locked) root.triggerToast("CAPS ON", "../icons/key-caps-ink.svg", root.signalYellow, root.inkColor, 2000)
                 else root.triggerToast("CAPS OFF", (root.isDark ? "../icons/key-caps-ink-chalk.svg" : "../icons/key-caps-ink.svg"), root.barMutedColor, root.inkColor, 2000)
             }
         }
@@ -826,7 +826,7 @@ PlasmoidItem {
         key: Qt.Key_NumLock
         onLockedChanged: {
             if (root.keysInitialized) {
-                if (numKeyState.locked) root.triggerToast("NUM ON", (root.isDark ? "../icons/key-num-ink-chalk.svg" : "../icons/key-num-ink.svg"), root.signalYellow, root.inkColor, 2000)
+                if (numKeyState.locked) root.triggerToast("NUM ON", "../icons/key-num-ink.svg", root.signalYellow, root.inkColor, 2000)
                 else root.triggerToast("NUM OFF", (root.isDark ? "../icons/key-num-ink-chalk.svg" : "../icons/key-num-ink.svg"), root.barMutedColor, root.inkColor, 2000)
             }
         }
@@ -849,7 +849,7 @@ PlasmoidItem {
         onActiveConnectionsChanged: {
             var isConn = String(nmNetStatus.activeConnections || "").indexOf("Connected") !== -1
             if (root.connInitialized && isConn && !root.lastNetConnected) {
-                root.triggerToast("WI-FI CONNECTED", (root.isDark ? "../icons/wifi-ink-chalk.svg" : "../icons/wifi-ink.svg"), root.signalYellow, root.inkColor, 2200)
+                root.triggerToast("WI-FI CONNECTED", "../icons/wifi-ink.svg", root.signalYellow, root.inkColor, 2200)
             }
             root.lastNetConnected = isConn
         }
@@ -862,7 +862,7 @@ PlasmoidItem {
             var nowOp = Boolean(BluezQt.Manager.bluetoothOperational)
             if (root.connInitialized && nowOp !== root.lastBtOperational) {
                 root.lastBtOperational = nowOp
-                if (nowOp) root.triggerToast("BT ON", (root.isDark ? "../icons/bt-ink-chalk.svg" : "../icons/bt-ink.svg"), root.skyAccent, root.inkColor, 2200)
+                if (nowOp) root.triggerToast("BT ON", "../icons/bt-ink.svg", root.skyAccent, root.inkColor, 2200)
                 else root.triggerToast("BT OFF", (root.isDark ? "../icons/bt-ink-chalk.svg" : "../icons/bt-ink.svg"), root.barMutedColor, root.inkColor, 2200)
             }
         }
@@ -883,7 +883,7 @@ PlasmoidItem {
                     var nxt = Boolean(obj.camera_active)
                     if (root.camInitialized && nxt !== root.camActive) {
                         root.camActive = nxt
-                        root.triggerToast(nxt ? "CAMERA ACTIVE" : "CAMERA OFF", (root.isDark ? "../icons/cam-ink-chalk.svg" : "../icons/cam-ink.svg"), nxt ? root.signalYellow : root.barMutedColor, root.inkColor, 2200)
+                        root.triggerToast(nxt ? "CAMERA ACTIVE" : "CAMERA OFF", nxt ? "../icons/cam-ink.svg" : (root.isDark ? "../icons/cam-ink-chalk.svg" : "../icons/cam-ink.svg"), nxt ? root.signalYellow : root.barMutedColor, root.inkColor, 2200)
                     } else {
                         root.camActive = nxt
                     }
@@ -919,9 +919,9 @@ PlasmoidItem {
                     root.updateCount = nxtCount
                     if (root.updatesInitialized && nxtState !== "unsupported") {
                         if (nxtState === "done" && prevState !== "done") {
-                            root.triggerToast("SYSTEM UPDATED", (root.isDark ? "../icons/check-ink-chalk.svg" : "../icons/check-ink.svg"), root.mintAccent, root.inkColor, 3000)
+                            root.triggerToast("SYSTEM UPDATED", "../icons/check-ink.svg", root.mintAccent, root.inkColor, 3000)
                         } else if (nxtState === "error" && prevState !== "error") {
-                            root.triggerToast("UPDATE CHECK ERR", (root.isDark ? "../icons/update-ink-chalk.svg" : "../icons/update-ink.svg"), root.coralAccent, root.inkColor, 3000)
+                            root.triggerToast("UPDATE CHECK ERR", "../icons/update-ink.svg", root.coralAccent, root.inkColor, 3000)
                         }
                     }
                     root.updatesInitialized = true
@@ -991,7 +991,7 @@ PlasmoidItem {
                             lbl = lbl + " (+" + (obj.due.length - 1) + ")"
                         }
                         var dKey = String(first.date || root.makeDateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
-                        root.triggerToast(lbl, (root.isDark ? "../icons/bell-ink-chalk.svg" : "../icons/bell-ink.svg"), root.signalYellow, root.inkColor, 4000, dKey)
+                        root.triggerToast(lbl, "../icons/bell-ink.svg", root.signalYellow, root.inkColor, 4000, dKey)
                     }
                 } catch (e) {
                 }
@@ -1577,7 +1577,7 @@ PlasmoidItem {
                                     width: 12
                                     height: 12
                                     anchors.centerIn: parent
-                                    source: Qt.resolvedUrl((root.isDark ? "../icons/music-ink-chalk.svg" : "../icons/music-ink.svg"))
+                                    source: Qt.resolvedUrl("../icons/music-ink.svg")
                                     visible: pillArtImg.status !== Image.Ready
                                 }
                                 Rectangle {
@@ -1633,13 +1633,23 @@ PlasmoidItem {
                             Row {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 6
-                                SlabIcon {
-                                    width: 16
-                                    height: 16
-                                    sourceSize.width: Math.round(16 * (Screen.devicePixelRatio || 1))
-                                    sourceSize.height: Math.round(16 * (Screen.devicePixelRatio || 1))
+                                Kirigami.ShadowedRectangle {
+                                    width: 20
+                                    height: 20
+                                    radius: root.rCtrl
+                                    shadow.size: 0
+                                    border.width: 1.5
+                                    border.color: root.frameColor
                                     anchors.verticalCenter: parent.verticalCenter
-                                    source: Qt.resolvedUrl("../icons/timer-ink.svg")
+                                    color: (root.timerRunning && root.timerSeconds <= 60) ? root.coralAccent : root.signalYellow
+                                    SlabIcon {
+                                        width: 13
+                                        height: 13
+                                        sourceSize.width: Math.round(13 * (Screen.devicePixelRatio || 1))
+                                        sourceSize.height: Math.round(13 * (Screen.devicePixelRatio || 1))
+                                        anchors.centerIn: parent
+                                        source: Qt.resolvedUrl("../icons/timer-ink.svg")
+                                    }
                                 }
                                 Kirigami.ShadowedRectangle {
                                     height: 22
@@ -1757,7 +1767,7 @@ PlasmoidItem {
                                     anchors.verticalCenter: parent.verticalCenter
                                     sourceSize.width: Math.round(18 * (Screen.devicePixelRatio || 1))
                                     sourceSize.height: Math.round(18 * (Screen.devicePixelRatio || 1))
-                                    source: root.isDark ? Qt.resolvedUrl("../icons/weather-" + root.weatherIconName + "-chalk.svg") : root.weatherIconUrl(root.weatherIconName)
+                                    source: root.isDark ? Qt.resolvedUrl("../icons/weather-" + root.weatherIconName + "-dark.svg") : root.weatherIconUrl(root.weatherIconName)
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
@@ -2018,7 +2028,7 @@ PlasmoidItem {
                                         width: 15
                                         height: 15
                                         anchors.verticalCenter: parent.verticalCenter
-                                        source: Qt.resolvedUrl(modelData.id === "weather" ? (root.activeTab === "weather" ? "../icons/weather-" + root.weatherIconName + "-ink.svg" : (root.isDark ? "../icons/weather-" + root.weatherIconName + "-chalk.svg" : "../icons/weather-" + root.weatherIconName + "-ink.svg")) : (root.activeTab === modelData.id ? modelData.icon : (root.isDark ? String(modelData.icon).replace("-ink.svg", "-ink-chalk.svg") : modelData.icon)))
+                                        source: Qt.resolvedUrl(modelData.id === "weather" ? (root.activeTab === "weather" ? "../icons/weather-" + root.weatherIconName + ".svg" : (root.isDark ? "../icons/weather-" + root.weatherIconName + "-dark.svg" : "../icons/weather-" + root.weatherIconName + ".svg")) : (root.activeTab === modelData.id ? modelData.icon : (root.isDark ? String(modelData.icon).replace("-ink.svg", "-ink-chalk.svg") : modelData.icon)))
                                     }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
@@ -2986,7 +2996,7 @@ PlasmoidItem {
                                     height: 28
                                     sourceSize.width: Math.round(28 * Screen.devicePixelRatio)
                                     sourceSize.height: Math.round(28 * Screen.devicePixelRatio)
-                                    source: root.isDark ? Qt.resolvedUrl("../icons/weather-" + String(modelData.icon).replace("-chalk", "") + "-chalk.svg") : root.weatherIconUrl(modelData.icon)
+                                    source: root.isDark ? Qt.resolvedUrl("../icons/weather-" + String(modelData.icon).replace("-chalk", "").replace("-dark", "") + "-dark.svg") : root.weatherIconUrl(modelData.icon)
                                 }
                                 Text {
                                     anchors.horizontalCenter: parent.horizontalCenter

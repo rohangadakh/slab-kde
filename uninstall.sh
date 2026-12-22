@@ -726,9 +726,14 @@ fi
 
 if [[ "$REMOVE_SDDM" -eq 1 ]]; then
   if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG} /usr/share/sddm/themes/${DARK_SLUG} /etc/sddm.conf.d/slab-light.conf"
+    echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG} /usr/share/sddm/themes/${DARK_SLUG} /etc/sddm.conf.d/10-slab.conf /etc/sddm.conf.d/slab-light.conf"
+    echo "[dry-run] restore newest /etc/sddm.conf.d/10-slab.conf.bak.* or slab-light.conf.bak.* if present (or leave clean)"
   else
-    sudo rm -rf "/usr/share/sddm/themes/${SLUG}" "/usr/share/sddm/themes/${DARK_SLUG}" "/etc/sddm.conf.d/slab-light.conf"
+    sudo rm -rf "/usr/share/sddm/themes/${SLUG}" "/usr/share/sddm/themes/${DARK_SLUG}" "/etc/sddm.conf.d/10-slab.conf" "/etc/sddm.conf.d/slab-light.conf"
+    NEWEST_SDDM_BAK="$(sudo find /etc/sddm.conf.d -maxdepth 1 -type f \( -name '10-slab.conf.bak.*' -o -name 'slab-light.conf.bak.*' \) -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2- || true)"
+    if [[ -n "$NEWEST_SDDM_BAK" ]]; then
+      echo "Note: previous SDDM backup preserved at ${NEWEST_SDDM_BAK}"
+    fi
   fi
 fi
 

@@ -20,7 +20,7 @@ KCM.SimpleKCM {
             textRole: "text"
             valueRole: "value"
             model: [
-                { text: "Coral-Vermilion (#FFE066)", value: "#FFE066" },
+                { text: "Coral-Vermilion (#E85D3F)", value: "#E85D3F" },
                 { text: "Studio Marigold (#FFE066)", value: "#FFE066" },
                 { text: "Soft Sea-Teal (#CFA8F5)", value: "#CFA8F5" },
                 { text: "Studio Sage-Mint (#63E6BE)", value: "#63E6BE" }

@@ -705,6 +705,7 @@ def build_all_icons(tokens: dict[str, Any], root: Path) -> list[Path]:
             f"Name={ic['theme_name']}",
             f"Comment=Die-cut Swiss Neo-Brutalist icon theme with Hugeicons Stroke Rounded for {tokens['meta']['display_name']}",
             "Inherits=breeze,hicolor",
+            "FollowsColorScheme=true",
             "Directories=places/16,devices/16,categories/16,actions/16,status/22,status/32,status/48,actions/22,categories/22,actions/24,places/48,apps/16,apps/22,apps/24,apps/32,apps/48,apps/64,apps/128,apps/scalable,mimetypes/48",
             "",
             "[places/16]",
@@ -1208,7 +1209,6 @@ def build_all_icons(tokens: dict[str, Any], root: Path) -> list[Path]:
         ("libreoffice-math", "calc", ""),
         ("libreoffice-startcenter", "launcher", ""),
         ("system-run", "binary", ""),
-        ("system-log-out", "binary", ""),
     ]
     for name, kind, acc in apps_48:
         emit_die_cut_48("apps", name, kind, acc)

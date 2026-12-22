@@ -3768,8 +3768,10 @@ def verify_wave1_safety_gates(v: Verifier) -> None:
         and "--no-preserve=mode,ownership" in install_sh
         and "chmod 0755" in install_sh
         and "chmod 0644" in install_sh
+        and "10-slab.conf" in install_sh
+        and "10-slab.conf.bak." in install_sh
         and "slab-light.conf.bak." in install_sh,
-        "install.sh guards --with-sddm on Qt6 SDDM, backs up its config, and installs root:root 0755/0644",
+        "install.sh guards --with-sddm on Qt6 SDDM, writes 10-slab.conf, backs up current and legacy configs, and installs root:root 0755/0644",
         "install.sh SDDM guardrails missing Qt6 probe, backup, or strict modes",
     )
     v.check(
@@ -5376,7 +5378,7 @@ def verify_v108_gates(v: Verifier) -> None:
     weekday_ok = True
     for txt, color_ref, label_ref in (
         (lock_ui, "uiRoot.coralColor", "uiRoot.clockWeekday.slice(0, 6)"),
-        (sddm_ui, "sddmRoot.coralColor", "sddmRoot.clockWeekday.slice(0, 6)"),
+        (sddm_ui, "sddmRoot.coralColor", "sddmRoot.clockWeekday"),
         (hub_overlay, "overlayWin.coralColor", "overlayWin.dateWeekday"),
     ):
         idx = txt.find("text: " + label_ref)
@@ -5709,6 +5711,25 @@ def verify_v109_gates(v: Verifier) -> None:
         and "punchColor" not in sddm_ui,
         "Lock Screen and SDDM Power Off hover uses bright #FF8080 danger red",
         "Lock Screen or SDDM power hover still uses the dark punch red",
+    )
+    logout_sizes = ("16", "22", "24", "32", "48", "64", "128", "scalable")
+    logout_shadow_ok = True
+    for theme_slug in ("slab-icons-light", "slab-icons-dark"):
+        t_root = ROOT_DIR / "dist" / "icons" / theme_slug
+        act_24 = t_root / "actions" / "24" / "system-log-out.svg"
+        if not act_24.is_file():
+            logout_shadow_ok = False
+        else:
+            act_txt = act_24.read_text(encoding="utf-8")
+            if "<rect" in act_txt or "#63E6BE" in act_txt:
+                logout_shadow_ok = False
+        for sz in logout_sizes:
+            if (t_root / "apps" / sz / "system-log-out.svg").exists():
+                logout_shadow_ok = False
+    v.check(
+        logout_shadow_ok,
+        "system-log-out resolves to actions doorway icon in both Light and Dark themes without apps/ binary 2x2 logo shadowing",
+        "system-log-out is missing in actions/ or shadowed by an apps/ system-log-out.svg logo tile",
     )
 
     island_ui = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.island" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
@@ -6927,14 +6948,15 @@ def verify_v112_gates(v: Verifier) -> None:
         and "root.ampmText" in isl_main
         and "visible: root.is12Hour" in isl_main
         and "now.getHours() % 12" in isl_main
-        and 'weatherIconName + "-ink.svg"' in isl_main
-        and 'weatherIconName + "-chalk.svg"' in isl_main
+        and 'weatherIconName + ".svg"' in isl_main
+        and 'weatherIconName + "-dark.svg"' in isl_main
         and "../icons/weather-clear-day.svg" not in tab_block
         and (isl_icons / "weather-clear-night-ink.svg").is_file()
+        and (isl_icons / "weather-clear-night-dark.svg").is_file()
         and (isl_icons / "weather-clear-night-chalk.svg").is_file()
         and (isl_icons / "weather-rain-ink.svg").is_file()
         and (isl_icons / "weather-snow-chalk.svg").is_file(),
-        "Dynamic Island shows AM/PM in 12-hour mode synced to clock_format.json and its WEATHER tab icon binds to the live weather icon in ink on active yellow and chalk when inactive in Dark Mode",
+        "Dynamic Island shows AM/PM in 12-hour mode synced to clock_format.json and its WEATHER tab icon binds to the live filled weather icon on active yellow/light and filled dark artwork when inactive in Dark Mode",
         "Dynamic Island AM/PM or live weather tab gate failed",
     )
     deck_main = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").is_file() else ""

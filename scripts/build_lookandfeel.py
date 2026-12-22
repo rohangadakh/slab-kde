@@ -59,6 +59,7 @@ def _emit_icons(icons_dir: Path, stroke_color: str) -> list[Path]:
 
 def _build_metadata_json(tokens: dict[str, Any]) -> str:
     m = tokens["meta"]
+    mode_kw = "Dark" if m["slug"] == "slab-dark" else "Light"
     payload: dict[str, Any] = {
         "KPackageStructure": "Plasma/LookAndFeel",
         "KPlugin": {
@@ -76,7 +77,7 @@ def _build_metadata_json(tokens: dict[str, Any]) -> str:
             "Version": m["version"],
             "Website": m["repo_url"],
         },
-        "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Neo-Brutalism;Slab;Light;Splash;Lock;",
+        "Keywords": f"Desktop;Workspace;Appearance;Look and Feel;Neo-Brutalism;Slab;{mode_kw};Splash;Lock;",
     }
     if m["slug"] == "slab-light":
         payload["X-KPackage-Dependencies"] = [
@@ -1212,6 +1213,7 @@ def _build_sddm_theme_conf(tokens: dict[str, Any]) -> str:
             "type=image",
             f"color={c['canvas']}",
             f"font={ui_font}",
+            "AutoFocusPassword=true",
             "",
         ]
     )
@@ -1222,6 +1224,14 @@ def _build_sddm_main_qml(tokens: dict[str, Any]) -> str:
     t = tokens["typography"]
     ui_font = t["ui_font"]
     mono_font = t["mono_font"]
+    is_dark = tokens.get("meta", {}).get("slug") == "slab-dark"
+    dk = tokens.get("dark", {})
+    frame_col = dk.get("border_subtle", "#3E3A34") if is_dark else c["ink"]
+    shadow_col = dk.get("shadow_hard", "#090908") if is_dark else c["ink"]
+    selection_soft_col = dk.get("hover_neutral", "#33302B") if is_dark else c["accent_selection_soft"]
+    danger_hover_expr = '"#5C2522"' if is_dark else "sddmRoot.dangerColor"
+    disabled_fill_col = dk.get("surface_muted", "#2F2C27") if is_dark else c["canvas_alt"]
+    disabled_text_col = dk.get("ink_muted", "#B3AA9C") if is_dark else c["ink_inactive"]
     return f"""import QtQuick
 import QtQuick.Window
 
@@ -1246,13 +1256,19 @@ Item {{
     readonly property string uiFont: "{ui_font}"
     readonly property string monoFont: "{mono_font}"
     readonly property string inkColor: "{c['ink']}"
+    readonly property string frameColor: "{frame_col}"
+    readonly property string shadowColor: "{shadow_col}"
     readonly property string mutedColor: "{c['ink_inactive']}"
     readonly property string canvasColor: "{c['canvas']}"
     readonly property string surfaceColor: "{c['surface']}"
     readonly property string marigoldColor: "{c['accent_primary']}"
     readonly property string tintYellow: "{c['tint_yellow']}"
-    readonly property string selectionSoft: "{c['accent_selection_soft']}"
+    readonly property string selectionSoft: "{selection_soft_col}"
+    readonly property string loginHoverColor: "#FFE885"
+    readonly property string disabledFillColor: "{disabled_fill_col}"
+    readonly property string disabledTextColor: "{disabled_text_col}"
     readonly property string dangerColor: "{c['accent_danger']}"
+    readonly property string dangerHoverColor: {danger_hover_expr}
     readonly property string coralColor: "{c['pastel_coral']}"
     readonly property string tintCoral: "{c['tint_coral']}"
     readonly property string errorTextCol: "{c['negative_text']}"
@@ -1261,6 +1277,12 @@ Item {{
     readonly property var userModelObj: typeof userModel !== "undefined" ? userModel : null
     readonly property var sessionModelObj: typeof sessionModel !== "undefined" ? sessionModel : null
     readonly property var keyboardObj: typeof keyboard !== "undefined" ? keyboard : null
+    readonly property bool autoFocusPassword: {{
+        if (typeof config === "undefined" || !config || config.AutoFocusPassword === undefined || config.AutoFocusPassword === null || config.AutoFocusPassword === "") {{
+            return true
+        }}
+        return String(config.AutoFocusPassword).trim().toLowerCase() !== "false"
+    }}
 
     readonly property string currentUserName: userView.currentItem && userView.currentItem.userName
         ? userView.currentItem.userName
@@ -1413,7 +1435,9 @@ Item {{
             sessionIndex = sessionModelObj.lastIndex
             sessionView.currentIndex = sessionIndex
         }}
-        passwordBox.forceActiveFocus()
+        if (autoFocusPassword) {{
+            passwordBox.forceActiveFocus()
+        }}
     }}
 
     Rectangle {{
@@ -1452,7 +1476,7 @@ Item {{
                     width: 68
                     height: 58
                     radius: 10
-                    color: sddmRoot.inkColor
+                    color: sddmRoot.shadowColor
                 }}
                 Rectangle {{
                     width: 68
@@ -1460,7 +1484,7 @@ Item {{
                     radius: 10
                     color: sddmRoot.marigoldColor
                     border.width: 2
-                    border.color: sddmRoot.inkColor
+                    border.color: sddmRoot.frameColor
                     Text {{
                         anchors.centerIn: parent
                         text: sddmRoot.clockHour
@@ -1493,7 +1517,7 @@ Item {{
                     width: 68
                     height: 58
                     radius: 10
-                    color: sddmRoot.inkColor
+                    color: sddmRoot.shadowColor
                 }}
                 Rectangle {{
                     width: 68
@@ -1501,7 +1525,7 @@ Item {{
                     radius: 10
                     color: sddmRoot.marigoldColor
                     border.width: 2
-                    border.color: sddmRoot.inkColor
+                    border.color: sddmRoot.frameColor
                     Text {{
                         anchors.centerIn: parent
                         text: sddmRoot.clockMinute
@@ -1515,51 +1539,84 @@ Item {{
             }}
 
             Item {{
-                width: 99
+                readonly property int calW: Math.max(96, Math.ceil(Math.max(sddmWeekdayTxt.implicitWidth, sddmMonthDayTxt.implicitWidth) + 24))
+                width: calW + 3
                 height: 61
                 Rectangle {{
                     x: 3
                     y: 3
-                    width: 96
+                    width: parent.calW
                     height: 58
                     radius: 10
-                    color: sddmRoot.inkColor
+                    color: sddmRoot.shadowColor
                 }}
                 Rectangle {{
-                    width: 96
+                    width: parent.calW
                     height: 58
                     radius: 10
                     color: sddmRoot.surfaceColor
-                    border.width: 2
-                    border.color: sddmRoot.inkColor
                     clip: true
 
                     Rectangle {{
+                        x: 0
+                        y: 0
                         width: parent.width
                         height: 22
+                        radius: 10
                         color: sddmRoot.coralColor
-                        border.width: 2
-                        border.color: sddmRoot.inkColor
-                        Text {{
-                            anchors.centerIn: parent
-                            text: sddmRoot.clockWeekday.slice(0, 6)
-                            color: "#1C1B19"
-                            font.family: sddmRoot.monoFont
-                            font.pixelSize: 10
-                            font.bold: true
-                            renderType: Text.NativeRendering
-                        }}
+                    }}
+
+                    Rectangle {{
+                        x: 0
+                        y: 12
+                        width: parent.width
+                        height: 10
+                        color: sddmRoot.coralColor
+                    }}
+
+                    Rectangle {{
+                        x: 0
+                        y: 22
+                        width: parent.width
+                        height: 2
+                        color: sddmRoot.frameColor
                     }}
 
                     Text {{
+                        id: sddmWeekdayTxt
                         anchors.horizontalCenter: parent.horizontalCenter
-                        y: 28
+                        y: 2
+                        height: 20
+                        verticalAlignment: Text.AlignVCenter
+                        text: sddmRoot.clockWeekday
+                        color: "#1C1B19"
+                        font.family: sddmRoot.monoFont
+                        font.pixelSize: 10
+                        font.bold: true
+                        renderType: Text.NativeRendering
+                    }}
+
+                    Text {{
+                        id: sddmMonthDayTxt
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: 24
+                        height: 32
+                        verticalAlignment: Text.AlignVCenter
                         text: sddmRoot.clockMonthDay
                         color: sddmRoot.inkColor
                         font.family: sddmRoot.monoFont
                         font.pixelSize: 13
                         font.bold: true
                         renderType: Text.NativeRendering
+                    }}
+
+                    Rectangle {{
+                        anchors.fill: parent
+                        radius: 10
+                        color: "transparent"
+                        border.width: 2
+                        border.color: sddmRoot.frameColor
+                        z: 2
                     }}
                 }}
             }}
@@ -1581,33 +1638,33 @@ Item {{
                 width: 360
                 height: loginCard.height
                 radius: 14
-                color: sddmRoot.inkColor
+                color: sddmRoot.shadowColor
             }}
 
             Rectangle {{
                 id: loginCard
                 width: 360
-                height: cardCol.implicitHeight + 48
+                height: cardCol.implicitHeight + 56
                 radius: 14
                 color: sddmRoot.canvasColor
                 border.width: 2
-                border.color: sddmRoot.inkColor
+                border.color: sddmRoot.frameColor
 
                 Column {{
                     id: cardCol
-                    x: 24
-                    y: 24
-                    width: 312
-                    spacing: 12
+                    x: 28
+                    y: 28
+                    width: 304
+                    spacing: 14
 
                     Rectangle {{
-                        width: 64
-                        height: 64
+                        width: 68
+                        height: 68
                         anchors.horizontalCenter: parent.horizontalCenter
                         radius: 14
                         color: sddmRoot.tintYellow
                         border.width: 2
-                        border.color: sddmRoot.inkColor
+                        border.color: sddmRoot.frameColor
                         clip: true
 
                         Text {{
@@ -1634,11 +1691,11 @@ Item {{
                     }}
 
                     Column {{
-                        width: 312
+                        width: 304
                         spacing: 3
 
                         Text {{
-                            width: 312
+                            width: 304
                             horizontalAlignment: Text.AlignHCenter
                             text: sddmRoot.currentUserRealName
                             color: sddmRoot.inkColor
@@ -1662,7 +1719,7 @@ Item {{
                             radius: 6
                             color: prevUserMouse.containsMouse ? sddmRoot.selectionSoft : sddmRoot.surfaceColor
                             border.width: 1.5
-                            border.color: sddmRoot.inkColor
+                            border.color: sddmRoot.frameColor
                             x: prevUserMouse.pressed ? 1 : (prevUserMouse.containsMouse ? -1 : 0)
                             y: prevUserMouse.pressed ? 1 : (prevUserMouse.containsMouse ? -1 : 0)
                             Behavior on color {{
@@ -1704,7 +1761,7 @@ Item {{
                             radius: 6
                             color: nextUserMouse.containsMouse ? sddmRoot.selectionSoft : sddmRoot.surfaceColor
                             border.width: 1.5
-                            border.color: sddmRoot.inkColor
+                            border.color: sddmRoot.frameColor
                             x: nextUserMouse.pressed ? 1 : (nextUserMouse.containsMouse ? -1 : 0)
                             y: nextUserMouse.pressed ? 1 : (nextUserMouse.containsMouse ? -1 : 0)
                             Behavior on color {{
@@ -1749,7 +1806,7 @@ Item {{
                         radius: 6
                         color: sddmRoot.marigoldColor
                         border.width: 1.5
-                        border.color: sddmRoot.inkColor
+                        border.color: sddmRoot.frameColor
                         Row {{
                             id: capsBadgeRow
                             anchors.centerIn: parent
@@ -1763,7 +1820,7 @@ Item {{
                             Text {{
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "CAPS LOCK ON"
-                                color: sddmRoot.inkColor
+                                color: "#1C1B19"
                                 font.family: sddmRoot.monoFont
                                 font.pixelSize: 10
                                 font.bold: true
@@ -1773,12 +1830,12 @@ Item {{
                     }}
 
                     Rectangle {{
-                        width: 312
-                        height: 40
+                        width: 304
+                        height: 42
                         radius: 8
                         color: sddmRoot.surfaceColor
                         border.width: 2
-                        border.color: sddmRoot.inkColor
+                        border.color: sddmRoot.frameColor
 
                         Image {{
                             id: lockIcon
@@ -1800,11 +1857,11 @@ Item {{
                             verticalAlignment: TextInput.AlignVCenter
                             color: sddmRoot.inkColor
                             selectionColor: sddmRoot.marigoldColor
-                            selectedTextColor: sddmRoot.inkColor
+                            selectedTextColor: "#1C1B19"
                             font.family: sddmRoot.uiFont
                             font.pixelSize: 13
                             echoMode: sddmRoot.showPassword ? TextInput.Normal : TextInput.Password
-                            focus: true
+                            focus: sddmRoot.autoFocusPassword
                             clip: true
                             renderType: Text.NativeRendering
 
@@ -1859,149 +1916,29 @@ Item {{
                         }}
                     }}
 
-                    Row {{
-                        width: 312
-                        height: 34
-                        spacing: 8
-
-                        Item {{
-                            width: 242
-                            height: 34
-                            visible: sessionView.count > 0
-                            Rectangle {{
-                                x: 2
-                                y: 2
-                                width: 240
-                                height: 32
-                                radius: 8
-                                color: sddmRoot.inkColor
-                            }}
-                            Rectangle {{
-                                x: sessionMouse.pressed ? 2 : (sessionMouse.containsMouse ? -1 : 0)
-                                y: sessionMouse.pressed ? 2 : (sessionMouse.containsMouse ? -1 : 0)
-                                width: 240
-                                height: 32
-                                radius: 8
-                                color: sessionMouse.containsMouse ? sddmRoot.selectionSoft : sddmRoot.surfaceColor
-                                border.width: 2
-                                border.color: sddmRoot.inkColor
-                                Behavior on x {{
-                                    NumberAnimation {{
-                                        duration: sessionMouse.pressed ? 55 : 130
-                                        easing.type: sessionMouse.pressed ? Easing.OutQuad : (sessionMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
-                                    }}
-                                }}
-                                Behavior on y {{
-                                    NumberAnimation {{
-                                        duration: sessionMouse.pressed ? 55 : 130
-                                        easing.type: sessionMouse.pressed ? Easing.OutQuad : (sessionMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
-                                    }}
-                                }}
-                                Behavior on color {{
-                                    ColorAnimation {{ duration: 110; easing.type: Easing.OutCubic }}
-                                }}
-                                Text {{
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 10
-                                    anchors.rightMargin: 10
-                                    verticalAlignment: Text.AlignVCenter
-                                    horizontalAlignment: Text.AlignHCenter
-                                    elide: Text.ElideRight
-                                    text: sddmRoot.currentSessionName
-                                    color: sddmRoot.inkColor
-                                    font.family: sddmRoot.uiFont
-                                    font.pixelSize: 11
-                                    font.bold: true
-                                    renderType: Text.NativeRendering
-                                }}
-                                MouseArea {{
-                                    id: sessionMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: sddmRoot.cycleSession()
-                                }}
-                            }}
-                        }}
-
-                        Item {{
-                            width: 62
-                            height: 34
-                            Rectangle {{
-                                x: 2
-                                y: 2
-                                width: 60
-                                height: 32
-                                radius: 8
-                                color: sddmRoot.inkColor
-                            }}
-                            Rectangle {{
-                                x: kbdMouse.pressed ? 2 : (kbdMouse.containsMouse ? -1 : 0)
-                                y: kbdMouse.pressed ? 2 : (kbdMouse.containsMouse ? -1 : 0)
-                                width: 60
-                                height: 32
-                                radius: 8
-                                color: kbdMouse.containsMouse ? sddmRoot.selectionSoft : sddmRoot.surfaceColor
-                                border.width: 2
-                                border.color: sddmRoot.inkColor
-                                Behavior on x {{
-                                    NumberAnimation {{
-                                        duration: kbdMouse.pressed ? 55 : 130
-                                        easing.type: kbdMouse.pressed ? Easing.OutQuad : (kbdMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
-                                    }}
-                                }}
-                                Behavior on y {{
-                                    NumberAnimation {{
-                                        duration: kbdMouse.pressed ? 55 : 130
-                                        easing.type: kbdMouse.pressed ? Easing.OutQuad : (kbdMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
-                                    }}
-                                }}
-                                Behavior on color {{
-                                    ColorAnimation {{ duration: 110; easing.type: Easing.OutCubic }}
-                                }}
-                                Text {{
-                                    anchors.centerIn: parent
-                                    text: sddmRoot.layoutShortName()
-                                    color: sddmRoot.inkColor
-                                    font.family: sddmRoot.monoFont
-                                    font.pixelSize: 11
-                                    font.bold: true
-                                    renderType: Text.NativeRendering
-                                }}
-                                MouseArea {{
-                                    id: kbdMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: sddmRoot.cycleKeyboardLayout()
-                                }}
-                            }}
-                        }}
-                    }}
-
                     Item {{
-                        width: 314
-                        height: 42
+                        width: 306
+                        height: 44
                         anchors.horizontalCenter: parent.horizontalCenter
 
                         Rectangle {{
                             x: 2
                             y: 2
-                            width: 312
-                            height: 40
+                            width: 304
+                            height: 42
                             radius: 8
-                            color: sddmRoot.inkColor
+                            color: sddmRoot.shadowColor
                         }}
 
                         Rectangle {{
                             x: loginBtnMouse.pressed ? 2 : (loginBtnMouse.containsMouse && !sddmRoot.loggingIn ? -1 : 0)
                             y: loginBtnMouse.pressed ? 2 : (loginBtnMouse.containsMouse && !sddmRoot.loggingIn ? -1 : 0)
-                            width: 312
-                            height: 40
+                            width: 304
+                            height: 42
                             radius: 8
-                            color: loginBtnMouse.pressed ? sddmRoot.marigoldColor : (loginBtnMouse.containsMouse && !sddmRoot.loggingIn ? sddmRoot.selectionSoft : sddmRoot.marigoldColor)
+                            color: sddmRoot.loggingIn ? sddmRoot.disabledFillColor : (loginBtnMouse.pressed ? sddmRoot.marigoldColor : (loginBtnMouse.containsMouse ? sddmRoot.loginHoverColor : sddmRoot.marigoldColor))
                             border.width: 2
-                            border.color: sddmRoot.inkColor
+                            border.color: sddmRoot.frameColor
                             Behavior on x {{
                                 NumberAnimation {{
                                     duration: loginBtnMouse.pressed ? 55 : 130
@@ -2021,7 +1958,7 @@ Item {{
                             Text {{
                                 anchors.centerIn: parent
                                 text: sddmRoot.loggingIn ? "Signing In..." : "Log In"
-                                color: "#1C1B19"
+                                color: sddmRoot.loggingIn ? sddmRoot.disabledTextColor : "#1C1B19"
                                 font.family: sddmRoot.uiFont
                                 font.pixelSize: 13
                                 font.bold: true
@@ -2041,12 +1978,12 @@ Item {{
 
                     Rectangle {{
                         visible: sddmRoot.errorBanner.length > 0
-                        width: 312
+                        width: 304
                         height: errBannerText.implicitHeight + 12
                         radius: 8
                         color: sddmRoot.tintCoral
                         border.width: 1.5
-                        border.color: sddmRoot.coralColor
+                        border.color: sddmRoot.frameColor
 
                         Text {{
                             id: errBannerText
@@ -2056,7 +1993,7 @@ Item {{
                             verticalAlignment: Text.AlignVCenter
                             wrapMode: Text.Wrap
                             text: sddmRoot.errorBanner
-                            color: sddmRoot.errorTextCol
+                            color: "#1C1B19"
                             font.family: sddmRoot.uiFont
                             font.pixelSize: 11
                             font.bold: true
@@ -2078,9 +2015,9 @@ Item {{
 
             Repeater {{
                 model: [
-                    {{ "label": "Sleep", "icon": "sleep.svg", "action": "suspend", "enabled": !sddmRoot.sddmObj || sddmRoot.sddmObj.canSuspend }},
-                    {{ "label": "Restart", "icon": "restart.svg", "action": "reboot", "enabled": !sddmRoot.sddmObj || sddmRoot.sddmObj.canReboot }},
-                    {{ "label": "Power Off", "icon": "power.svg", "action": "powerOff", "enabled": !sddmRoot.sddmObj || sddmRoot.sddmObj.canPowerOff }}
+                    {{ "label": "Sleep", "icon": "sleep.svg", "action": "suspend", "enabled": Boolean(sddmRoot.sddmObj && sddmRoot.sddmObj.canSuspend) }},
+                    {{ "label": "Restart", "icon": "restart.svg", "action": "reboot", "enabled": Boolean(sddmRoot.sddmObj && sddmRoot.sddmObj.canReboot) }},
+                    {{ "label": "Shut Down", "icon": "power.svg", "action": "powerOff", "enabled": Boolean(sddmRoot.sddmObj && sddmRoot.sddmObj.canPowerOff) }}
                 ]
 
                 delegate: Item {{
@@ -2095,7 +2032,7 @@ Item {{
                         width: 106
                         height: 36
                         radius: 8
-                        color: sddmRoot.inkColor
+                        color: sddmRoot.shadowColor
                     }}
 
                     Rectangle {{
@@ -2106,10 +2043,10 @@ Item {{
                         height: 36
                         radius: 8
                         color: pMouse.containsMouse
-                            ? (modelData.action === "powerOff" ? sddmRoot.dangerColor : sddmRoot.selectionSoft)
+                            ? (modelData.action === "powerOff" ? sddmRoot.dangerHoverColor : sddmRoot.selectionSoft)
                             : sddmRoot.surfaceColor
                         border.width: 2
-                        border.color: sddmRoot.inkColor
+                        border.color: sddmRoot.frameColor
                         Behavior on x {{
                             NumberAnimation {{
                                 duration: pMouse.pressed ? 55 : 130
@@ -2165,6 +2102,169 @@ Item {{
                             }}
                         }}
                     }}
+                }}
+            }}
+        }}
+    }}
+
+    Row {{
+        id: utilityStrip
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 24
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 10
+        scale: sddmRoot.stackScale
+        transformOrigin: Item.Bottom
+
+        Item {{
+            readonly property int chipW: Math.min(220, Math.max(96, Math.ceil(sessionChipRow.implicitWidth + 24)))
+            width: chipW + 2
+            height: 32
+            visible: sessionView.count > 0
+
+            Rectangle {{
+                x: 2
+                y: 2
+                width: parent.chipW
+                height: 30
+                radius: 8
+                color: sddmRoot.shadowColor
+            }}
+
+            Rectangle {{
+                x: sessionMouse.pressed ? 2 : (sessionMouse.containsMouse ? -1 : 0)
+                y: sessionMouse.pressed ? 2 : (sessionMouse.containsMouse ? -1 : 0)
+                width: parent.chipW
+                height: 30
+                radius: 8
+                color: sessionMouse.containsMouse ? sddmRoot.selectionSoft : sddmRoot.surfaceColor
+                border.width: 1.5
+                border.color: sddmRoot.frameColor
+                Behavior on x {{
+                    NumberAnimation {{
+                        duration: sessionMouse.pressed ? 55 : 130
+                        easing.type: sessionMouse.pressed ? Easing.OutQuad : (sessionMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
+                    }}
+                }}
+                Behavior on y {{
+                    NumberAnimation {{
+                        duration: sessionMouse.pressed ? 55 : 130
+                        easing.type: sessionMouse.pressed ? Easing.OutQuad : (sessionMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
+                    }}
+                }}
+                Behavior on color {{
+                    ColorAnimation {{ duration: 110; easing.type: Easing.OutCubic }}
+                }}
+
+                Row {{
+                    id: sessionChipRow
+                    anchors.centerIn: parent
+                    spacing: 6
+
+                    Text {{
+                        width: Math.min(180, implicitWidth)
+                        anchors.verticalCenter: parent.verticalCenter
+                        elide: Text.ElideRight
+                        text: sddmRoot.currentSessionName
+                        color: sddmRoot.inkColor
+                        font.family: sddmRoot.uiFont
+                        font.pixelSize: 11
+                        font.bold: true
+                        renderType: Text.NativeRendering
+                    }}
+
+                    Text {{
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "▾"
+                        color: sddmRoot.mutedColor
+                        font.family: sddmRoot.monoFont
+                        font.pixelSize: 10
+                        font.bold: true
+                        renderType: Text.NativeRendering
+                    }}
+                }}
+
+                MouseArea {{
+                    id: sessionMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: sddmRoot.cycleSession()
+                }}
+            }}
+        }}
+
+        Item {{
+            readonly property int chipW: Math.max(58, Math.ceil(kbdChipRow.implicitWidth + 20))
+            width: chipW + 2
+            height: 32
+
+            Rectangle {{
+                x: 2
+                y: 2
+                width: parent.chipW
+                height: 30
+                radius: 8
+                color: sddmRoot.shadowColor
+            }}
+
+            Rectangle {{
+                x: kbdMouse.pressed ? 2 : (kbdMouse.containsMouse ? -1 : 0)
+                y: kbdMouse.pressed ? 2 : (kbdMouse.containsMouse ? -1 : 0)
+                width: parent.chipW
+                height: 30
+                radius: 8
+                color: kbdMouse.containsMouse ? sddmRoot.selectionSoft : sddmRoot.surfaceColor
+                border.width: 1.5
+                border.color: sddmRoot.frameColor
+                Behavior on x {{
+                    NumberAnimation {{
+                        duration: kbdMouse.pressed ? 55 : 130
+                        easing.type: kbdMouse.pressed ? Easing.OutQuad : (kbdMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
+                    }}
+                }}
+                Behavior on y {{
+                    NumberAnimation {{
+                        duration: kbdMouse.pressed ? 55 : 130
+                        easing.type: kbdMouse.pressed ? Easing.OutQuad : (kbdMouse.containsMouse ? Easing.OutCubic : Easing.OutBack)
+                    }}
+                }}
+                Behavior on color {{
+                    ColorAnimation {{ duration: 110; easing.type: Easing.OutCubic }}
+                }}
+
+                Row {{
+                    id: kbdChipRow
+                    anchors.centerIn: parent
+                    spacing: 5
+
+                    Text {{
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: sddmRoot.layoutShortName()
+                        color: sddmRoot.inkColor
+                        font.family: sddmRoot.monoFont
+                        font.pixelSize: 11
+                        font.bold: true
+                        renderType: Text.NativeRendering
+                    }}
+
+                    Text {{
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "▾"
+                        color: sddmRoot.mutedColor
+                        font.family: sddmRoot.monoFont
+                        font.pixelSize: 10
+                        font.bold: true
+                        renderType: Text.NativeRendering
+                    }}
+                }}
+
+                MouseArea {{
+                    id: kbdMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: sddmRoot.cycleKeyboardLayout()
                 }}
             }}
         }}

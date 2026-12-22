@@ -722,7 +722,7 @@ PY
         command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
         for _slu in $(systemctl --user list-units 'app-plasmashell@*.service' --no-legend --plain 2>/dev/null | awk '{print $1}'); do systemctl --user restart "$_slu" >/dev/null 2>&1 || true; done
         systemctl --user restart plasma-plasmashell.service >/dev/null 2>&1 || true
-        _qdbus_wait="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+        _qdbus_wait="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)"
         if [[ -n "$_qdbus_wait" ]]; then
           for _wi in $(seq 1 30); do
             "$_qdbus_wait" org.kde.plasmashell /PlasmaShell org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1 && break
@@ -753,6 +753,10 @@ PY
       run_quiet qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups
       run_quiet qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups
       run_quiet qdbus-qt6 org.kde.KWin /KWin reconfigure
+    elif command -v qdbus >/dev/null 2>&1; then
+      run_quiet qdbus org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups
+      run_quiet qdbus org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect slidingpopups
+      run_quiet qdbus org.kde.KWin /KWin reconfigure
     fi
   fi
 fi
@@ -773,25 +777,35 @@ if [[ "$WITH_SDDM" -eq 1 ]]; then
   SDDM_TARGET_RO="$(python3 -c 'import os; p="/usr/share/sddm/themes" if os.path.exists("/usr/share/sddm/themes") else "/usr"; print(1 if (os.statvfs(p).f_flag & os.ST_RDONLY) else 0)' 2>/dev/null || echo 0)"
   if [[ "$SDDM_TARGET_RO" -eq 1 ]]; then
     echo "WARNING: /usr is mounted read-only (immutable distro such as Kinoite/Bazzite/SteamOS); skipping system-wide SDDM theme install." >&2
+  elif [[ -z "$SDDM_BIN" ]] && { command -v plasmalogin >/dev/null 2>&1 || (command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet plasmalogin.service 2>/dev/null); }; then
+    echo "INFO: Plasma Login Manager (plasmalogin) is active; skipping SDDM theme install." >&2
   elif [[ -z "$SDDM_BIN" ]]; then
     echo "WARNING: SDDM is not installed (GDM/LightDM?); skipping SDDM theme install." >&2
   elif [[ "$SDDM_QT6" -ne 1 ]]; then
     echo "WARNING: SDDM appears to be Qt5-only; skipping SDDM theme install to avoid breaking login." >&2
   elif [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[dry-run] sudo install -d -m 0755 /usr/share/sddm/themes /etc/sddm.conf.d"
-    echo "[dry-run] backup /etc/sddm.conf.d/slab-light.conf if present"
+    echo "[dry-run] backup /etc/sddm.conf.d/10-slab.conf if present"
+    echo "[dry-run] backup and remove legacy /etc/sddm.conf.d/slab-light.conf if present"
     echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG}"
     echo "[dry-run] sudo cp -r --no-preserve=mode,ownership ${DIST_DIR}/sddm/${SLUG} /usr/share/sddm/themes/${SLUG}"
     echo "[dry-run] sudo chown -R root:root /usr/share/sddm/themes/${SLUG} && chmod dirs 0755 files 0644"
     echo "[dry-run] sudo cp -r ${DIST_DIR}/sddm/${DARK_SLUG} /usr/share/sddm/themes/${DARK_SLUG} with 0755/0644 modes"
-    echo "[dry-run] write /etc/sddm.conf.d/slab-light.conf ([Theme] Current=${SLUG}) with mode 0644"
+    echo "[dry-run] write /etc/sddm.conf.d/10-slab.conf ([Theme] Current=${ACTIVE_SLUG}) with mode 0644"
   else
     sudo install -d -m 0755 /usr/share/sddm/themes /etc/sddm.conf.d
-    if sudo test -f /etc/sddm.conf.d/slab-light.conf; then
-      SDDM_BAK="/etc/sddm.conf.d/slab-light.conf.bak.$(date +%Y%m%d%H%M%S)"
-      sudo cp -p /etc/sddm.conf.d/slab-light.conf "$SDDM_BAK"
+    if sudo test -f /etc/sddm.conf.d/10-slab.conf; then
+      SDDM_BAK="/etc/sddm.conf.d/10-slab.conf.bak.$(date +%Y%m%d%H%M%S)"
+      sudo cp -p /etc/sddm.conf.d/10-slab.conf "$SDDM_BAK"
       sudo chmod 0644 "$SDDM_BAK"
       echo "Backed up existing SDDM config to $SDDM_BAK"
+    fi
+    if sudo test -f /etc/sddm.conf.d/slab-light.conf; then
+      SDDM_LEGACY_BAK="/etc/sddm.conf.d/slab-light.conf.bak.$(date +%Y%m%d%H%M%S)"
+      sudo cp -p /etc/sddm.conf.d/slab-light.conf "$SDDM_LEGACY_BAK"
+      sudo chmod 0644 "$SDDM_LEGACY_BAK"
+      sudo rm -f /etc/sddm.conf.d/slab-light.conf
+      echo "Backed up and removed legacy SDDM config to $SDDM_LEGACY_BAK"
     fi
     sudo rm -rf "/usr/share/sddm/themes/${SLUG}"
     sudo cp -r --no-preserve=mode,ownership "${DIST_DIR}/sddm/${SLUG}" "/usr/share/sddm/themes/${SLUG}"
@@ -806,8 +820,8 @@ if [[ "$WITH_SDDM" -eq 1 ]]; then
       sudo find "/usr/share/sddm/themes/${DARK_SLUG}" -type f -exec chmod 0644 {} +
     fi
     SDDM_CONF_TMP="$(mktemp)"
-    printf "[Theme]\nCurrent=%s\n" "${SLUG}" > "$SDDM_CONF_TMP"
-    sudo install -m 0644 "$SDDM_CONF_TMP" /etc/sddm.conf.d/slab-light.conf
+    printf "[Theme]\nCurrent=%s\n" "${ACTIVE_SLUG}" > "$SDDM_CONF_TMP"
+    sudo install -m 0644 "$SDDM_CONF_TMP" /etc/sddm.conf.d/10-slab.conf
     rm -f "$SDDM_CONF_TMP"
     echo "SDDM theme installed with root:root 0755/0644 permissions."
   fi

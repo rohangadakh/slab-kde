@@ -144,9 +144,9 @@ cfg_path.write_text("\n".join(rendered) + "\n", encoding="utf-8")
   exit 0
 fi
 
-QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)"
 if [[ -z "${QDBUS_BIN}" ]]; then
-  echo "ERROR: qdbus6 or qdbus-qt6 is required." >&2
+  echo "ERROR: qdbus6, qdbus-qt6, or qdbus is required." >&2
   exit 1
 fi
 

@@ -432,6 +432,29 @@ def _restart_portal(dry_run: bool, switched: list[str]) -> None:
     _run(["systemctl", "--user", "try-restart", "plasma-xdg-desktop-portal-kde.service"], False, switched, "portal-restart", timeout=4.0)
 
 
+def _cursor_theme_exists(theme: str) -> bool:
+    data_home = Path(os.environ.get("XDG_DATA_HOME", "").strip() or Path.home() / ".local" / "share")
+    for root in (data_home / "icons", Path.home() / ".icons", Path("/usr/share/icons"), Path("/usr/local/share/icons")):
+        if (root / theme).is_dir():
+            return True
+    return False
+
+
+def _cursor_theme(target: str, dry_run: bool, switched: list[str]) -> None:
+    cursor = "breeze_cursors" if target == "dark" else "Breeze_Light"
+    if dry_run:
+        switched.append("cursor:planned")
+        return
+    if not _cursor_theme_exists(cursor):
+        switched.append("cursor:skipped")
+        return
+    apply_cursor = shutil.which("plasma-apply-cursortheme")
+    if apply_cursor is not None:
+        _run([apply_cursor, cursor], False, switched, "cursor")
+        return
+    _kwrite("kcminputrc", "Mouse", "cursorTheme", cursor, False, switched, "cursor")
+
+
 def switch_mode(target: str, *, no_wallpaper: bool = False, dry_run: bool = False) -> dict[str, Any]:
     if target not in MODES:
         return {"ok": False, "mode": get_mode(), "error": f"Unknown mode: {target}", "switched": []}
@@ -447,6 +470,7 @@ def switch_mode(target: str, *, no_wallpaper: bool = False, dry_run: bool = Fals
         switched.append("state:planned")
     _kwrite("kdeglobals", "Icons", "Theme", icons, dry_run, switched, "icons")
     _notify_icon_change(dry_run, switched)
+    _cursor_theme(target, dry_run, switched)
     apply_scheme = shutil.which("plasma-apply-colorscheme")
     if apply_scheme is not None:
         _run([apply_scheme, scheme], dry_run, switched, "colorscheme")
