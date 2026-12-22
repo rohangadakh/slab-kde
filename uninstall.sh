@@ -6,7 +6,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
   exit 1
 fi
 
-VERSION="1.2.1"
+VERSION="1.2.2"
 SLUG="slab-light"
 SCHEME="SlabLight"
 LNF_ID="org.kde.slab-light"
@@ -412,17 +412,6 @@ if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
   remove_target "${CACHE_DIR}/plasma_theme_${DARK_SLUG}"*
 fi
 
-if [[ "$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
-  if command -v fc-cache >/dev/null 2>&1; then
-    fc-cache -f >/dev/null 2>&1 || true
-  fi
-  CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
-  rm -f "${CACHE_DIR}/icon-cache.kcache" "${CACHE_DIR}"/ksycoca6* 2>/dev/null || true
-  if command -v kbuildsycoca6 >/dev/null 2>&1; then
-    kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
-  fi
-fi
-
 if [[ -n "$restore_dir" ]]; then
   echo "Restoring ${restore_origin} from ${restore_dir} ..."
   RESTORE_LIST="$(python3 - "$restore_dir" <<'PY'
@@ -734,6 +723,17 @@ if [[ "$REMOVE_SDDM" -eq 1 ]]; then
     if [[ -n "$NEWEST_SDDM_BAK" ]]; then
       echo "Note: previous SDDM backup preserved at ${NEWEST_SDDM_BAK}"
     fi
+  fi
+fi
+
+if [[ "$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f >/dev/null 2>&1 || true
+  fi
+  CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
+  rm -rf "${CACHE_DIR}/icon-cache.kcache" "${CACHE_DIR}"/plasma_theme_*.kcache "${CACHE_DIR}"/ksycoca6* 2>/dev/null || true
+  if command -v kbuildsycoca6 >/dev/null 2>&1; then
+    kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
   fi
 fi
 

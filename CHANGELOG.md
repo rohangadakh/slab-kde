@@ -2,6 +2,11 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.2] - 2026-12-22
+
+- Moved `fc-cache`, `icon-cache.kcache`, `ksycoca6*`, and `kbuildsycoca6 --noincremental` cleanup in `uninstall.sh` to immediately before restarting `plasma-plasmashell.service` while keeping the targeted `remove_target` calls for `plasma_theme_${SLUG}*` and `plasma_theme_${DARK_SLUG}*` in place.
+- Expanded that moved cleanup block to also delete `"${CACHE_DIR}"/plasma_theme_*.kcache` and use `rm -rf` for `icon-cache.kcache`, `plasma_theme_*.kcache`, and `ksycoca6*`.
+
 ## [1.2.1] - 2026-12-22 (SDDM, Logout Icons, Dark Mode Polish, and README Cleanup)
 
 - Fixed Plasma logout screen black-on-black icons in Slab Light by adding `FollowsColorScheme=true` to both `slab-icons-light` and `slab-icons-dark` `index.theme` files and removing the duplicate `apps/*/system-log-out.svg` 2x2 logo tile that shadowed `actions/*/system-log-out.svg`.
