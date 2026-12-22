@@ -6,7 +6,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
   exit 1
 fi
 
-VERSION="1.2.2"
+VERSION="1.2.3"
 SLUG="slab-light"
 SCHEME="SlabLight"
 LNF_ID="org.kde.slab-light"

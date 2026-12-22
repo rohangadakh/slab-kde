@@ -15,7 +15,7 @@
     "ServiceTypes": [
       "Plasma/Theme"
     ],
-    "Version": "1.2.2",
+    "Version": "1.2.3",
     "Website": "https://github.com/rohangadakh/slab-kde"
   },
   "ServiceTypes": [
@@ -24,7 +24,7 @@
   "X-KDE-PluginInfo-Author": "Rohan Gadakh",
   "X-KDE-PluginInfo-Email": "",
   "X-KDE-PluginInfo-Name": "slab-dark",
-  "X-KDE-PluginInfo-Version": "1.2.2",
+  "X-KDE-PluginInfo-Version": "1.2.3",
   "X-KDE-PluginInfo-License": "GPL-3.0-or-later",
   "X-Plasma-API": "6.0",
   "ContrastEffect": {

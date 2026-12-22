@@ -2,6 +2,11 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.3] - 2026-12-22
+
+- Fixed invisible Dark mode calendar date text in `org.kde.slab.island` when a task/event dot is present by applying `root.cInkOnAccent` only on `modelData.isToday && modelData.currentMonth` and using `root.inkColor` otherwise (`13.85:1` rest / `11.47:1` hover in Dark mode).
+- Fixed Dark mode timed event pill contrast in `org.kde.slab.island` (`calSubView === 1`) by switching text color from `root.inkColor` to `root.cInkOnAccent` when `parent.hasTm` is true (`8.66:1` on `#CFA8F5` in both Light and Dark modes).
+
 ## [1.2.2] - 2026-12-22
 
 - Moved `fc-cache`, `icon-cache.kcache`, `ksycoca6*`, and `kbuildsycoca6 --noincremental` cleanup in `uninstall.sh` to immediately before restarting `plasma-plasmashell.service` while keeping the targeted `remove_target` calls for `plasma_theme_${SLUG}*` and `plasma_theme_${DARK_SLUG}*` in place.

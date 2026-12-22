@@ -3272,7 +3272,7 @@ PlasmoidItem {
                                                 anchors.centerIn: parent
                                                 anchors.verticalCenterOffset: parent.parent.hasEv ? -2 : 0
                                                 text: String(modelData.day)
-                                                color: (modelData.isToday || parent.parent.hasEv) && modelData.currentMonth ? root.cInkOnAccent : (modelData.currentMonth ? root.inkColor : root.overflowInk)
+                                                color: modelData.isToday && modelData.currentMonth ? root.cInkOnAccent : (modelData.currentMonth ? root.inkColor : root.overflowInk)
                                                 font.family: root.monoFont
                                                 font.pixelSize: 11
                                                 font.weight: (Boolean(modelData.isToday) || Boolean(modelData.currentMonth)) ? Font.Bold : Font.Medium
@@ -3498,7 +3498,7 @@ PlasmoidItem {
                                                 id: evTmTxt
                                                 anchors.centerIn: parent
                                                 text: parent.hasTm ? String(modelData.time || "") : "ALL DAY"
-                                                color: parent.hasTm ? root.inkColor : root.mutedInk
+                                                color: parent.hasTm ? root.cInkOnAccent : root.mutedInk
                                                 font.family: root.monoFont
                                                 font.pixelSize: 10
                                                 font.weight: Font.Bold

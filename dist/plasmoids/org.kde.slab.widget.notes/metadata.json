@@ -13,7 +13,7 @@
     "Id": "org.kde.slab.widget.notes",
     "License": "GPL-3.0-or-later",
     "Name": "Slab Desk Notepad",
-    "Version": "1.2.2",
+    "Version": "1.2.3",
     "Website": "https://github.com/rohangadakh/slab-kde"
   },
   "X-Plasma-API-Minimum-Version": "6.0"

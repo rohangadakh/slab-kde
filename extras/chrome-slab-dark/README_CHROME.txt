@@ -1,4 +1,4 @@
-Slab Dark v1.2.2 — Google Chrome / Chromium Theme
+Slab Dark v1.2.3 — Google Chrome / Chromium Theme
 Author: Rohan Gadakh <>
 
 Install locally in Chrome / Chromium:

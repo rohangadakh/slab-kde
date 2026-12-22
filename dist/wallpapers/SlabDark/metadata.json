@@ -11,7 +11,7 @@
     "Id": "SlabDark",
     "License": "CC-BY-SA-4.0",
     "Name": "Slab Dark Editorial",
-    "Version": "1.2.2",
+    "Version": "1.2.3",
     "Website": "https://github.com/rohangadakh/slab-kde"
   },
   "X-KDE-ParentApp": "org.kde.plasmashell"
