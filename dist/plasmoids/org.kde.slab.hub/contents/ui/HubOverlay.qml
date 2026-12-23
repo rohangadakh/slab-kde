@@ -51,7 +51,6 @@ Item {
         color: "transparent"
         flags: Qt.FramelessWindowHint
         LayerShell.Window.layer: LayerShell.Window.LayerOverlay
-        LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
         LayerShell.Window.exclusionZone: -1
         LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
         LayerShell.Window.scope: "slab-hub"
@@ -334,8 +333,8 @@ Item {
 
     onActiveTabChanged: { Plasmoid.configuration.lastTab = activeTab; if (activeTab === 1) { refreshWidgetState() } }
 
-    onActiveChanged: function(active) {
-        if (active) {
+    onActiveChanged: {
+        if (overlayWin.active) {
             wasActivated = true
         } else if (wasActivated) {
             closeHub()

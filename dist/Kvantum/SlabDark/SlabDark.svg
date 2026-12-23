@@ -3087,16 +3087,20 @@
   <g id="tab-close-focused" inkscape:label="#tab-close-focused">
     <rect x="508" y="715" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="509" y="716" width="12" height="12" rx="3" ry="3" fill="#FF9E8A"/>
-    <path d="M 511 719 L 512 718 L 515 721 L 518 718 L 519 719 L 516 722 L 519 725 L 518 726 L 515 723 L 512 726 L 511 725 L 514 722 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 511 719 L 512 718 L 515 721 L 518 718 L 519 719 L 516 722 L 519 725 L 518 726 L 515 723 L 512 726 L 511 725 L 514 722 Z" fill="#1C1B19" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-close-pressed" inkscape:label="#tab-close-pressed">
     <rect x="526" y="715" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="527" y="716" width="12" height="12" rx="3" ry="3" fill="#FF9E8A"/>
-    <path d="M 529 719 L 530 718 L 533 721 L 536 718 L 537 719 L 534 722 L 537 725 L 536 726 L 533 723 L 530 726 L 529 725 L 532 722 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 529 719 L 530 718 L 533 721 L 536 718 L 537 719 L 534 722 L 537 725 L 536 726 L 533 723 L 530 726 L 529 725 L 532 722 Z" fill="#1C1B19" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-close-disabled" inkscape:label="#tab-close-disabled">
     <rect x="544" y="715" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 547 719 L 548 718 L 551 721 L 554 718 L 555 719 L 552 722 L 555 725 L 554 726 L 551 723 L 548 726 L 547 725 L 550 722 Z" fill="#B3AA9C" shape-rendering="geometricPrecision"/>
+  </g>
+  <g id="tab-close-toggled" inkscape:label="#tab-close-toggled">
+    <rect x="562" y="715" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 565 719 L 566 718 L 569 721 L 572 718 L 573 719 L 570 722 L 573 725 L 572 726 L 569 723 L 566 726 L 565 725 L 568 722 Z" fill="#1C1B19" shape-rendering="geometricPrecision"/>
   </g>
   <g id="itemview-toggled-focused-topleft" inkscape:label="#itemview-toggled-focused-topleft">
     <rect x="10" y="770" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>

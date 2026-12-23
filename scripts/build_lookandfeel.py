@@ -772,7 +772,7 @@ Item {{
                             clip: true
                             renderType: Text.NativeRendering
 
-                            onTextChanged: function(text) {{
+                            onTextChanged: {{
                                 if (PasswordSync.password !== text) {{
                                     PasswordSync.password = text
                                 }}
@@ -1189,6 +1189,7 @@ def _build_sddm_metadata_desktop(tokens: dict[str, Any]) -> str:
         [
             "[SddmGreeterTheme]",
             f"Name={m['display_name']}",
+            f"Theme-Id={m['slug']}",
             f"Description=Neo-Brutalist {palette_label} SDDM Theme",
             f"Author={m['author_name']}",
             f"Email={m['author_email']}",
@@ -1213,7 +1214,7 @@ def _build_sddm_theme_conf(tokens: dict[str, Any]) -> str:
             "type=image",
             f"color={c['canvas']}",
             f"font={ui_font}",
-            "AutoFocusPassword=true",
+            "AutoFocusPassword=false",
             "",
         ]
     )
@@ -2367,7 +2368,7 @@ def _render_preview_composite(tokens: dict[str, Any], root: Path, wallpaper_path
     draw.rounded_rectangle((rx(610), ry(208), rx(1256), ry(246)), radius=ry(12), fill=c["surface_inactive"], outline=ink, width=2)
     draw.rectangle((rx(610), ry(234), rx(1256), ry(246)), fill=c["surface_inactive"], outline=ink, width=0)
     draw.line((rx(610), ry(246), rx(1256), ry(246)), fill=ink, width=2)
-    draw.text((rx(628), ry(219)), f"Konsole — {tokens['meta']['scheme_basename']}.profile", fill=ink, font=font_ui)
+    draw.text((rx(628), ry(219)), f"Konsole — {tokens['meta']['display_name']}.profile", fill=ink, font=font_ui)
 
     term_lines = [
         ("user@slab-studio", prompt_fg),

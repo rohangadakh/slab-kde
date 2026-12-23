@@ -252,7 +252,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         f"mid.light.color={c['surface_alt']}",
         f"dark.color={c['ink']}",
         f"mid.color={c['ink_inactive']}",
-        f"highlight.color={c['accent_secondary']}",
+        f"highlight.color={tokens.get('dark', {}).get('selection_bg', '#36301C') if m['slug'].endswith('dark') else c['accent_secondary']}",
         f"inactive.highlight.color={c['surface_inactive']}",
         f"text.color={c['ink']}",
         f"window.text.color={c['ink']}",
@@ -262,7 +262,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         f"highlight.text.color={c['ink']}",
         f"link.color={c['accent_link_text']}",
         f"link.visited.color={c['accent_visited']}",
-        f"progress.indicator.text.color={c['ink']}",
+        f"progress.indicator.text.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         "",
         "[Hacks]",
         "transparent_ktitle_label=true",
@@ -442,7 +442,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "frame.bottom=12",
         "frame.left=12",
         "frame.right=12",
-        f"text.normal.color={c['ink_inactive']}",
+        f"text.normal.color={c['ink'] if m['slug'].endswith('dark') else c['ink_inactive']}",
         f"text.focus.color={c['ink']}",
         f"text.press.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         f"text.toggle.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
@@ -1071,7 +1071,8 @@ def build_kvantum_svg(tokens: dict[str, Any]) -> bytes:
             if mname == "menu" and st != "normal":
                 continue
             doc.add_rect(170 + m_idx * 50 + s_idx * 12, 715, 10, 10, mcol, rx=2, ry=2, element_id=f"mdi-{mname}-{st}")
-    for s_idx, (st, tcol) in enumerate((("normal", ink), ("focused", c["accent_primary"]), ("pressed", c["accent_primary"]), ("disabled", c["ink_disabled"]))):
+    active_ink = "#1C1B19" if is_dark_kv else ink
+    for s_idx, (st, tcol) in enumerate((("normal", ink), ("focused", active_ink), ("pressed", active_ink), ("disabled", c["ink_disabled"]), ("toggled", active_ink))):
         tx = 490 + s_idx * 18
         ty = 715
         tc_grp = doc.add_group(f"tab-close-{st}")

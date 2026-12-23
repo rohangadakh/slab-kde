@@ -827,7 +827,7 @@ def verify_sandbox_install_roundtrip(v: Verifier) -> None:
         sandbox / "plasma" / "plasmoids" / "org.kde.slab.pager" / "metadata.json",
         sandbox / "plasma" / "plasmoids" / "org.kde.slab.hub" / "metadata.json",
         sandbox / "plasma" / "look-and-feel" / "org.kde.slab-light" / "metadata.json",
-        sandbox / "konsole" / "SlabLight.profile",
+        sandbox / "konsole" / "Slab Light.profile",
         sandbox / ".config" / "fastfetch" / "slab-light.jsonc",
         sandbox / "org.kde.syntax-highlighting" / "themes" / "slab-light.theme",
         sandbox / ".config" / "kitty" / "themes" / "slab-light.conf",
@@ -2021,7 +2021,7 @@ print("OK")
 def verify_v096_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     v.check(
-        tokens["meta"].get("version") in {"0.9.8", "0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3"}
+        tokens["meta"].get("version") in {"0.9.8", "0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4"}
         and tokens["aurorae_layout"].get("border_left") == 10
         and tokens["aurorae_layout"].get("border_right") == 10
         and tokens["aurorae_layout"].get("border_bottom") == 10,
@@ -2288,7 +2288,7 @@ print("QML_OK")
 
 def verify_v099_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
-    v.check(tokens["meta"].get("version") in {"0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3"}, "tokens.json version >= 0.9.9", f"Bad version: {tokens['meta'].get('version')}")
+    v.check(tokens["meta"].get("version") in {"0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4"}, "tokens.json version >= 0.9.9", f"Bad version: {tokens['meta'].get('version')}")
     hub_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub"
     sysinfo_dst = hub_dir / "contents" / "scripts" / "slab_sysinfo.py"
     v.check(sysinfo_dst.is_file(), "Bundled slab_sysinfo.py present in slab.hub", "Missing slab_sysinfo.py in slab.hub")
@@ -2350,7 +2350,8 @@ def verify_v099_gates(v: Verifier) -> None:
         and hc["pastel_sky"] in hub_overlay
         and contrast_ratio(hc["ink"], hc["pastel_sky"]) >= 7.0
         and "surfaceColor:" in hub_main and f'"{hc["surface_topbar"]}"' in hub_main
-        and "active: root.hubOpen" in hub_main
+        and 'hubLoader.setSource("HubOverlay.qml", { hubRoot: root })' in hub_main
+        and "onHubOpenChanged:" in hub_main
         and "preferredRepresentation: fullRepresentation" in hub_main
         and "activationTogglesExpanded: false" in hub_main
         and "onActivated()" in hub_main,
@@ -2369,7 +2370,7 @@ def verify_v099_gates(v: Verifier) -> None:
 def verify_v100_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0", f"Bad version: {ver}")
 
     lnf_dir = ROOT_DIR / "dist" / "plasma" / "look-and-feel" / "org.kde.slab-light"
     lnf_meta = json.loads((lnf_dir / "metadata.json").read_text(encoding="utf-8"))
@@ -2480,14 +2481,15 @@ def verify_v100_gates(v: Verifier) -> None:
         ff_run = subprocess.run(["fastfetch", "--config", str(ff_path)], capture_output=True, text=True, check=False)
         v.check(ff_run.returncode == 0, "fastfetch CLI ran slab-light.jsonc cleanly", f"fastfetch failed: {ff_run.stderr}")
 
-    kp_path = ROOT_DIR / "extras" / "konsole" / "SlabLight.profile"
+    kp_path = ROOT_DIR / "extras" / "konsole" / "Slab Light.profile"
     kp_cfg = parse_kde_ini(kp_path)
     v.check(
         kp_cfg.get("Appearance", "ColorScheme", fallback="") == "SlabLight"
         and kp_cfg.get("General", "Name", fallback="") == "Slab Light"
+        and kp_cfg.get("General", "Parent", fallback="") == "FALLBACK/"
         and kp_cfg.get("General", "TerminalMargin", fallback="") == "16",
-        "extras/konsole/SlabLight.profile valid with TerminalMargin=16",
-        "Invalid SlabLight.profile",
+        "extras/konsole/Slab Light.profile valid with Parent=FALLBACK/ and TerminalMargin=16",
+        "Invalid Slab Light.profile",
     )
 
     kv_cfg = parse_kde_ini(ROOT_DIR / "dist" / "Kvantum" / "SlabLight" / "SlabLight.kvconfig")
@@ -2596,7 +2598,7 @@ def verify_v100_gates(v: Verifier) -> None:
 
 def verify_v102_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
-    v.check(tokens["meta"].get("version") == "1.2.3", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {tokens['meta'].get('version')}")
+    v.check(tokens["meta"].get("version") == "1.2.4", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {tokens['meta'].get('version')}")
 
     deck_main = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
     v.check(
@@ -3091,7 +3093,7 @@ def verify_v107_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {ver}")
 
     master_path = ROOT_DIR / "dist" / "icons" / "slab-icons-light" / "apps" / "scalable" / "slab-bento.svg"
     legacy_logo = ROOT_DIR / "dist" / "icons" / "slab-light-logo.svg"
@@ -3501,7 +3503,7 @@ def _verify_baseline_backup_roundtrip(v: Verifier) -> None:
             "[KDE]\nLookAndFeelPackage=org.kde.slab-light\n[Icons]\nTheme=slab-icons-light\n", encoding="utf-8"
         )
         (cfg / "konsolerc").write_text(
-            "[Desktop Entry]\nDefaultProfile=SlabLight.profile\n[TabBar]\nTabBarPosition=Top\n", encoding="utf-8"
+            "[Desktop Entry]\nDefaultProfile=Slab Light.profile\n[TabBar]\nTabBarPosition=Top\n", encoding="utf-8"
         )
         r2 = subprocess.run(["bash", str(ROOT_DIR / "install.sh")], env=env, capture_output=True, text=True, check=False)
         v.check(
@@ -3533,7 +3535,7 @@ def _verify_baseline_backup_roundtrip(v: Verifier) -> None:
         poisoned = [
             p
             for p in backups.glob("*/konsolerc")
-            if "SlabLight.profile" in p.read_text(encoding="utf-8", errors="ignore")
+            if "Slab Light.profile" in p.read_text(encoding="utf-8", errors="ignore")
         ]
         v.check(
             bool(poisoned) and all(p.parent.name != "baseline" for p in poisoned),
@@ -3567,14 +3569,14 @@ def _verify_baseline_backup_roundtrip(v: Verifier) -> None:
             f"Backup test: kdeglobals still Slab: {after_kde!r}",
         )
         v.check(
-            "DefaultProfile=Default.profile" in after_kon and "SlabLight.profile" not in after_kon,
-            "Backup test: konsolerc DefaultProfile restored and never dangles on SlabLight.profile",
+            "DefaultProfile=Default.profile" in after_kon and "Slab Light.profile" not in after_kon,
+            "Backup test: konsolerc DefaultProfile restored and never dangles on Slab Light.profile",
             f"Backup test: konsolerc still points at Slab: {after_kon!r}",
         )
         v.check(
-            not (home / ".local" / "share" / "konsole" / "SlabLight.profile").exists(),
-            "Backup test: SlabLight.profile removed from the sandbox prefix",
-            "Backup test: SlabLight.profile left behind after uninstall",
+            not (home / ".local" / "share" / "konsole" / "Slab Light.profile").exists(),
+            "Backup test: Slab Light.profile removed from the sandbox prefix",
+            "Backup test: Slab Light.profile left behind after uninstall",
         )
 
 
@@ -3768,10 +3770,12 @@ def verify_wave1_safety_gates(v: Verifier) -> None:
         and "--no-preserve=mode,ownership" in install_sh
         and "chmod 0755" in install_sh
         and "chmod 0644" in install_sh
-        and "10-slab.conf" in install_sh
+        and "zz-slab.conf" in install_sh
+        and "kde_settings.conf" in install_sh
+        and "kde_settings.conf.bak." in install_sh
         and "10-slab.conf.bak." in install_sh
         and "slab-light.conf.bak." in install_sh,
-        "install.sh guards --with-sddm on Qt6 SDDM, writes 10-slab.conf, backs up current and legacy configs, and installs root:root 0755/0644",
+        "install.sh guards --with-sddm on Qt6 SDDM, updates kde_settings.conf or writes zz-slab.conf, backs up current and legacy configs, and installs root:root 0755/0644",
         "install.sh SDDM guardrails missing Qt6 probe, backup, or strict modes",
     )
     v.check(
@@ -4847,8 +4851,9 @@ print("RESULT|" + str(wedged) + "|" + str(obj.property("pamPromptText")) + "|" +
         and "function(activeConnections)" not in island_main
         and "onHoveredChanged: root.leftSatHovered = hovered" in island_main
         and "onStatusChanged: function(status)" in pager_main
-        and "onTextChanged: function(text)" in lock_ui_txt,
-        "Island property-notify handlers (Caps/Num locked, Wi-Fi enabled/connections) read live state directly from their source objects instead of undefined formal parameters, while arg-carrying Pager/Lock/SatChip signals keep theirs",
+        and "onTextChanged: {" in lock_ui_txt
+        and "function(text)" not in lock_ui_txt,
+        "Property-notify handlers (Caps/Num locked, Wi-Fi enabled/connections, LockScreenUi password) read live state directly instead of undefined formal parameters, while arg-carrying Pager/SatChip signals keep theirs",
         "Slab QML still injects implicit signal parameters or reads undefined hover arguments",
     )
     v.check(
@@ -5266,7 +5271,7 @@ def verify_v108_gates(v: Verifier) -> None:
     tokens = load_tokens()
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Vibrant palette + tactile motion)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Vibrant palette + tactile motion)", f"Bad version: {ver}")
 
     finalized = {
         "accent_primary": "#FFE066",
@@ -5658,7 +5663,7 @@ def verify_v109_gates(v: Verifier) -> None:
     tokens = load_tokens()
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Live UI, icon, color and animation fixes)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Live UI, icon, color and animation fixes)", f"Bad version: {ver}")
     v.check(
         c.get("accent_danger") == "#FF8080"
         and c.get("accent_danger_hover") == "#FF6666"
@@ -6486,7 +6491,7 @@ def verify_v110_widgets_gates(v: Verifier) -> None:
     tokens = load_tokens()
     dk = tokens.get("dark", {})
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Desktop Widgets Suite)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Desktop Widgets Suite)", f"Bad version: {ver}")
     widget_ids = [
         "org.kde.slab.widget.clock",
         "org.kde.slab.widget.notes",
@@ -6658,7 +6663,7 @@ print("QML_OK")
 def verify_v111_widget_polish_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Widget polish + live sync)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Widget polish + live sync)", f"Bad version: {ver}")
     widget_ids = [
         "org.kde.slab.widget.clock",
         "org.kde.slab.widget.notes",
@@ -6883,7 +6888,7 @@ def verify_v111_gates(v: Verifier) -> None:
 def verify_v112_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Final pre-audit polish)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Final pre-audit polish)", f"Bad version: {ver}")
     weather_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.weather"
     meters_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.meters"
     complete_archive = ROOT_DIR / "release" / f"slab-light-v{ver}-complete.tar.gz"
@@ -7042,7 +7047,7 @@ def verify_v112_gates(v: Verifier) -> None:
 def verify_v113_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Four core widgets + miniature previews)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Four core widgets + miniature previews)", f"Bad version: {ver}")
     hub_overlay = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").is_file() else ""
     hub_icons = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "icons"
     hub_manifest = json.loads((ROOT_DIR / "dist/plasmoids/org.kde.slab.hub/contents/config/slab_widgets_manifest.json").read_text(encoding="utf-8")) if (ROOT_DIR / "dist/plasmoids/org.kde.slab.hub/contents/config/slab_widgets_manifest.json").is_file() else {"widgets": []}
@@ -7119,7 +7124,7 @@ def verify_close_chalk_gates(v: Verifier) -> None:
 def verify_v114_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Simple English Hub + Dark Picker Fix)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Simple English Hub + Dark Picker Fix)", f"Bad version: {ver}")
     hub_overlay = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").is_file() else ""
     wc_idx = hub_overlay.find("id: widgetsCanvas")
     wc_seg = hub_overlay[wc_idx:] if wc_idx >= 0 else ""
@@ -7148,9 +7153,13 @@ def verify_v114_gates(v: Verifier) -> None:
     v.check(
         "#FFFFFF" not in kv_svg
         and "#FFF3BF" not in kv_svg
-        and kv_text.count("#1C1B19") == 2
+        and kv_text.count("#1C1B19") == 3
+        and "highlight.color=#36301C" in kv_text
+        and "highlight.text.color=#F4EFE6" in kv_text
+        and "progress.indicator.text.color=#1C1B19" in kv_text
         and "text.toggle.color=#1C1B19" in kv_tab_block
         and "text.press.color=#1C1B19" in kv_tab_block
+        and "tab-close-toggled" in kv_svg
         and "text.color=#F4EFE6" in kv_text
         and "button.text.color=#F4EFE6" in kv_text
         and "text.normal.color=#F4EFE6" in kv_text
@@ -7375,7 +7384,7 @@ def verify_v115_gates(v: Verifier) -> None:
 
 def verify_v116_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
     for sub in ("16", "22"):
         cat_dir = ROOT_DIR / "dist/icons/slab-icons-dark/categories" / sub
         cat_files = sorted(cat_dir.glob("*.svg")) if cat_dir.is_dir() else []
@@ -7490,7 +7499,7 @@ def verify_v116_gates(v: Verifier) -> None:
 
 def verify_v117_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
     icon_bad: list[str] = []
     for theme in ("slab-icons-light", "slab-icons-dark"):
         base = ROOT_DIR / "dist" / "icons" / theme
@@ -7561,7 +7570,7 @@ def verify_v117_gates(v: Verifier) -> None:
 
 def verify_v118_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Pre-push CI and backlash hardening)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Pre-push CI and backlash hardening)", f"Bad version: {ver}")
     uninst_txt = (ROOT_DIR / "uninstall.sh").read_text(encoding="utf-8")
     v.check(
         '"$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && -n "${BUSCTL_BIN}"' in uninst_txt
@@ -7602,7 +7611,7 @@ def verify_v118_gates(v: Verifier) -> None:
 
 def verify_v119_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.3", "tokens.json version == 1.2.0 (Final backlash shield)", f"Bad version: {ver}")
+    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Final backlash shield)", f"Bad version: {ver}")
     inst_txt = (ROOT_DIR / "install.sh").read_text(encoding="utf-8")
     uninst_txt = (ROOT_DIR / "uninstall.sh").read_text(encoding="utf-8")
     v.check(

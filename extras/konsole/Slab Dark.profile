@@ -5,6 +5,7 @@ AntiAliasFonts=true
 
 [General]
 Name=Slab Dark
+Parent=FALLBACK/
 TerminalMargin=16
 StartInCurrentSessionDir=true
 

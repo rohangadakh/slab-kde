@@ -11,12 +11,14 @@ DIST_DIR="${SCRIPT_DIR}/dist"
 EXTRAS_DIR="${SCRIPT_DIR}/extras"
 SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
 
-VERSION="1.2.3"
+VERSION="1.2.4"
 SLUG="slab-light"
 SCHEME="SlabLight"
+PROFILE_NAME="Slab Light.profile"
 LNF_ID="org.kde.slab-light"
 DARK_SLUG="slab-dark"
 DARK_SCHEME="SlabDark"
+DARK_PROFILE_NAME="Slab Dark.profile"
 DARK_LNF_ID="org.kde.slab-dark"
 DEFAULT_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
 PREFIX="$DEFAULT_PREFIX"
@@ -278,7 +280,7 @@ preflight() {
     "${DIST_DIR}/plasmoids/org.kde.slab.widget.timer"
   )
   if [[ "$NO_EXTRAS" -eq 0 ]]; then
-    required+=("${EXTRAS_DIR}/konsole/${SCHEME}.profile" "${EXTRAS_DIR}/fastfetch/${SLUG}.jsonc" "${EXTRAS_DIR}/konsole/${DARK_SCHEME}.profile" "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc")
+    required+=("${EXTRAS_DIR}/konsole/${PROFILE_NAME}" "${EXTRAS_DIR}/fastfetch/${SLUG}.jsonc" "${EXTRAS_DIR}/konsole/${DARK_PROFILE_NAME}" "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc")
   fi
   if [[ "$WITH_EXTRAS" -eq 1 ]]; then
     required+=("${EXTRAS_DIR}/kate/${SLUG}.theme" "${EXTRAS_DIR}/kitty/${SLUG}.conf" "${EXTRAS_DIR}/alacritty/${SLUG}.toml" "${EXTRAS_DIR}/kate/${DARK_SLUG}.theme" "${EXTRAS_DIR}/kitty/${DARK_SLUG}.conf" "${EXTRAS_DIR}/alacritty/${DARK_SLUG}.toml")
@@ -441,6 +443,7 @@ fi
 if [[ "$THEME_MODE" == "dark" ]]; then
   ACTIVE_SLUG="$DARK_SLUG"
   ACTIVE_SCHEME="$DARK_SCHEME"
+  ACTIVE_PROFILE="$DARK_PROFILE_NAME"
   ACTIVE_LNF="$DARK_LNF_ID"
   ACTIVE_ICONS="slab-icons-dark"
   ACTIVE_CURSOR="breeze_cursors"
@@ -449,6 +452,7 @@ if [[ "$THEME_MODE" == "dark" ]]; then
 else
   ACTIVE_SLUG="$SLUG"
   ACTIVE_SCHEME="$SCHEME"
+  ACTIVE_PROFILE="$PROFILE_NAME"
   ACTIVE_LNF="$LNF_ID"
   ACTIVE_ICONS="slab-icons-light"
   ACTIVE_CURSOR="Breeze_Light"
@@ -546,11 +550,70 @@ if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]];
   check_fonts
 fi
 
-if [[ "$NO_EXTRAS" -eq 0 ]]; then
-  copy_file "${EXTRAS_DIR}/konsole/${SCHEME}.profile" "${PREFIX}/konsole/${SCHEME}.profile"
-  if [[ -f "${EXTRAS_DIR}/konsole/${DARK_SCHEME}.profile" ]]; then
-    copy_file "${EXTRAS_DIR}/konsole/${DARK_SCHEME}.profile" "${PREFIX}/konsole/${DARK_SCHEME}.profile"
+install_konsole_profile() {
+  local legacy_name="$1"
+  local profile_name="$2"
+  local src="${EXTRAS_DIR}/konsole/${profile_name}"
+  local dst="${PREFIX}/konsole/${profile_name}"
+  local legacy="${PREFIX}/konsole/${legacy_name}"
+  if [[ -f "$legacy" && ! -f "$dst" ]]; then
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+      echo "[dry-run] migrate legacy Konsole profile: $legacy -> $dst (ensure Parent=FALLBACK/)"
+    else
+      mkdir -p "$(dirname "$dst")"
+      mv -f "$legacy" "$dst"
+      python3 - "$dst" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+if any(re.match(r"^Parent\s*=", ln.strip()) for ln in lines):
+    raise SystemExit(0)
+out = []
+inserted = False
+in_general = False
+for ln in lines:
+    st = ln.strip()
+    if st.startswith("[") and st.endswith("]"):
+        if in_general and not inserted:
+            out.append("Parent=FALLBACK/")
+            inserted = True
+        in_general = (st == "[General]")
+        out.append(ln)
+        continue
+    out.append(ln)
+    if in_general and not inserted and re.match(r"^Name\s*=", st):
+        out.append("Parent=FALLBACK/")
+        inserted = True
+if in_general and not inserted:
+    out.append("Parent=FALLBACK/")
+    inserted = True
+if not inserted:
+    if out and out[-1].strip():
+        out.append("")
+    out.append("[General]")
+    out.append("Parent=FALLBACK/")
+p.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+PY
+    fi
+  elif [[ -f "$legacy" && -f "$dst" ]]; then
+    if ! grep -qE '^[[:space:]]*Command[[:space:]]*=' "$legacy" 2>/dev/null; then
+      if [[ "$DRY_RUN" -eq 1 ]]; then
+        echo "[dry-run] remove legacy Konsole profile without custom Command=: $legacy"
+      else
+        rm -f "$legacy"
+      fi
+    fi
+  elif [[ ! -f "$dst" && -f "$src" ]]; then
+    copy_file "$src" "$dst"
   fi
+}
+
+if [[ "$NO_EXTRAS" -eq 0 ]]; then
+  install_konsole_profile "${SCHEME}.profile" "${PROFILE_NAME}"
+  install_konsole_profile "${DARK_SCHEME}.profile" "${DARK_PROFILE_NAME}"
   if [[ -f "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc" ]]; then
     copy_file "${EXTRAS_DIR}/fastfetch/${DARK_SLUG}.jsonc" "${CONFIG_DIR}/fastfetch/${DARK_SLUG}.jsonc"
   fi
@@ -697,17 +760,50 @@ PY
     fi
 
     if [[ "$NO_EXTRAS" -eq 0 ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
-      run_cmd kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "${ACTIVE_SCHEME}.profile" || true
+      run_cmd kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "${ACTIVE_PROFILE}" || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key TabBarPosition Top || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key TabBarVisibility ShowTabBarWhenNeeded || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key ExpandTabWidth false || true
       run_cmd kwriteconfig6 --file konsolerc --group TabBar --key CloseTabButton OnEachTab || true
+      if command -v kreadconfig6 >/dev/null 2>&1; then
+        _kon_ui_cs="$(kreadconfig6 --file konsolerc --group UiSettings --key ColorScheme 2>/dev/null || true)"
+        if [[ "$_kon_ui_cs" == "$SCHEME" || "$_kon_ui_cs" == "$DARK_SCHEME" ]]; then
+          run_cmd kwriteconfig6 --file konsolerc --group UiSettings --key ColorScheme --delete || true
+        fi
+      fi
     fi
 
-    if [[ -x "/usr/libexec/plasma-apply-aurorae" ]]; then
-      run_cmd /usr/libexec/plasma-apply-aurorae "__aurorae__svg__${ACTIVE_SLUG}" || true
+    AURORAE_APPLY_BIN="$(command -v plasma-apply-aurorae || true)"
+    if [[ -z "$AURORAE_APPLY_BIN" ]]; then
+      for _acand in /usr/libexec/plasma-apply-aurorae /usr/lib64/libexec/plasma-apply-aurorae /usr/lib/*/libexec/plasma-apply-aurorae /usr/lib/plasma-apply-aurorae; do
+        if [[ -x "$_acand" ]]; then
+          AURORAE_APPLY_BIN="$_acand"
+          break
+        fi
+      done
+    fi
+    if [[ -n "$AURORAE_APPLY_BIN" ]]; then
+      run_cmd "$AURORAE_APPLY_BIN" "__aurorae__svg__${ACTIVE_SLUG}" || true
     elif command -v kwriteconfig6 >/dev/null 2>&1; then
-      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae.v2
+      AURORAE_LIB=""
+      for _pdir in /usr/lib64/qt6/plugins/org.kde.kdecoration3 /usr/lib/*/qt6/plugins/org.kde.kdecoration3 /usr/lib/qt6/plugins/org.kde.kdecoration3 /usr/lib64/qt6/plugins/org.kde.kdecoration2 /usr/lib/*/qt6/plugins/org.kde.kdecoration2 /usr/lib/qt6/plugins/org.kde.kdecoration2; do
+        if [[ -f "${_pdir}/org.kde.kwin.aurorae.v2.so" ]]; then
+          AURORAE_LIB="org.kde.kwin.aurorae.v2"
+          break
+        fi
+      done
+      if [[ -z "$AURORAE_LIB" ]]; then
+        for _pdir in /usr/lib64/qt6/plugins/org.kde.kdecoration3 /usr/lib/*/qt6/plugins/org.kde.kdecoration3 /usr/lib/qt6/plugins/org.kde.kdecoration3 /usr/lib64/qt6/plugins/org.kde.kdecoration2 /usr/lib/*/qt6/plugins/org.kde.kdecoration2 /usr/lib/qt6/plugins/org.kde.kdecoration2; do
+          if [[ -f "${_pdir}/org.kde.kwin.aurorae.so" ]]; then
+            AURORAE_LIB="org.kde.kwin.aurorae"
+            break
+          fi
+        done
+      fi
+      if [[ -z "$AURORAE_LIB" ]]; then
+        AURORAE_LIB="org.kde.kwin.aurorae"
+      fi
+      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
       run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${ACTIVE_SLUG}"
     fi
 
@@ -785,23 +881,26 @@ if [[ "$WITH_SDDM" -eq 1 ]]; then
     echo "WARNING: SDDM appears to be Qt5-only; skipping SDDM theme install to avoid breaking login." >&2
   elif [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[dry-run] sudo install -d -m 0755 /usr/share/sddm/themes /etc/sddm.conf.d"
-    echo "[dry-run] backup /etc/sddm.conf.d/10-slab.conf if present"
+    echo "[dry-run] backup and remove legacy /etc/sddm.conf.d/10-slab.conf if present"
     echo "[dry-run] backup and remove legacy /etc/sddm.conf.d/slab-light.conf if present"
     echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG}"
     echo "[dry-run] sudo cp -r --no-preserve=mode,ownership ${DIST_DIR}/sddm/${SLUG} /usr/share/sddm/themes/${SLUG}"
     echo "[dry-run] sudo chown -R root:root /usr/share/sddm/themes/${SLUG} && chmod dirs 0755 files 0644"
     echo "[dry-run] sudo cp -r ${DIST_DIR}/sddm/${DARK_SLUG} /usr/share/sddm/themes/${DARK_SLUG} with 0755/0644 modes"
-    echo "[dry-run] write /etc/sddm.conf.d/10-slab.conf ([Theme] Current=${ACTIVE_SLUG}) with mode 0644"
+    echo "[dry-run] if /etc/sddm.conf.d/kde_settings.conf exists: backup to kde_settings.conf.bak.* and update [Theme] Current=${ACTIVE_SLUG} in place; else write /etc/sddm.conf.d/zz-slab.conf with mode 0644"
+    echo "[dry-run] check /etc/sddm.conf and later /etc/sddm.conf.d/*.conf for overriding Current= or InputMethod="
   else
+    SDDM_TS="$(date +%Y%m%d%H%M%S)"
     sudo install -d -m 0755 /usr/share/sddm/themes /etc/sddm.conf.d
     if sudo test -f /etc/sddm.conf.d/10-slab.conf; then
-      SDDM_BAK="/etc/sddm.conf.d/10-slab.conf.bak.$(date +%Y%m%d%H%M%S)"
+      SDDM_BAK="/etc/sddm.conf.d/10-slab.conf.bak.${SDDM_TS}"
       sudo cp -p /etc/sddm.conf.d/10-slab.conf "$SDDM_BAK"
       sudo chmod 0644 "$SDDM_BAK"
-      echo "Backed up existing SDDM config to $SDDM_BAK"
+      sudo rm -f /etc/sddm.conf.d/10-slab.conf
+      echo "Backed up and removed legacy SDDM config to $SDDM_BAK"
     fi
     if sudo test -f /etc/sddm.conf.d/slab-light.conf; then
-      SDDM_LEGACY_BAK="/etc/sddm.conf.d/slab-light.conf.bak.$(date +%Y%m%d%H%M%S)"
+      SDDM_LEGACY_BAK="/etc/sddm.conf.d/slab-light.conf.bak.${SDDM_TS}"
       sudo cp -p /etc/sddm.conf.d/slab-light.conf "$SDDM_LEGACY_BAK"
       sudo chmod 0644 "$SDDM_LEGACY_BAK"
       sudo rm -f /etc/sddm.conf.d/slab-light.conf
@@ -819,11 +918,104 @@ if [[ "$WITH_SDDM" -eq 1 ]]; then
       sudo find "/usr/share/sddm/themes/${DARK_SLUG}" -type d -exec chmod 0755 {} +
       sudo find "/usr/share/sddm/themes/${DARK_SLUG}" -type f -exec chmod 0644 {} +
     fi
-    SDDM_CONF_TMP="$(mktemp)"
-    printf "[Theme]\nCurrent=%s\n" "${ACTIVE_SLUG}" > "$SDDM_CONF_TMP"
-    sudo install -m 0644 "$SDDM_CONF_TMP" /etc/sddm.conf.d/10-slab.conf
-    rm -f "$SDDM_CONF_TMP"
+    SDDM_ACTIVE_CONF=""
+    if sudo test -f /etc/sddm.conf.d/kde_settings.conf; then
+      SDDM_KDE_BAK="/etc/sddm.conf.d/kde_settings.conf.bak.${SDDM_TS}"
+      sudo cp -p /etc/sddm.conf.d/kde_settings.conf "$SDDM_KDE_BAK"
+      sudo chmod 0644 "$SDDM_KDE_BAK"
+      echo "Backed up existing SDDM config to $SDDM_KDE_BAK"
+      SDDM_CONF_SRC="$(mktemp)"
+      SDDM_CONF_TMP="$(mktemp)"
+      sudo cat /etc/sddm.conf.d/kde_settings.conf > "$SDDM_CONF_SRC"
+      python3 - "$SDDM_CONF_SRC" "$SDDM_CONF_TMP" "${ACTIVE_SLUG}" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+src = Path(sys.argv[1])
+dst = Path(sys.argv[2])
+slug = sys.argv[3]
+lines = src.read_text(encoding="utf-8", errors="replace").splitlines()
+out = []
+in_theme = False
+saw_theme = False
+wrote_current = False
+
+for line in lines:
+    stripped = line.strip()
+    if stripped.startswith("[") and stripped.endswith("]"):
+        if in_theme and not wrote_current:
+            out.append(f"Current={slug}")
+            wrote_current = True
+        in_theme = (stripped == "[Theme]")
+        if in_theme:
+            saw_theme = True
+        out.append(line)
+        continue
+    if in_theme and re.match(r"^Current\s*=", stripped):
+        if not wrote_current:
+            out.append(f"Current={slug}")
+            wrote_current = True
+        continue
+    out.append(line)
+
+if in_theme and not wrote_current:
+    out.append(f"Current={slug}")
+    wrote_current = True
+elif not saw_theme:
+    if out and out[-1].strip():
+        out.append("")
+    out.append("[Theme]")
+    out.append(f"Current={slug}")
+
+dst.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+PY
+      sudo install -m 0644 "$SDDM_CONF_TMP" /etc/sddm.conf.d/kde_settings.conf
+      rm -f "$SDDM_CONF_SRC" "$SDDM_CONF_TMP"
+      SDDM_ACTIVE_CONF="/etc/sddm.conf.d/kde_settings.conf"
+    else
+      if sudo test -f /etc/sddm.conf.d/zz-slab.conf; then
+        SDDM_ZZ_BAK="/etc/sddm.conf.d/zz-slab.conf.bak.${SDDM_TS}"
+        sudo cp -p /etc/sddm.conf.d/zz-slab.conf "$SDDM_ZZ_BAK"
+        sudo chmod 0644 "$SDDM_ZZ_BAK"
+        echo "Backed up existing SDDM config to $SDDM_ZZ_BAK"
+      fi
+      SDDM_CONF_TMP="$(mktemp)"
+      printf "[Theme]\nCurrent=%s\n" "${ACTIVE_SLUG}" > "$SDDM_CONF_TMP"
+      sudo install -m 0644 "$SDDM_CONF_TMP" /etc/sddm.conf.d/zz-slab.conf
+      rm -f "$SDDM_CONF_TMP"
+      SDDM_ACTIVE_CONF="/etc/sddm.conf.d/zz-slab.conf"
+    fi
+    SDDM_ACTIVE_NAME="$(basename "$SDDM_ACTIVE_CONF")"
+    for _sc in /etc/sddm.conf /etc/sddm.conf.d/*.conf; do
+      [[ -f "$_sc" ]] || continue
+      if [[ "$_sc" == "/etc/sddm.conf" ]]; then
+        if grep -qE '^[[:space:]]*(Current|InputMethod)[[:space:]]*=' "$_sc" 2>/dev/null; then
+          echo "WARNING: $_sc contains Current= or InputMethod= entries that may affect SDDM behavior." >&2
+        fi
+        continue
+      fi
+      _sc_name="$(basename "$_sc")"
+      if [[ "$_sc_name" != "$SDDM_ACTIVE_NAME" ]] && [[ "$(printf '%s\n%s\n' "$SDDM_ACTIVE_NAME" "$_sc_name" | LC_ALL=C sort | head -n 1)" == "$SDDM_ACTIVE_NAME" ]]; then
+        if grep -qE '^[[:space:]]*(Current|InputMethod)[[:space:]]*=' "$_sc" 2>/dev/null; then
+          echo "WARNING: $_sc sorts after ${SDDM_ACTIVE_CONF} and contains overriding Current= or InputMethod= entries." >&2
+        fi
+      fi
+    done
     echo "SDDM theme installed with root:root 0755/0644 permissions."
+  fi
+fi
+
+if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
+  LAYERSHELL_OK=0
+  for _lsdir in /usr/lib64/qt6/qml/org/kde/layershell /usr/lib/*/qt6/qml/org/kde/layershell /usr/lib/qt6/qml/org/kde/layershell; do
+    if [[ -d "$_lsdir" ]]; then
+      LAYERSHELL_OK=1
+      break
+    fi
+  done
+  if [[ "$LAYERSHELL_OK" -eq 0 ]]; then
+    echo "WARNING: org.kde.layershell QML module not found. Slab Hub requires LayerShell; on Debian/Ubuntu install qml6-module-org-kde-layershell." >&2
   fi
 fi
 
@@ -844,7 +1036,7 @@ Backup:
   - Latest snapshot:   ${LAST_BACKUP_DIR:-none}
 Extras:
   - Fastfetch: fastfetch --config ${CONFIG_DIR}/fastfetch/${ACTIVE_SLUG}.jsonc
-  - Konsole:   Select profile "${ACTIVE_LABEL}" (${PREFIX}/konsole/${ACTIVE_SCHEME}.profile)
+  - Konsole:   Select profile "${ACTIVE_LABEL}" (${PREFIX}/konsole/${ACTIVE_PROFILE})
   - Chrome:    chrome://extensions -> Developer Mode -> Load unpacked -> extras/chrome-${ACTIVE_SLUG}
 Notes:
   - Plasma Shell restarts automatically to apply panels and theme caches.

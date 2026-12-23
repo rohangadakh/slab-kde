@@ -97,11 +97,13 @@ def _read_uptime() -> str:
 
 
 def _read_desktop_version() -> str:
-    for p in (
+    candidates = [
         Path("/usr/lib64/qt6/qml/org/kde/plasma/plasmoid/kde-qmlmodule.version"),
         Path("/usr/lib/qt6/qml/org/kde/plasma/plasmoid/kde-qmlmodule.version"),
+        *sorted(Path("/usr/lib").glob("*/qt6/qml/org/kde/plasma/plasmoid/kde-qmlmodule.version")),
         Path("/usr/lib64/qt6/qml/org/kde/layershell/kde-qmlmodule.version"),
-    ):
+    ]
+    for p in candidates:
         if p.is_file():
             raw = p.read_text(encoding="utf-8", errors="ignore").strip()
             parts = raw.split(".")
@@ -112,6 +114,16 @@ def _read_desktop_version() -> str:
             res = subprocess.run(["rpm", "-q", "--qf", "%{VERSION}", "plasma-workspace"], capture_output=True, text=True, timeout=2.0, check=False, env=_c_env())
             if res.returncode == 0 and res.stdout.strip():
                 parts = res.stdout.strip().split(".")
+                if len(parts) >= 2:
+                    return f"Plasma {parts[0]}.{parts[1]}"
+        except Exception:
+            pass
+    if shutil.which("dpkg-query"):
+        try:
+            res = subprocess.run(["dpkg-query", "-W", "-f=${Version}", "plasma-workspace"], capture_output=True, text=True, timeout=2.0, check=False, env=_c_env())
+            if res.returncode == 0 and res.stdout.strip():
+                ver_raw = res.stdout.strip().split(":")[-1].split("-")[0]
+                parts = ver_raw.split(".")
                 if len(parts) >= 2:
                     return f"Plasma {parts[0]}.{parts[1]}"
         except Exception:

@@ -451,8 +451,8 @@ Item {
 
     PlasmaNM.NetworkStatus {
         id: nmStatus
-        onActiveConnectionsChanged: function(activeConnections) {
-            nbridge.activeConnections = String(activeConnections || "")
+        onActiveConnectionsChanged: {
+            nbridge.activeConnections = String(nmStatus.activeConnections || "")
         }
     }
 
@@ -658,7 +658,11 @@ Item {
             if (paConfig.volumeOsd || paConfig.muteOsd) {
                 paConfig.volumeOsd = false
                 paConfig.muteOsd = false
-                paConfig.saveChanges()
+                if (typeof paConfig.saveChanges === "function") {
+                    paConfig.saveChanges()
+                } else if (typeof paConfig.save === "function") {
+                    paConfig.save()
+                }
             }
         }
     }

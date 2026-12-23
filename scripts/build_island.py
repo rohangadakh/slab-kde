@@ -268,17 +268,33 @@ def build_slab_icon_qml() -> str:
     return """import QtQuick
 import QtQuick.Window
 
-Image {
+Item {
     id: iconRoot
     width: 16
     height: 16
-    sourceSize.width: Math.max(1, Math.round(width * (Screen.devicePixelRatio || 1)))
-    sourceSize.height: Math.max(1, Math.round(height * (Screen.devicePixelRatio || 1)))
-    fillMode: Image.PreserveAspectFit
-    smooth: true
-    mipmap: false
-    asynchronous: false
+    implicitWidth: 16
+    implicitHeight: 16
     anchors.alignWhenCentered: true
+
+    property alias source: img.source
+    property alias fillMode: img.fillMode
+    property alias smooth: img.smooth
+    property alias mipmap: img.mipmap
+    property alias asynchronous: img.asynchronous
+    property alias status: img.status
+    property alias sourceSize: img.sourceSize
+
+    Image {
+        id: img
+        anchors.fill: parent
+        sourceSize.width: Math.max(1, Math.round(iconRoot.width * (Screen.devicePixelRatio || 1)))
+        sourceSize.height: Math.max(1, Math.round(iconRoot.height * (Screen.devicePixelRatio || 1)))
+        fillMode: Image.PreserveAspectFit
+        smooth: true
+        mipmap: false
+        asynchronous: false
+        anchors.alignWhenCentered: true
+    }
 }
 """
 
@@ -534,7 +550,11 @@ Item {
             if (paConfig.volumeOsd || paConfig.muteOsd) {
                 paConfig.volumeOsd = false
                 paConfig.muteOsd = false
-                paConfig.saveChanges()
+                if (typeof paConfig.saveChanges === "function") {
+                    paConfig.saveChanges()
+                } else if (typeof paConfig.save === "function") {
+                    paConfig.save()
+                }
             }
         }
     }
@@ -1486,7 +1506,7 @@ PlasmoidItem {{
         function onHudPulse() {{
             if (root.hasFullscreenWindow) {{
                 var pct = root.volMuted ? 0 : root.volPercent
-                osdRunner.connectSource("sh -c 'qdbus6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100 2>/dev/null || qdbus-qt6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100'")
+                osdRunner.connectSource("sh -c 'qdbus6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100 2>/dev/null || qdbus-qt6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100 2>/dev/null || qdbus org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100'")
             }} else if (root.volumeHudEnabled) {{
                 root.hudVisible = true
                 hudHideTimer.restart()

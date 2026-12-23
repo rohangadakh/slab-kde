@@ -58,7 +58,7 @@ def _appletsrc_path() -> Path:
 
 
 def _qdbus_bin() -> str | None:
-    return shutil.which("qdbus6") or shutil.which("qdbus-qt6")
+    return shutil.which("qdbus6") or shutil.which("qdbus-qt6") or shutil.which("qdbus")
 
 
 def _load_state() -> dict[str, Any]:

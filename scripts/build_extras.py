@@ -87,6 +87,7 @@ def render_konsole_profile(tokens: dict[str, Any]) -> str:
             "",
             "[General]",
             f"Name={m['display_name']}",
+            "Parent=FALLBACK/",
             "TerminalMargin=16",
             "StartInCurrentSessionDir=true",
             "",
@@ -149,9 +150,10 @@ def render_chrome_readme(tokens: dict[str, Any]) -> str:
 def build_all_extras(tokens: dict[str, Any], root: Path) -> list[Path]:
     slug = tokens["meta"]["slug"]
     scheme = tokens["meta"]["scheme_basename"]
+    profile_name = f"{tokens['meta']['display_name']}.profile"
     outputs: list[tuple[Path, str]] = [
         (root / "extras" / "fastfetch" / f"{slug}.jsonc", render_fastfetch_jsonc(tokens)),
-        (root / "extras" / "konsole" / f"{scheme}.profile", render_konsole_profile(tokens)),
+        (root / "extras" / "konsole" / profile_name, render_konsole_profile(tokens)),
         (root / "extras" / f"chrome-{slug}" / "manifest.json", render_chrome_manifest(tokens)),
         (root / "extras" / f"chrome-{slug}" / "README_CHROME.txt", render_chrome_readme(tokens)),
     ]

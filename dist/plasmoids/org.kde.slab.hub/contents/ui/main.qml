@@ -99,12 +99,22 @@ PlasmoidItem {
 
     Loader {
         id: hubLoader
-        active: root.hubOpen
-        source: "HubOverlay.qml"
-        onLoaded: {
-            if (item) {
-                item.hubRoot = root
+        active: false
+        onStatusChanged: {
+            if (status === Loader.Error) {
+                console.warn("Slab Hub failed to load HubOverlay.qml; ensure qml6-module-org-kde-layershell is installed.")
+                Qt.callLater(function() { root.hubOpen = false })
             }
+        }
+    }
+
+    onHubOpenChanged: {
+        if (root.hubOpen) {
+            hubLoader.setSource("HubOverlay.qml", { hubRoot: root })
+            hubLoader.active = true
+        } else {
+            hubLoader.active = false
+            hubLoader.source = ""
         }
     }
 

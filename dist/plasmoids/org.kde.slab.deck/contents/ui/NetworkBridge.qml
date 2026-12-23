@@ -14,8 +14,8 @@ Item {
 
     PlasmaNM.NetworkStatus {
         id: nmStatus
-        onActiveConnectionsChanged: function(activeConnections) {
-            nbridge.activeConnections = String(activeConnections || "")
+        onActiveConnectionsChanged: {
+            nbridge.activeConnections = String(nmStatus.activeConnections || "")
         }
     }
 

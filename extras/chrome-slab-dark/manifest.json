@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Slab Dark — Neo-Brutalist Warm Obsidian Theme",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Warm obsidian canvas, Hero Yellow #FFE066 active window frame, and crisp chalk contrast for Chrome and Chromium.",
   "theme": {
     "colors": {

@@ -265,17 +265,33 @@ def build_slab_icon_qml() -> str:
     return """import QtQuick
 import QtQuick.Window
 
-Image {
+Item {
     id: iconRoot
     width: 16
     height: 16
-    sourceSize.width: Math.max(1, Math.round(width * (Screen.devicePixelRatio || 1)))
-    sourceSize.height: Math.max(1, Math.round(height * (Screen.devicePixelRatio || 1)))
-    fillMode: Image.PreserveAspectFit
-    smooth: true
-    mipmap: false
-    asynchronous: false
+    implicitWidth: 16
+    implicitHeight: 16
     anchors.alignWhenCentered: true
+
+    property alias source: img.source
+    property alias fillMode: img.fillMode
+    property alias smooth: img.smooth
+    property alias mipmap: img.mipmap
+    property alias asynchronous: img.asynchronous
+    property alias status: img.status
+    property alias sourceSize: img.sourceSize
+
+    Image {
+        id: img
+        anchors.fill: parent
+        sourceSize.width: Math.max(1, Math.round(iconRoot.width * (Screen.devicePixelRatio || 1)))
+        sourceSize.height: Math.max(1, Math.round(iconRoot.height * (Screen.devicePixelRatio || 1)))
+        fillMode: Image.PreserveAspectFit
+        smooth: true
+        mipmap: false
+        asynchronous: false
+        anchors.alignWhenCentered: true
+    }
 }
 """
 
@@ -597,7 +613,6 @@ Item {{
         color: "transparent"
         flags: Qt.FramelessWindowHint
         LayerShell.Window.layer: LayerShell.Window.LayerOverlay
-        LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
         LayerShell.Window.exclusionZone: -1
         LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
         LayerShell.Window.scope: "slab-hub"
@@ -880,8 +895,8 @@ Item {{
 
     onActiveTabChanged: {{ Plasmoid.configuration.lastTab = activeTab; if (activeTab === 1) {{ refreshWidgetState() }} }}
 
-    onActiveChanged: function(active) {{
-        if (active) {{
+    onActiveChanged: {{
+        if (overlayWin.active) {{
             wasActivated = true
         }} else if (wasActivated) {{
             closeHub()
@@ -3837,12 +3852,22 @@ PlasmoidItem {{
 
     Loader {{
         id: hubLoader
-        active: root.hubOpen
-        source: "HubOverlay.qml"
-        onLoaded: {{
-            if (item) {{
-                item.hubRoot = root
+        active: false
+        onStatusChanged: {{
+            if (status === Loader.Error) {{
+                console.warn("Slab Hub failed to load HubOverlay.qml; ensure qml6-module-org-kde-layershell is installed.")
+                Qt.callLater(function() {{ root.hubOpen = false }})
             }}
+        }}
+    }}
+
+    onHubOpenChanged: {{
+        if (root.hubOpen) {{
+            hubLoader.setSource("HubOverlay.qml", {{ hubRoot: root }})
+            hubLoader.active = true
+        }} else {{
+            hubLoader.active = false
+            hubLoader.source = ""
         }}
     }}
 

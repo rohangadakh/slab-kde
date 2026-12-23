@@ -1,6 +1,6 @@
 [%General]
 author=Rohan Gadakh
-comment=Slab Dark Swiss Print Kvantum theme v1.2.3
+comment=Slab Dark Swiss Print Kvantum theme v1.2.4
 x11drag=menubar_and_primary_toolbar
 alt_mnemonic=true
 left_tabs=true
@@ -68,7 +68,7 @@ light.color=#24221F
 mid.light.color=#2F2C27
 dark.color=#F4EFE6
 mid.color=#B3AA9C
-highlight.color=#FFE066
+highlight.color=#36301C
 inactive.highlight.color=#211F1C
 text.color=#F4EFE6
 window.text.color=#F4EFE6
@@ -78,7 +78,7 @@ tooltip.text.color=#F4EFE6
 highlight.text.color=#F4EFE6
 link.color=#8DB4FF
 link.visited.color=#CFA8F5
-progress.indicator.text.color=#F4EFE6
+progress.indicator.text.color=#1C1B19
 
 [Hacks]
 transparent_ktitle_label=true
@@ -258,7 +258,7 @@ frame.top=12
 frame.bottom=12
 frame.left=12
 frame.right=12
-text.normal.color=#B3AA9C
+text.normal.color=#F4EFE6
 text.focus.color=#F4EFE6
 text.press.color=#1C1B19
 text.toggle.color=#1C1B19

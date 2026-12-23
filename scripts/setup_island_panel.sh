@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)"
 if [[ -z "${QDBUS_BIN}" ]]; then
-  echo "ERROR: qdbus6 or qdbus-qt6 is required." >&2
+  echo "ERROR: qdbus6, qdbus-qt6, or qdbus is required." >&2
   exit 1
 fi
 

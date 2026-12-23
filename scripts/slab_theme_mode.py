@@ -268,7 +268,7 @@ def _kvantum_config(target: str, dry_run: bool, switched: list[str], label: str)
 def _konsole_profile(target: str, dry_run: bool, switched: list[str]) -> None:
     raw = os.environ.get("XDG_CONFIG_HOME", "").strip()
     cfg_path = (Path(raw) if raw else Path.home() / ".config") / "konsolerc"
-    wanted = "SlabDark.profile" if target == "dark" else "SlabLight.profile"
+    wanted = "Slab Dark.profile" if target == "dark" else "Slab Light.profile"
     if dry_run:
         switched.append("konsole:planned")
         return
@@ -276,11 +276,18 @@ def _konsole_profile(target: str, dry_run: bool, switched: list[str]) -> None:
         switched.append("konsole:skipped")
         return
     try:
+        binary = shutil.which("kwriteconfig6") or shutil.which("kwriteconfig5")
+        parser = configparser.ConfigParser(interpolation=None, strict=False)
+        parser.optionxform = str
+        parser.read(cfg_path, encoding="utf-8")
+        if parser.has_section("UiSettings"):
+            cur_ui_cs = parser.get("UiSettings", "ColorScheme", fallback="").strip()
+            if cur_ui_cs in ("SlabLight", "SlabDark") and binary is not None:
+                _run([binary, "--file", "konsolerc", "--group", "UiSettings", "--key", "ColorScheme", "--delete"], dry_run, switched, "konsole-ui-colorscheme")
         text = cfg_path.read_text(encoding="utf-8", errors="ignore")
-        if "SlabDark.profile" not in text and "SlabLight.profile" not in text:
+        if not any(name in text for name in ("Slab Dark.profile", "Slab Light.profile", "SlabDark.profile", "SlabLight.profile")):
             switched.append("konsole:skipped")
             return
-        binary = shutil.which("kwriteconfig6") or shutil.which("kwriteconfig5")
         if binary is None:
             switched.append("konsole:skipped")
             return

@@ -115,7 +115,7 @@ PlasmoidItem {
 
     function switchDesktopIdx(idx) {
         var target = idx + 1
-        desktopSwitch.connectSource("sh -c 'qdbus6 org.kde.KWin /KWin setCurrentDesktop " + target + " 2>/dev/null || qdbus-qt6 org.kde.KWin /KWin setCurrentDesktop " + target + "'")
+        desktopSwitch.connectSource("sh -c 'qdbus6 org.kde.KWin /KWin setCurrentDesktop " + target + " 2>/dev/null || qdbus-qt6 org.kde.KWin /KWin setCurrentDesktop " + target + " 2>/dev/null || qdbus org.kde.KWin /KWin setCurrentDesktop " + target + "'")
         refreshLiveWallpaper()
     }
 

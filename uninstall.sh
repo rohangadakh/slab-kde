@@ -6,12 +6,14 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
   exit 1
 fi
 
-VERSION="1.2.3"
+VERSION="1.2.4"
 SLUG="slab-light"
 SCHEME="SlabLight"
+PROFILE_NAME="Slab Light.profile"
 LNF_ID="org.kde.slab-light"
 DARK_SLUG="slab-dark"
 DARK_SCHEME="SlabDark"
+DARK_PROFILE_NAME="Slab Dark.profile"
 DARK_LNF_ID="org.kde.slab-dark"
 DEFAULT_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
 PREFIX="$DEFAULT_PREFIX"
@@ -258,7 +260,7 @@ fi
 echo "Removing Slab KDE (${SLUG} / ${DARK_SLUG}) from ${PREFIX} ..."
 
 if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
-  QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+  QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)"
   if [[ -n "$QDBUS_BIN" ]] && "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1; then
     "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
 var targets = ["org.kde.slab.pager", "org.kde.slab.hub", "org.kde.slab.island", "org.kde.slab.deck"];
@@ -314,6 +316,8 @@ remove_target "${PREFIX}/kwin/scripts/slab-krunner-pos"
 remove_target "${PREFIX}/kwin/scripts/slab-window-gaps"
 remove_target "${PREFIX}/konsole/${SCHEME}.colorscheme"
 remove_target "${PREFIX}/konsole/${DARK_SCHEME}.colorscheme"
+remove_target "${PREFIX}/konsole/${PROFILE_NAME}"
+remove_target "${PREFIX}/konsole/${DARK_PROFILE_NAME}"
 remove_target "${PREFIX}/konsole/${SCHEME}.profile"
 remove_target "${PREFIX}/konsole/${DARK_SCHEME}.profile"
 remove_target "${PREFIX}/wallpapers/${SCHEME}"
@@ -470,7 +474,9 @@ fi
 konsolerc="${CONFIG_DIR}/konsolerc"
 baseline_konsolerc="${BASELINE_DIR}/konsolerc"
 cur_konsole_profile="$(ini_read "$konsolerc" "Desktop Entry" "DefaultProfile")"
-if [[ "$cur_konsole_profile" == "${SCHEME}.profile" || "$cur_konsole_profile" == "${DARK_SCHEME}.profile" ]]; then
+if [[ "$cur_konsole_profile" == "${PROFILE_NAME}" || "$cur_konsole_profile" == "${DARK_PROFILE_NAME}" || "$cur_konsole_profile" == "${SCHEME}.profile" || "$cur_konsole_profile" == "${DARK_SCHEME}.profile" ]]; then
+  restore_key "$konsolerc" "$baseline_konsolerc" "Desktop Entry" "DefaultProfile" "${PROFILE_NAME}"
+  restore_key "$konsolerc" "$baseline_konsolerc" "Desktop Entry" "DefaultProfile" "${DARK_PROFILE_NAME}"
   restore_key "$konsolerc" "$baseline_konsolerc" "Desktop Entry" "DefaultProfile" "${SCHEME}.profile"
   restore_key "$konsolerc" "$baseline_konsolerc" "Desktop Entry" "DefaultProfile" "${DARK_SCHEME}.profile"
 fi
@@ -478,6 +484,8 @@ restore_key "$konsolerc" "$baseline_konsolerc" "TabBar" "TabBarPosition" "Top"
 restore_key "$konsolerc" "$baseline_konsolerc" "TabBar" "TabBarVisibility" "ShowTabBarWhenNeeded"
 restore_key "$konsolerc" "$baseline_konsolerc" "TabBar" "ExpandTabWidth" "false"
 restore_key "$konsolerc" "$baseline_konsolerc" "TabBar" "CloseTabButton" "OnEachTab"
+restore_key "$konsolerc" "$baseline_konsolerc" "UiSettings" "ColorScheme" "$SCHEME"
+restore_key "$konsolerc" "$baseline_konsolerc" "UiSettings" "ColorScheme" "$DARK_SCHEME"
 
 plasmanotifyrc="${CONFIG_DIR}/plasmanotifyrc"
 restore_key "$plasmanotifyrc" "${restore_dir}/plasmanotifyrc" "Notifications" "PopupPosition" "TopRight"
@@ -616,6 +624,7 @@ restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "TabBo
 restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "theme" "__aurorae__svg__${SLUG}"
 restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "theme" "__aurorae__svg__${DARK_SLUG}"
 restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "library" "org.kde.kwin.aurorae.v2"
+restore_key "${CONFIG_DIR}/kwinrc" "${restore_dir:-$BASELINE_DIR}/kwinrc" "org.kde.kdecoration2" "library" "org.kde.kwin.aurorae"
 restore_key "${CONFIG_DIR}/ksplashrc" "${restore_dir:-$BASELINE_DIR}/ksplashrc" "KSplash" "Theme" "$LNF_ID"
 restore_key "${CONFIG_DIR}/ksplashrc" "${restore_dir:-$BASELINE_DIR}/ksplashrc" "KSplash" "Theme" "$DARK_LNF_ID"
 restore_key "${CONFIG_DIR}/ksplashrc" "${restore_dir:-$BASELINE_DIR}/ksplashrc" "KSplash" "Engine" "KSplashQML"
@@ -704,7 +713,7 @@ if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
       kwriteconfig6 --file kwinrc --group Effect-slidingpopups --key SlideInTime --delete >/dev/null 2>&1 || true
       kwriteconfig6 --file kwinrc --group Effect-slidingpopups --key SlideOutTime --delete >/dev/null 2>&1 || true
     fi
-    QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+    QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || true)"
     if [[ -n "${QDBUS_BIN}" ]]; then
       "${QDBUS_BIN}" org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect fadingpopups >/dev/null 2>&1 || true
       "${QDBUS_BIN}" org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect slidingpopups >/dev/null 2>&1 || true
@@ -715,11 +724,83 @@ fi
 
 if [[ "$REMOVE_SDDM" -eq 1 ]]; then
   if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG} /usr/share/sddm/themes/${DARK_SLUG} /etc/sddm.conf.d/10-slab.conf /etc/sddm.conf.d/slab-light.conf"
-    echo "[dry-run] restore newest /etc/sddm.conf.d/10-slab.conf.bak.* or slab-light.conf.bak.* if present (or leave clean)"
+    echo "[dry-run] sudo rm -rf /usr/share/sddm/themes/${SLUG} /usr/share/sddm/themes/${DARK_SLUG} /etc/sddm.conf.d/zz-slab.conf /etc/sddm.conf.d/10-slab.conf /etc/sddm.conf.d/slab-light.conf"
+    echo "[dry-run] restore or clear [Theme] Current= in /etc/sddm.conf.d/kde_settings.conf if set to ${SLUG} or ${DARK_SLUG}"
+    echo "[dry-run] restore newest /etc/sddm.conf.d/{zz-slab,10-slab,slab-light,kde_settings}.conf.bak.* if present (or leave clean)"
   else
-    sudo rm -rf "/usr/share/sddm/themes/${SLUG}" "/usr/share/sddm/themes/${DARK_SLUG}" "/etc/sddm.conf.d/10-slab.conf" "/etc/sddm.conf.d/slab-light.conf"
-    NEWEST_SDDM_BAK="$(sudo find /etc/sddm.conf.d -maxdepth 1 -type f \( -name '10-slab.conf.bak.*' -o -name 'slab-light.conf.bak.*' \) -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2- || true)"
+    sudo rm -rf "/usr/share/sddm/themes/${SLUG}" "/usr/share/sddm/themes/${DARK_SLUG}" "/etc/sddm.conf.d/zz-slab.conf" "/etc/sddm.conf.d/10-slab.conf" "/etc/sddm.conf.d/slab-light.conf"
+    if sudo test -f /etc/sddm.conf.d/kde_settings.conf; then
+      SDDM_KDE_CUR="$(mktemp)"
+      SDDM_KDE_OUT="$(mktemp)"
+      SDDM_KDE_BAK_DIR="$(mktemp -d)"
+      sudo cat /etc/sddm.conf.d/kde_settings.conf > "$SDDM_KDE_CUR"
+      BAK_IDX=0
+      while IFS= read -r _bak_file; do
+        [[ -n "$_bak_file" ]] || continue
+        sudo cat "$_bak_file" > "${SDDM_KDE_BAK_DIR}/${BAK_IDX}.conf"
+        BAK_IDX=$((BAK_IDX + 1))
+      done < <(sudo find /etc/sddm.conf.d -maxdepth 1 -type f -name 'kde_settings.conf.bak.*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | cut -d' ' -f2-)
+      SDDM_KDE_CHANGED="$(python3 - "$SDDM_KDE_CUR" "$SDDM_KDE_OUT" "$SDDM_KDE_BAK_DIR" "$SLUG" "$DARK_SLUG" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+cur_path = Path(sys.argv[1])
+out_path = Path(sys.argv[2])
+bak_dir = Path(sys.argv[3])
+slab_slugs = {sys.argv[4], sys.argv[5]}
+
+def read_theme_current(path: Path) -> str:
+    in_theme = False
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        st = line.strip()
+        if st.startswith("[") and st.endswith("]"):
+            in_theme = (st == "[Theme]")
+            continue
+        if in_theme and re.match(r"^Current\s*=", st):
+            return st.split("=", 1)[1].strip()
+    return ""
+
+cur_val = read_theme_current(cur_path)
+if cur_val not in slab_slugs:
+    print("0")
+    raise SystemExit(0)
+
+restore_val = ""
+if bak_dir.is_dir():
+    for bak_path in sorted(bak_dir.glob("*.conf"), key=lambda p: int(p.stem)):
+        cand = read_theme_current(bak_path)
+        if cand and cand not in slab_slugs:
+            restore_val = cand
+            break
+
+lines = cur_path.read_text(encoding="utf-8", errors="replace").splitlines()
+out = []
+in_theme = False
+replaced = False
+for line in lines:
+    st = line.strip()
+    if st.startswith("[") and st.endswith("]"):
+        in_theme = (st == "[Theme]")
+        out.append(line)
+        continue
+    if in_theme and re.match(r"^Current\s*=", st):
+        if restore_val and not replaced:
+            out.append(f"Current={restore_val}")
+            replaced = True
+        continue
+    out.append(line)
+
+out_path.write_text("\n".join(out) + ("\n" if out else ""), encoding="utf-8", newline="\n")
+print("1")
+PY
+)"
+      if [[ "$SDDM_KDE_CHANGED" == "1" ]]; then
+        sudo install -m 0644 "$SDDM_KDE_OUT" /etc/sddm.conf.d/kde_settings.conf
+      fi
+      rm -rf "$SDDM_KDE_CUR" "$SDDM_KDE_OUT" "$SDDM_KDE_BAK_DIR"
+    fi
+    NEWEST_SDDM_BAK="$(sudo find /etc/sddm.conf.d -maxdepth 1 -type f \( -name 'zz-slab.conf.bak.*' -o -name '10-slab.conf.bak.*' -o -name 'slab-light.conf.bak.*' -o -name 'kde_settings.conf.bak.*' \) -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2- || true)"
     if [[ -n "$NEWEST_SDDM_BAK" ]]; then
       echo "Note: previous SDDM backup preserved at ${NEWEST_SDDM_BAK}"
     fi

@@ -112,7 +112,7 @@ def _resolve_package_or_file(p: Path) -> Path | None:
 
 
 def _query_plasmashell_wallpaper() -> str | None:
-    for qbin in ("qdbus6", "qdbus-qt6"):
+    for qbin in ("qdbus6", "qdbus-qt6", "qdbus"):
         try:
             out = subprocess.check_output(
                 [qbin, "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.wallpaper", "0"],

@@ -1,11 +1,12 @@
 [SddmGreeterTheme]
 Name=Slab Dark
+Theme-Id=slab-dark
 Description=Neo-Brutalist Warm Obsidian SDDM Theme
 Author=Rohan Gadakh
 Email=
 License=GPL-3.0-or-later
 Type=sddm-theme
-Version=1.2.3
+Version=1.2.4
 MainScript=Main.qml
 ConfigFile=theme.conf
 QtVersion=6

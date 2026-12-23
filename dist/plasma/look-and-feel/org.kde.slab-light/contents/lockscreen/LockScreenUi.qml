@@ -531,7 +531,7 @@ Item {
                             clip: true
                             renderType: Text.NativeRendering
 
-                            onTextChanged: function(text) {
+                            onTextChanged: {
                                 if (PasswordSync.password !== text) {
                                     PasswordSync.password = text
                                 }

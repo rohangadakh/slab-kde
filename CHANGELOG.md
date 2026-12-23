@@ -2,6 +2,17 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.4] - 2026-12-23
+
+- Hardened SDDM theming and precedence: updated `/etc/sddm.conf.d/kde_settings.conf` `[Theme] Current=` in place with a timestamped backup when present, fell back to `/etc/sddm.conf.d/zz-slab.conf` otherwise, backed up and removed legacy `10-slab.conf` / `slab-light.conf` drop-ins, warned on overriding `Current=` / `InputMethod=` entries, handled optional whitespace around `=`, added `Theme-Id=` to `metadata.desktop`, switched `AutoFocusPassword=false` in `theme.conf`, and walked `kde_settings.conf.bak.*` from newest to oldest on `--remove-sddm` to restore the first non-slab theme value.
+- Added host Aurorae plugin detection (`org.kde.kwin.aurorae.v2` vs `org.kde.kwin.aurorae`) and Fedora/Debian/Arch/OpenMandriva `plasma-apply-aurorae` lookup paths (`/usr/libexec/`, `/usr/lib64/libexec/`, `/usr/lib/*/libexec/`, `/usr/lib/`) in `install.sh` and `scripts/install_local_fedora.sh`, plus dual-library restore in `uninstall.sh`.
+- Fixed duplicate Konsole profiles by emitting `"Slab Light.profile"` and `"Slab Dark.profile"` matching internal `Name=`, adding `Parent=FALLBACK/`, skipping overwrites on reinstall, and safely migrating/deduplicating legacy no-space profiles.
+- Cleared stale `konsolerc` `[UiSettings] ColorScheme` values (`SlabLight` / `SlabDark`) in `install.sh`, `scripts/install_local_fedora.sh`, `scripts/slab_theme_mode.py` (with `dry_run` forwarded properly), and `uninstall.sh` so Konsole toolbar icons follow `kdeglobals` instead of rendering dark-on-dark in Slab Dark.
+- Guarded `paConfig.saveChanges()` with a `typeof` fallback to `paConfig.save()` in `VolumeBridge.qml` for both `org.kde.slab.island` and `org.kde.slab.deck` on Plasma 6.3.6.
+- Improved Slab Hub overlay reliability: switched `hubLoader` to `hubLoader.setSource("HubOverlay.qml", { hubRoot: root })` plus `hubLoader.active = true`, deferred error reset via `Qt.callLater`, removed explicit `LayerShell.Window.anchors` bitwise flag binding for `layer-shell-qt` 6.3.4 (KDE bug #507602), fixed `onActiveChanged:` auto-close shadowing, and added a `qml6-module-org-kde-layershell` check in `install.sh`.
+- Fixed Kvantum Slab Dark contrast: aligned `highlight.color` to `#36301C` with `highlight.text.color=#F4EFE6` matching `SlabDark.colors` `[Colors:Selection]`, set `progress.indicator.text.color=#1C1B19` on `#FFE066`, lightened inactive `[Tab] text.normal.color` to `#F4EFE6`, added `tab-close-toggled` with `#1C1B19` ink, and switched focused/pressed `tab-close` glyph ink to `#1C1B19` while keeping dark-tab hover text `#F4EFE6`.
+- Fixed repo-wide Qt 6.8 / Plasma 6.3.6 / Debian 13 issues: converted `SlabIcon.qml` in `hub`, `island`, and `pager` to the `Item`-wrapper pattern, removed shadowed zero-arg signal parameters in `LockScreenUi.qml` (`onTextChanged:`) and `NetworkBridge.qml` (`onActiveConnectionsChanged:`), added Debian multiarch and `dpkg-query` Plasma version detection to `scripts/slab_sysinfo.py`, and standardized `qdbus6` -> `qdbus-qt6` -> `qdbus` fallbacks.
+
 ## [1.2.3] - 2026-12-22
 
 - Fixed invisible Dark mode calendar date text in `org.kde.slab.island` when a task/event dot is present by applying `root.cInkOnAccent` only on `modelData.isToday && modelData.currentMonth` and using `root.inkColor` otherwise (`13.85:1` rest / `11.47:1` hover in Dark mode).

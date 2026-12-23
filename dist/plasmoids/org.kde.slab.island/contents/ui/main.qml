@@ -727,7 +727,7 @@ PlasmoidItem {
         function onHudPulse() {
             if (root.hasFullscreenWindow) {
                 var pct = root.volMuted ? 0 : root.volPercent
-                osdRunner.connectSource("sh -c 'qdbus6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100 2>/dev/null || qdbus-qt6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100'")
+                osdRunner.connectSource("sh -c 'qdbus6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100 2>/dev/null || qdbus-qt6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100 2>/dev/null || qdbus org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged " + pct + " 100'")
             } else if (root.volumeHudEnabled) {
                 root.hudVisible = true
                 hudHideTimer.restart()
