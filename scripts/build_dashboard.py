@@ -3898,6 +3898,7 @@ PlasmoidItem {{
             height: root.chipSize + 2
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: 1
             radius: root.rCard
             shadowOffset: 2
             borderWidth: 2

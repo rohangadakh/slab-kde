@@ -557,7 +557,7 @@ PlasmoidItem {
             width: parent.width
             height: 30
             anchors.verticalCenter: parent.verticalCenter
-            anchors.verticalCenterOffset: -1
+            anchors.verticalCenterOffset: 0
 
             Kirigami.ShadowedRectangle {
                 x: 4

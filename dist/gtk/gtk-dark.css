@@ -1,91 +1,149 @@
-@define-color window_bg_color #181715;
-@define-color window_fg_color #F4EFE6;
-@define-color view_bg_color #24221F;
-@define-color view_fg_color #F4EFE6;
+@define-color window_bg_color @theme_bg_color_breeze;
+@define-color window_fg_color @theme_fg_color_breeze;
+@define-color view_bg_color @theme_button_background_normal_breeze;
+@define-color view_fg_color @theme_button_foreground_normal_breeze;
 @define-color headerbar_bg_color #FFE066;
-@define-color headerbar_fg_color #F4EFE6;
+@define-color headerbar_fg_color #1C1B19;
 @define-color accent_bg_color #FFE066;
-@define-color accent_fg_color #F4EFE6;
+@define-color accent_fg_color #1C1B19;
+@define-color theme_bg_color @theme_bg_color_breeze;
+@define-color theme_fg_color @theme_fg_color_breeze;
+@define-color theme_base_color @theme_button_background_normal_breeze;
+@define-color theme_text_color @theme_button_foreground_normal_breeze;
+@define-color theme_selected_bg_color @theme_selected_bg_color_breeze;
+@define-color theme_selected_fg_color @theme_selected_fg_color_breeze;
+@define-color insensitive_bg_color @theme_button_background_insensitive_breeze;
+@define-color insensitive_fg_color mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
+@define-color insensitive_base_color @theme_button_background_insensitive_breeze;
+@define-color borders mix(@theme_fg_color_breeze, #1C1B19, 0.62);
 
 window, dialog, .background {
-    background-color: #181715;
-    color: #F4EFE6;
+    background-color: @theme_bg_color_breeze;
+    color: @theme_fg_color_breeze;
     font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
 }
 
 .view, treeview.view, list, iconview, textview text {
-    background-color: #24221F;
-    color: #F4EFE6;
+    background-color: @theme_button_background_normal_breeze;
+    color: @theme_button_foreground_normal_breeze;
 }
 
 .sidebar, placessidebar {
-    background-color: #2F2C27;
-    color: #F4EFE6;
-    border-right: 2px solid #F4EFE6;
+    background-color: mix(@theme_bg_color_breeze, @theme_fg_color_breeze, 0.06);
+    color: @theme_fg_color_breeze;
+    border-right: 2px solid mix(@theme_fg_color_breeze, #1C1B19, 0.62);
 }
 
 headerbar, .titlebar {
     background-color: #FFE066;
-    color: #F4EFE6;
-    border-bottom: 2px solid #F4EFE6;
+    background-image: none;
+    color: #1C1B19;
+    border-bottom: 2px solid #1C1B19;
     box-shadow: none;
 }
 
 button {
-    background-color: #24221F;
-    color: #F4EFE6;
-    border: 2px solid #F4EFE6;
+    background-color: @theme_button_background_normal_breeze;
+    background-image: none;
+    color: @theme_button_foreground_normal_breeze;
+    border: 2px solid mix(@theme_fg_color_breeze, #1C1B19, 0.62);
     border-radius: 8px;
-    box-shadow: 2px 2px 0 #F4EFE6;
+    box-shadow: 2px 2px 0 mix(@theme_bg_color_breeze, #090908, 0.92);
 }
 
 button:hover {
-    background-color: #33302B;
+    background-color: mix(@theme_button_background_normal_breeze, @theme_button_foreground_normal_breeze, 0.08);
+    background-image: none;
 }
 
-button:active, button:checked {
+button:active, button:checked, button:active:hover, button:checked:hover {
     background-color: #FFE066;
+    background-image: none;
+    color: #1C1B19;
     box-shadow: none;
 }
 
+button:active label, button:checked label, button:active:hover label, button:checked:hover label,
+button:active image, button:checked image, button:active:hover image, button:checked:hover image {
+    color: #1C1B19;
+}
+
+button:disabled, button:active:disabled, button:checked:disabled {
+    background-color: @theme_button_background_insensitive_breeze;
+    background-image: none;
+    color: mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
+    border: 2px solid @insensitive_borders_breeze;
+    box-shadow: none;
+}
+
+button:disabled label, button:active:disabled label, button:checked:disabled label,
+button:disabled image, button:active:disabled image, button:checked:disabled image {
+    color: mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
+    opacity: 1;
+}
+
 entry, searchentry {
-    background-color: #24221F;
-    color: #F4EFE6;
-    border: 2px solid #F4EFE6;
+    background-color: @theme_button_background_normal_breeze;
+    color: @theme_button_foreground_normal_breeze;
+    border: 2px solid mix(@theme_fg_color_breeze, #1C1B19, 0.62);
     border-radius: 8px;
 }
 
 entry:focus, searchentry:focus {
-    border: 2px solid #F4EFE6;
+    border: 2px solid mix(@theme_fg_color_breeze, #1C1B19, 0.62);
     outline: 2px solid #FFE066;
     outline-offset: -4px;
 }
 
+entry:disabled, searchentry:disabled {
+    background-color: @theme_button_background_insensitive_breeze;
+    color: mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
+    border: 2px solid @insensitive_borders_breeze;
+}
+
 row:selected, treeview.view:selected {
-    background-color: #36301C;
-    color: #F4EFE6;
+    background-color: @theme_selected_bg_color_breeze;
+    color: @theme_selected_fg_color_breeze;
+}
+
+row:selected label, treeview.view:selected label {
+    color: @theme_selected_fg_color_breeze;
+}
+
+row:selected:disabled, treeview.view:selected:disabled {
+    background-color: @theme_button_background_insensitive_breeze;
+    color: mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
+}
+
+row:selected:disabled label, treeview.view:selected:disabled label {
+    color: mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
 }
 
 modelbutton:hover, menuitem:hover {
-    background-color: #33302B;
-    color: #F4EFE6;
+    background-color: mix(@theme_button_background_normal_breeze, @theme_button_foreground_normal_breeze, 0.08);
+    color: @theme_fg_color_breeze;
+}
+
+modelbutton:disabled, menuitem:disabled,
+modelbutton:disabled label, menuitem:disabled label {
+    color: mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64);
 }
 
 popover, menu, .menu {
-    background-color: #24221F;
-    color: #F4EFE6;
-    border: 2px solid #F4EFE6;
+    background-color: @theme_button_background_normal_breeze;
+    color: @theme_button_foreground_normal_breeze;
+    border: 2px solid mix(@theme_fg_color_breeze, #1C1B19, 0.62);
     border-radius: 10px;
-    box-shadow: 4px 4px 0 #F4EFE6;
+    box-shadow: 4px 4px 0 mix(@theme_bg_color_breeze, #090908, 0.92);
 }
 
 scrollbar slider {
-    background-color: #B3AA9C;
+    background-color: mix(@theme_bg_color_breeze, @theme_fg_color_breeze, 0.50);
     border-radius: 4px;
     min-width: 7px;
     min-height: 7px;
 }
 
 scrollbar slider:hover {
-    background-color: #F4EFE6;
+    background-color: mix(@theme_fg_color_breeze, #1C1B19, 0.62);
 }

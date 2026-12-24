@@ -11,7 +11,7 @@ DIST_DIR="${SCRIPT_DIR}/dist"
 EXTRAS_DIR="${SCRIPT_DIR}/extras"
 SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
 
-VERSION="1.2.4"
+VERSION="1.2.5"
 SLUG="slab-light"
 SCHEME="SlabLight"
 PROFILE_NAME="Slab Light.profile"
@@ -628,31 +628,176 @@ if [[ "$NO_EXTRAS" -eq 0 ]]; then
   fi
 fi
 
-if [[ "$WITH_GTK_CSS" -eq 1 ]]; then
-  ts_gtk="$(date +%Y%m%d%H%M%S)"
-  for gtk_ver in gtk-3.0 gtk-4.0; do
-    gtk_dir="${CONFIG_DIR}/${gtk_ver}"
-    override_dst="${gtk_dir}/${SLUG}-override.css"
-    gtk_css="${gtk_dir}/gtk.css"
-    import_line="@import url(\"${SLUG}-override.css\");"
-    copy_file "${EXTRAS_DIR}/gtk/${SLUG}-override.css" "$override_dst"
+ts_gtk="$(date +%Y%m%d%H%M%S)"
+for gtk_ver in gtk-3.0 gtk-4.0; do
+  gtk_dir="${CONFIG_DIR}/${gtk_ver}"
+  light_override_dst="${gtk_dir}/${SLUG}-override.css"
+  dark_override_dst="${gtk_dir}/${DARK_SLUG}-override.css"
+  gtk_css="${gtk_dir}/gtk.css"
+  gtk_state="$(python3 - "$gtk_css" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+if not p.is_file():
+    print("none")
+    raise SystemExit(0)
+txt = p.read_text(encoding="utf-8", errors="ignore")
+has_marker = bool(re.search(r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/", txt))
+is_raw = (
+    "@define-color headerbar_bg_color #FFE066;" in txt
+    and ".sidebar, placessidebar {" in txt
+    and "entry:focus, searchentry:focus {" in txt
+)
+if has_marker:
+    print("marker")
+elif is_raw:
+    print("raw")
+else:
+    print("plain")
+PY
+)"
+  if [[ "$WITH_GTK_CSS" -eq 1 || "$gtk_state" == "marker" ]]; then
+    copy_file "${EXTRAS_DIR}/gtk/${SLUG}-override.css" "$light_override_dst"
+    copy_file "${EXTRAS_DIR}/gtk/${DARK_SLUG}-override.css" "$dark_override_dst"
     if [[ "$DRY_RUN" -eq 1 ]]; then
-      echo "[dry-run] backup (if present) and link $override_dst in $gtk_css"
+      echo "[dry-run] backup (if non-Slab present) and upsert ${ACTIVE_SLUG}-override.css block in $gtk_css"
     else
       mkdir -p "$gtk_dir"
-      if [[ -f "$gtk_css" ]]; then
+      if [[ "$WITH_GTK_CSS" -eq 1 && "$gtk_state" == "plain" && -f "$gtk_css" ]]; then
         cp -a "$gtk_css" "${gtk_css}.bak.${ts_gtk}"
       fi
-      if [[ ! -f "$gtk_css" ]] || ! grep -Fq "$import_line" "$gtk_css"; then
-        {
-          echo "/* BEGIN SLAB LIGHT OVERRIDE */"
-          echo "$import_line"
-          echo "/* END SLAB LIGHT OVERRIDE */"
-        } >> "$gtk_css"
-      fi
+      python3 - "$gtk_css" "$ACTIVE_SLUG" "${gtk_dir}/colors.css" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+css_path = Path(sys.argv[1])
+active_slug = sys.argv[2]
+colors_css = Path(sys.argv[3])
+content = css_path.read_text(encoding="utf-8", errors="ignore") if css_path.is_file() else ""
+marker_re = re.compile(
+    r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/.*?/\* END SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/[ \t]*\r?\n?",
+    re.S,
+)
+colors_re = re.compile(
+    r"""^[ \t]*@import\s+(?:url\(\s*(['"]?)colors\.css\1\s*\)|(['"])colors\.css\2)\s*;[ \t]*$""",
+    re.M,
+)
+raw_end_re = re.compile(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", re.S)
+normalized = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", content.replace("\r\n", "\n"))
+cleaned = marker_re.sub("", normalized)
+if (
+    "@define-color headerbar_bg_color #FFE066;" in cleaned
+    and ".sidebar, placessidebar {" in cleaned
+    and "entry:focus, searchentry:focus {" in cleaned
+):
+    start = cleaned.find("@define-color window_bg_color ")
+    if start >= 0:
+        end_m = raw_end_re.search(cleaned, start)
+        if end_m is not None:
+            cleaned = cleaned[:start] + cleaned[end_m.end() :]
+colors_line = ""
+cm = colors_re.search(cleaned)
+if cm is not None:
+    colors_line = cm.group(0).strip()
+    cleaned = colors_re.sub("", cleaned)
+elif colors_css.is_file():
+    colors_line = "@import 'colors.css';"
+block = "\n".join(
+    [
+        "/* BEGIN SLAB OVERRIDE */",
+        f'@import url("{active_slug}-override.css");',
+        "/* END SLAB OVERRIDE */",
+    ]
+)
+user_imports = []
+body_lines = []
+in_header = True
+for line in cleaned.splitlines():
+    st = line.strip()
+    if in_header and not st:
+        continue
+    if in_header and st.startswith("@import "):
+        user_imports.append(st)
+        continue
+    in_header = False
+    body_lines.append(line)
+while body_lines and not body_lines[-1].strip():
+    body_lines.pop()
+parts = []
+if colors_line:
+    parts.append(colors_line)
+parts.append(block)
+parts.extend(user_imports)
+out = "\n".join(parts)
+if body_lines:
+    out += "\n\n" + "\n".join(body_lines)
+css_path.write_text(out + "\n", encoding="utf-8", newline="\n")
+PY
     fi
-  done
-fi
+  elif [[ "$gtk_state" == "raw" ]]; then
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+      echo "[dry-run] strip legacy raw Slab CSS from $gtk_css (preserving @import 'colors.css'; and user CSS)"
+    else
+      python3 - "$gtk_css" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+css_path = Path(sys.argv[1])
+content = css_path.read_text(encoding="utf-8", errors="ignore")
+raw_end_re = re.compile(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", re.S)
+colors_re = re.compile(
+    r"""^[ \t]*@import\s+(?:url\(\s*(['"]?)colors\.css\1\s*\)|(['"])colors\.css\2)\s*;[ \t]*$""",
+    re.M,
+)
+cleaned = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", content.replace("\r\n", "\n"))
+if (
+    "@define-color headerbar_bg_color #FFE066;" in cleaned
+    and ".sidebar, placessidebar {" in cleaned
+    and "entry:focus, searchentry:focus {" in cleaned
+):
+    start = cleaned.find("@define-color window_bg_color ")
+    if start >= 0:
+        end_m = raw_end_re.search(cleaned, start)
+        if end_m is not None:
+            cleaned = cleaned[:start] + cleaned[end_m.end() :]
+colors_line = ""
+cm = colors_re.search(cleaned)
+if cm is not None:
+    colors_line = cm.group(0).strip()
+    cleaned = colors_re.sub("", cleaned)
+user_imports = []
+body_lines = []
+in_header = True
+for line in cleaned.splitlines():
+    st = line.strip()
+    if in_header and not st:
+        continue
+    if in_header and st.startswith("@import "):
+        user_imports.append(st)
+        continue
+    in_header = False
+    body_lines.append(line)
+while body_lines and not body_lines[-1].strip():
+    body_lines.pop()
+parts = []
+if colors_line:
+    parts.append(colors_line)
+parts.extend(user_imports)
+out = "\n".join(parts)
+if body_lines:
+    out = (out + "\n\n" if out else "") + "\n".join(body_lines)
+if out.strip():
+    css_path.write_text(out + "\n", encoding="utf-8", newline="\n")
+else:
+    css_path.unlink()
+PY
+    fi
+  fi
+done
 
 if [[ "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 ]]; then
   CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"

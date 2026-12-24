@@ -1,6 +1,6 @@
 [%General]
 author=Rohan Gadakh
-comment=Slab Light Swiss Print Kvantum theme v1.2.4
+comment=Slab Light Swiss Print Kvantum theme v1.2.5
 x11drag=menubar_and_primary_toolbar
 alt_mnemonic=true
 left_tabs=true
@@ -195,6 +195,8 @@ interior=true
 interior.element=radio
 indicator.element=radio
 indicator.size=18
+text.press.color=#1C1B19
+text.toggle.color=#1C1B19
 text.margin=4
 
 [CheckBox]
@@ -204,6 +206,8 @@ interior=true
 interior.element=checkbox
 indicator.element=checkbox
 indicator.size=18
+text.press.color=#1C1B19
+text.toggle.color=#1C1B19
 text.margin=4
 
 [GenericFrame]

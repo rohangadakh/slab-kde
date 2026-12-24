@@ -1020,7 +1020,7 @@ def _svg_radiobutton(c: dict[str, str], g: dict[str, Any]) -> bytes:
         grp.set("transform", f"translate({10 + idx * 24}, 28)")
         doc.add_path(_circle_path(9, 9, 8), fill=fill, stroke=border, stroke_width=2, parent=grp)
         if rid == "checked":
-            doc.add_path(_circle_path(9, 9, 3), fill=c["ink"], parent=grp)
+            doc.add_path(_circle_path(9, 9, 3), fill=c.get("ink_on_accent", c["ink"]), parent=grp)
 
     sym = doc.add_group("symbol")
     sym.set("transform", "translate(130, 28)")

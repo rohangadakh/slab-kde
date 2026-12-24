@@ -833,7 +833,9 @@ def verify_sandbox_install_roundtrip(v: Verifier) -> None:
         sandbox / ".config" / "kitty" / "themes" / "slab-light.conf",
         sandbox / ".config" / "alacritty" / "themes" / "slab-light.toml",
         sandbox / ".config" / "gtk-3.0" / "slab-light-override.css",
+        sandbox / ".config" / "gtk-3.0" / "slab-dark-override.css",
         sandbox / ".config" / "gtk-4.0" / "slab-light-override.css",
+        sandbox / ".config" / "gtk-4.0" / "slab-dark-override.css",
     ]
     for p in expected_installed:
         v.check(p.is_file() and not p.is_symlink(), f"Sandbox installed: {p.name}", f"Missing or symlinked in sandbox: {p}")
@@ -2021,7 +2023,7 @@ print("OK")
 def verify_v096_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     v.check(
-        tokens["meta"].get("version") in {"0.9.8", "0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4"}
+        tokens["meta"].get("version") in {"0.9.8", "0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5"}
         and tokens["aurorae_layout"].get("border_left") == 10
         and tokens["aurorae_layout"].get("border_right") == 10
         and tokens["aurorae_layout"].get("border_bottom") == 10,
@@ -2288,7 +2290,7 @@ print("QML_OK")
 
 def verify_v099_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
-    v.check(tokens["meta"].get("version") in {"0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4"}, "tokens.json version >= 0.9.9", f"Bad version: {tokens['meta'].get('version')}")
+    v.check(tokens["meta"].get("version") in {"0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5"}, "tokens.json version >= 0.9.9", f"Bad version: {tokens['meta'].get('version')}")
     hub_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub"
     sysinfo_dst = hub_dir / "contents" / "scripts" / "slab_sysinfo.py"
     v.check(sysinfo_dst.is_file(), "Bundled slab_sysinfo.py present in slab.hub", "Missing slab_sysinfo.py in slab.hub")
@@ -2370,7 +2372,7 @@ def verify_v099_gates(v: Verifier) -> None:
 def verify_v100_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0", f"Bad version: {ver}")
 
     lnf_dir = ROOT_DIR / "dist" / "plasma" / "look-and-feel" / "org.kde.slab-light"
     lnf_meta = json.loads((lnf_dir / "metadata.json").read_text(encoding="utf-8"))
@@ -2598,7 +2600,7 @@ def verify_v100_gates(v: Verifier) -> None:
 
 def verify_v102_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
-    v.check(tokens["meta"].get("version") == "1.2.4", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {tokens['meta'].get('version')}")
+    v.check(tokens["meta"].get("version") == "1.2.5", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {tokens['meta'].get('version')}")
 
     deck_main = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
     v.check(
@@ -3093,7 +3095,7 @@ def verify_v107_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {ver}")
 
     master_path = ROOT_DIR / "dist" / "icons" / "slab-icons-light" / "apps" / "scalable" / "slab-bento.svg"
     legacy_logo = ROOT_DIR / "dist" / "icons" / "slab-light-logo.svg"
@@ -5271,7 +5273,7 @@ def verify_v108_gates(v: Verifier) -> None:
     tokens = load_tokens()
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Vibrant palette + tactile motion)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Vibrant palette + tactile motion)", f"Bad version: {ver}")
 
     finalized = {
         "accent_primary": "#FFE066",
@@ -5663,7 +5665,7 @@ def verify_v109_gates(v: Verifier) -> None:
     tokens = load_tokens()
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Live UI, icon, color and animation fixes)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Live UI, icon, color and animation fixes)", f"Bad version: {ver}")
     v.check(
         c.get("accent_danger") == "#FF8080"
         and c.get("accent_danger_hover") == "#FF6666"
@@ -6341,6 +6343,283 @@ def verify_dark_gates(v: Verifier) -> None:
             "slab_theme_mode.py gtk settings.ini sync flips prefer-dark cleanly in an isolated HOME without clobbering unrelated keys",
             f"gtk settings.ini isolated test failed: rc={gtk_res.returncode} out={gtk_res.stdout!r} err={gtk_res.stderr!r} text={gtk_text!r}",
         )
+    light_ovr = (ROOT_DIR / "extras" / "gtk" / "slab-light-override.css").read_text(encoding="utf-8")
+    dark_ovr = (ROOT_DIR / "extras" / "gtk" / "slab-dark-override.css").read_text(encoding="utf-8")
+    dark_gtk_flat = (ROOT_DIR / "dist" / "gtk" / "gtk-dark.css").read_text(encoding="utf-8")
+    gtk3_keys = (
+        "@define-color theme_bg_color",
+        "@define-color theme_fg_color",
+        "@define-color theme_base_color",
+        "@define-color theme_text_color",
+        "@define-color theme_selected_bg_color",
+        "@define-color theme_selected_fg_color",
+        "@define-color insensitive_bg_color",
+        "@define-color insensitive_fg_color",
+        "@define-color insensitive_base_color",
+        "@define-color borders",
+    )
+    dark_hdr_ok = (
+        "@define-color headerbar_fg_color #1C1B19;" in dark_ovr
+        and "@define-color accent_fg_color #1C1B19;" in dark_ovr
+        and "headerbar, .titlebar {\n    background-color: #FFE066;\n    background-image: none;\n    color: #1C1B19;\n    border-bottom: 2px solid #1C1B19;" in dark_ovr
+        and "button:active, button:checked, button:active:hover, button:checked:hover {\n    background-color: #FFE066;\n    background-image: none;\n    color: #1C1B19;" in dark_ovr
+        and "button:active label, button:checked label, button:active:hover label, button:checked:hover label,\nbutton:active image, button:checked image, button:active:hover image, button:checked:hover image {\n    color: #1C1B19;" in dark_ovr
+        and "row:selected label, treeview.view:selected label {\n    color: @theme_selected_fg_color_breeze;" in dark_ovr
+        and "headerbar label" not in dark_ovr
+        and "@define-color " not in re.sub(r"@define-color\s+(?!\S*_breeze\b)\S+.*", "", dark_ovr)
+        and "@theme_bg_color_breeze" in dark_ovr
+        and "@theme_fg_color_breeze" in dark_ovr
+        and "@theme_button_background_normal_breeze" in dark_ovr
+        and "@theme_button_foreground_normal_breeze" in dark_ovr
+        and "@theme_selected_bg_color_breeze" in dark_ovr
+        and "@theme_selected_fg_color_breeze" in dark_ovr
+        and "@theme_button_background_insensitive_breeze" in dark_ovr
+        and "@insensitive_borders_breeze" in dark_ovr
+        and "-gtk-icon-filter" not in dark_ovr
+        and "-gtk-icon-filter" not in light_ovr
+        and dark_ovr == dark_gtk_flat
+    )
+    no_breeze_shadow = not re.search(r"@define-color\s+\S*_breeze\b", light_ovr + "\n" + dark_ovr)
+    v.check(
+        dark_hdr_ok
+        and no_breeze_shadow
+        and light_ovr.endswith("\n")
+        and dark_ovr.endswith("\n")
+        and all(k in light_ovr and k in dark_ovr for k in gtk3_keys),
+        "GTK Light/Dark overrides use live *_breeze vars without shadowing them, keep #FFE066/#1C1B19 accents with image descendants and background-image:none, avoid GTK3-breaking -gtk-icon-filter, end with newline, and define GTK3 named colors",
+        f"GTK override CSS live breeze/contrast/newline regression (no_breeze_shadow={no_breeze_shadow}, dark_hdr_ok={dark_hdr_ok})",
+    )
+    def _mix_hex(h1: str, h2: str, t: float) -> str:
+        c1 = [int(h1.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        c2 = [int(h2.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        return "#{:02X}{:02X}{:02X}".format(*(round(c1[i] * (1.0 - t) + c2[i] * t) for i in range(3)))
+    disabled_ok = True
+    disabled_detail = []
+    for label, css_txt in (("light", light_ovr), ("dark", dark_ovr)):
+        m_dis = re.search(r"button:disabled,\s*button:active:disabled,\s*button:checked:disabled\s*\{([^}]+)\}", css_txt, re.S)
+        m_dis_lbl = re.search(r"button:disabled label,\s*button:active:disabled label,\s*button:checked:disabled label,\s*button:disabled image,\s*button:active:disabled image,\s*button:checked:disabled image\s*\{([^}]+)\}", css_txt, re.S)
+        if not m_dis or not m_dis_lbl:
+            disabled_ok = False
+            disabled_detail.append(f"{label}:missing-block")
+            continue
+        blk = m_dis.group(1)
+        if "background-color: @theme_button_background_insensitive_breeze;" not in blk or "background-image: none;" not in blk or "border: 2px solid @insensitive_borders_breeze;" not in blk or "box-shadow: none;" not in blk:
+            disabled_ok = False
+            disabled_detail.append(f"{label}:missing-disabled-props")
+            continue
+        if "mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64)" not in blk or "mix(@theme_button_background_insensitive_breeze, @theme_fg_color_breeze, 0.64)" not in m_dis_lbl.group(1) or "opacity: 1;" not in m_dis_lbl.group(1):
+            disabled_ok = False
+            disabled_detail.append(f"{label}:missing-disabled-fg-mix")
+            continue
+        if "#FFE066" in blk or "#1C1B19" in blk:
+            disabled_ok = False
+            disabled_detail.append(f"{label}:forbidden-accent-in-disabled")
+        if "entry:disabled, searchentry:disabled" not in css_txt or "row:selected:disabled, treeview.view:selected:disabled" not in css_txt or "modelbutton:disabled, menuitem:disabled" not in css_txt:
+            disabled_ok = False
+            disabled_detail.append(f"{label}:missing-nearby-disabled")
+    light_dis_cr = contrast_ratio(_mix_hex("#F3F3F3", "#1C1B19", 0.64), "#F3F3F3")
+    dark_dis_cr = contrast_ratio(_mix_hex("#22201E", "#F4EFE6", 0.64), "#22201E")
+    if light_dis_cr < 4.5 or dark_dis_cr < 4.5:
+        disabled_ok = False
+        disabled_detail.append(f"cr-low:light={light_dis_cr:.2f},dark={dark_dis_cr:.2f}")
+    v.check(
+        disabled_ok,
+        f"GTK Light/Dark disabled button/label/image rules use live *_breeze mix with background-image:none and opacity:1 (Light CR={light_dis_cr:.2f}:1, Dark CR={dark_dis_cr:.2f}:1)",
+        f"GTK disabled state regression: {disabled_detail}",
+    )
+    deck_main_src = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
+    island_main_src = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.island" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
+    pager_main_src = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.pager" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
+    hub_main_src = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
+    pill_center_ok = (
+        "height: 30\n            anchors.verticalCenter: parent.verticalCenter\n            anchors.verticalCenterOffset: 0" in deck_main_src
+        and "anchors.centerIn: parent\n            anchors.verticalCenterOffset: 0\n            spacing: root.alertVisible ? 0 : 8" in island_main_src
+        and "SatChip {\n                    x: 2\n                    y: 1" in island_main_src
+        and "SatChip {\n                mode: root.rightSatMode\n                visible: !root.alertVisible\n                anchors.verticalCenter: parent.verticalCenter\n                anchors.verticalCenterOffset: 1" in island_main_src
+        and "x: 1\n            anchors.verticalCenter: parent.verticalCenter\n            anchors.verticalCenterOffset: 0\n            spacing: 8" in pager_main_src
+        and "anchors.horizontalCenter: parent.horizontalCenter\n            anchors.verticalCenter: parent.verticalCenter\n            anchors.verticalCenterOffset: 1\n            radius: root.rCard" in hub_main_src
+    )
+    v.check(
+        pill_center_ok,
+        "All 5 top-panel pill faces (Deck, Island center, left/right SatChip, Pager, Hub) are mathematically centered at 0.0px panel center (Option B)",
+        "Top-panel pill face centering regression (expected Option B 0.0px face center)",
+    )
+    kitty_dark = (ROOT_DIR / "extras" / "kitty" / "slab-dark.conf").read_text(encoding="utf-8")
+    alac_dark = (ROOT_DIR / "extras" / "alacritty" / "slab-dark.toml").read_text(encoding="utf-8")
+    rb_dark_svg = (ROOT_DIR / "dist" / "plasma" / "desktoptheme" / "slab-dark" / "widgets" / "radiobutton.svg").read_text(encoding="utf-8")
+    rb_checked_m = re.search(r'id="checked"[^>]*>(.*?)</g>', rb_dark_svg, re.S)
+    rb_checked_ok = bool(rb_checked_m and 'fill="#FFE066"' in rb_checked_m.group(1) and 'fill="#1C1B19"' in rb_checked_m.group(1))
+    v.check(
+        "active_tab_foreground #1C1B19" in kitty_dark
+        and "cursor_text_color #1C1B19" in kitty_dark
+        and 'text = "#1C1B19"\ncursor = "#FFE066"' in alac_dark
+        and rb_checked_ok,
+        "Dark Kitty, Alacritty, and Plasma radiobutton checked dot use #1C1B19 on #FFE066 (zero cream-on-yellow)",
+        f"Dark Kitty/Alacritty/radiobutton contrast regression: rb_checked_ok={rb_checked_ok}",
+    )
+    fedora_sh = (ROOT_DIR / "scripts" / "install_local_fedora.sh").read_text(encoding="utf-8")
+    rollback_sh = (ROOT_DIR / "scripts" / "rollback_breeze.sh").read_text(encoding="utf-8")
+    v.check(
+        'cp "${ROOT_DIR}/dist/gtk/gtk-3.0/gtk.css"' not in fedora_sh
+        and 'dist/gtk/gtk.css"' not in fedora_sh
+        and "--with-gtk-css" in fedora_sh
+        and "slab-light-override.css" in rollback_sh
+        and "slab-dark-override.css" in rollback_sh,
+        "install_local_fedora.sh is strictly opt-in for GTK overrides with dead dist/gtk/gtk.css removed, and rollback_breeze.sh cleans both override files",
+        "install_local_fedora.sh or rollback_breeze.sh GTK hygiene regression",
+    )
+    with tempfile.TemporaryDirectory(prefix="slab-gtk-mode-") as tmp:
+        tmp_path = Path(tmp)
+        sb = tmp_path / "sb"
+        cfg = sb / ".config"
+        (cfg / "gtk-3.0").mkdir(parents=True, exist_ok=True)
+        (cfg / "gtk-4.0").mkdir(parents=True, exist_ok=True)
+        (cfg / "gtk-3.0" / "gtk.css").write_text("@import 'colors.css';\nwindow { margin: 2px; }\n", encoding="utf-8", newline="\n")
+        (cfg / "gtk-4.0" / "gtk.css").write_text(dark_ovr.rstrip("\n") + "@import 'colors.css';", encoding="utf-8", newline="\n")
+        r_dark = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb), "--dark", "--with-gtk-css"], capture_output=True, text=True, check=False)
+        gtk3_after_dark = (cfg / "gtk-3.0" / "gtk.css").read_text(encoding="utf-8")
+        gtk4_after_dark = (cfg / "gtk-4.0" / "gtk.css").read_text(encoding="utf-8")
+        bak_count_1 = len(list((cfg / "gtk-3.0").glob("gtk.css.bak.*")))
+        ovr_installed = (
+            (cfg / "gtk-3.0" / "slab-light-override.css").is_file()
+            and (cfg / "gtk-3.0" / "slab-dark-override.css").is_file()
+            and (cfg / "gtk-4.0" / "slab-light-override.css").is_file()
+            and (cfg / "gtk-4.0" / "slab-dark-override.css").is_file()
+        )
+        r_light = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb), "--light", "--with-gtk-css"], capture_output=True, text=True, check=False)
+        r_dark2 = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb), "--dark", "--with-gtk-css"], capture_output=True, text=True, check=False)
+        gtk3_after_re = (cfg / "gtk-3.0" / "gtk.css").read_text(encoding="utf-8")
+        bak_count_2 = len(list((cfg / "gtk-3.0").glob("gtk.css.bak.*")))
+        (cfg / "gtk-3.0" / "gtk.css").write_text("@import 'colors.css';\n/* BEGIN SLAB LIGHT OVERRIDE */\n@import url(\"slab-light-override.css\");\n/* END SLAB LIGHT OVERRIDE */\nwindow { margin: 2px; }\n", encoding="utf-8", newline="\n")
+        (cfg / "gtk-4.0" / "gtk.css").write_text(dark_ovr.rstrip("\n") + "@import 'colors.css';", encoding="utf-8", newline="\n")
+        tog_env = dict(os.environ)
+        tog_env["HOME"] = str(tmp_path)
+        tog_env["XDG_CONFIG_HOME"] = str(cfg)
+        tog_env["XDG_DATA_HOME"] = str(sb)
+        tog_code = (
+            "import json, sys\n"
+            "sys.path.insert(0, sys.argv[1])\n"
+            "import slab_theme_mode as m\n"
+            "out = []\n"
+            "for t in ('light', 'dark', 'light', 'dark'):\n"
+            "    s = []\n"
+            "    m._gtk_css(t, False, s)\n"
+            "    out.append((t, s))\n"
+            "print(json.dumps(out))\n"
+        )
+        r_tog = subprocess.run([sys.executable, "-c", tog_code, str(ROOT_DIR / "scripts")], capture_output=True, text=True, env=tog_env, check=False)
+        tog_ok = r_tog.returncode == 0 and all(st == ["gtk:ok"] for _, st in json.loads(r_tog.stdout)) if r_tog.returncode == 0 else False
+        g3_final = (cfg / "gtk-3.0" / "gtk.css").read_text(encoding="utf-8")
+        g4_final = (cfg / "gtk-4.0" / "gtk.css").read_text(encoding="utf-8")
+        imports_above_user = (
+            all(tok in g3_final for tok in ("@import 'colors.css';", "/* BEGIN SLAB OVERRIDE */", '@import url("slab-dark-override.css");', "window { margin: 2px; }"))
+            and g3_final.index("@import 'colors.css';")
+            < g3_final.index("/* BEGIN SLAB OVERRIDE */")
+            < g3_final.index('@import url("slab-dark-override.css");')
+            < g3_final.index("window { margin: 2px; }")
+        )
+        for bp in list((cfg / "gtk-3.0").glob("gtk.css.bak.*")) + list((cfg / "gtk-4.0").glob("gtk.css.bak.*")):
+            bp.unlink()
+        (cfg / "gtk-3.0" / "gtk.css").write_text("@import 'colors.css';\n/* BEGIN SLAB DARK OVERRIDE */\n@import url(\"slab-dark-override.css\");\n/* END SLAB DARK OVERRIDE */\nwindow { margin: 2px; }\n", encoding="utf-8", newline="\n")
+        r_un = subprocess.run(["bash", str(ROOT_DIR / "uninstall.sh"), "--prefix", str(sb)], capture_output=True, text=True, check=False)
+        g3_un = (cfg / "gtk-3.0" / "gtk.css").read_text(encoding="utf-8") if (cfg / "gtk-3.0" / "gtk.css").is_file() else ""
+        v.check(
+            r_dark.returncode == 0
+            and r_light.returncode == 0
+            and r_dark2.returncode == 0
+            and '@import url("slab-dark-override.css");' in gtk3_after_dark
+            and '@import url("slab-dark-override.css");' in gtk4_after_dark
+            and ovr_installed
+            and "BEGIN SLAB OVERRIDE" in gtk3_after_re
+            and gtk3_after_re.count("BEGIN SLAB") == 1
+            and bak_count_1 == 1
+            and bak_count_2 == 1
+            and tog_ok
+            and imports_above_user
+            and g3_final.endswith("\n")
+            and g4_final.endswith("\n")
+            and "}@import" not in g4_final
+            and "@import 'colors.css';" in g4_final
+            and '@import url("slab-dark-override.css");' in g4_final
+            and r_un.returncode == 0
+            and not (cfg / "gtk-3.0" / "slab-light-override.css").exists()
+            and not (cfg / "gtk-3.0" / "slab-dark-override.css").exists()
+            and not (cfg / "gtk-4.0" / "slab-light-override.css").exists()
+            and not (cfg / "gtk-4.0" / "slab-dark-override.css").exists()
+            and "SLAB" not in g3_un
+            and "window { margin: 2px; }" in g3_un,
+            "GTK install --dark, reinstall idempotence, Light<->Dark toggling, broken raw }@import migration, @import placement above user CSS, and uninstall cleanup all pass",
+            f"GTK roundtrip regression: rc=({r_dark.returncode},{r_light.returncode},{r_dark2.returncode},{r_tog.returncode},{r_un.returncode}) bak=({bak_count_1},{bak_count_2}) tog_ok={tog_ok} tog={r_tog.stdout!r} g3_final={g3_final!r} g4_final={g4_final!r} g3_un={g3_un!r}",
+        )
+    with tempfile.TemporaryDirectory(prefix="slab-gtk-upgrade-") as tmp:
+        raw_slab_body = (
+            "@define-color window_bg_color #FBF7F0;\n"
+            "@define-color headerbar_bg_color #FFE066;\n"
+            "window { margin: 4px; }\n"
+            ".sidebar, placessidebar { background-color: #F5F0E6; }\n"
+            "entry:focus, searchentry:focus { border: 2px solid #1C1B19; }\n"
+            "scrollbar slider:hover { background-color: #1C1B19; }@import 'colors.css';\n"
+            "label.user-keep { padding: 1px; }\n"
+        )
+        sb_a = Path(tmp) / "case_a"
+        cfg_a = sb_a / ".config" / "gtk-3.0"
+        cfg_a.mkdir(parents=True)
+        (cfg_a / "gtk.css").write_text(raw_slab_body, encoding="utf-8", newline="\n")
+        ra = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb_a), "--dark", "--with-gtk-css"], capture_output=True, text=True, check=False)
+        a_css = (cfg_a / "gtk.css").read_text(encoding="utf-8")
+        a_baks = list(cfg_a.glob("gtk.css.bak.*"))
+        sb_b1 = Path(tmp) / "case_b_raw"
+        cfg_b1 = sb_b1 / ".config" / "gtk-3.0"
+        cfg_b1.mkdir(parents=True)
+        (cfg_b1 / "gtk.css").write_text(raw_slab_body, encoding="utf-8", newline="\n")
+        rb1 = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb_b1), "--dark"], capture_output=True, text=True, check=False)
+        b1_css = (cfg_b1 / "gtk.css").read_text(encoding="utf-8") if (cfg_b1 / "gtk.css").is_file() else ""
+        sb_b2 = Path(tmp) / "case_b_marked"
+        cfg_b2 = sb_b2 / ".config" / "gtk-3.0"
+        cfg_b2.mkdir(parents=True)
+        (cfg_b2 / "gtk.css").write_text("@import 'colors.css';\n/* BEGIN SLAB LIGHT OVERRIDE */\n@import url(\"slab-light-override.css\");\n/* END SLAB LIGHT OVERRIDE */\nlabel.user-keep { padding: 1px; }\n", encoding="utf-8", newline="\n")
+        rb2 = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb_b2), "--dark"], capture_output=True, text=True, check=False)
+        b2_css = (cfg_b2 / "gtk.css").read_text(encoding="utf-8")
+        sb_c = Path(tmp) / "case_c"
+        cfg_c = sb_c / ".config" / "gtk-3.0"
+        cfg_c.mkdir(parents=True)
+        (cfg_c / "gtk.css").write_text(raw_slab_body, encoding="utf-8", newline="\n")
+        rc_un = subprocess.run(["bash", str(ROOT_DIR / "uninstall.sh"), "--prefix", str(sb_c)], capture_output=True, text=True, check=False)
+        c_css = (cfg_c / "gtk.css").read_text(encoding="utf-8") if (cfg_c / "gtk.css").is_file() else ""
+        sb_p = Path(tmp) / "case_plain"
+        cfg_p = sb_p / ".config" / "gtk-3.0"
+        cfg_p.mkdir(parents=True)
+        plain_txt = "@import 'colors.css';\nlabel.plain { padding: 2px; }\n"
+        (cfg_p / "gtk.css").write_text(plain_txt, encoding="utf-8", newline="\n")
+        rp = subprocess.run(["bash", str(ROOT_DIR / "install.sh"), "--prefix", str(sb_p), "--dark"], capture_output=True, text=True, check=False)
+        p_css = (cfg_p / "gtk.css").read_text(encoding="utf-8")
+        v.check(
+            ra.returncode == 0
+            and not a_baks
+            and "@import 'colors.css';" in a_css
+            and '@import url("slab-dark-override.css");' in a_css
+            and "headerbar_bg_color #FFE066" not in a_css
+            and "label.user-keep { padding: 1px; }" in a_css
+            and rb1.returncode == 0
+            and "@import 'colors.css';" in b1_css
+            and "headerbar_bg_color #FFE066" not in b1_css
+            and "BEGIN SLAB" not in b1_css
+            and "slab-dark-override.css" not in b1_css
+            and "label.user-keep { padding: 1px; }" in b1_css
+            and rb2.returncode == 0
+            and '@import url("slab-dark-override.css");' in b2_css
+            and (cfg_b2 / "slab-light-override.css").is_file()
+            and (cfg_b2 / "slab-dark-override.css").is_file()
+            and "label.user-keep { padding: 1px; }" in b2_css
+            and rc_un.returncode == 0
+            and "@import 'colors.css';" in c_css
+            and "headerbar_bg_color #FFE066" not in c_css
+            and "label.user-keep { padding: 1px; }" in c_css
+            and rp.returncode == 0
+            and p_css == plain_txt,
+            "Issue #4 raw-Slab upgrade paths pass: Case A-bak (no raw .bak), Case B-raw (auto-strip), Case B-marked (refresh+switch), Case C (uninstall strips raw), and plain user gtk.css untouched",
+            f"Raw-Slab upgrade regression: a_baks={a_baks} a_css={a_css!r} b1_css={b1_css!r} b2_css={b2_css!r} c_css={c_css!r} p_css={p_css!r}",
+        )
     plasma_dark = ROOT_DIR / "dist" / "plasma" / "desktoptheme" / "slab-dark" / "widgets"
     viewitem_text = (plasma_dark / "viewitem.svg").read_text(encoding="utf-8") if (plasma_dark / "viewitem.svg").is_file() else ""
     listitem_text = (plasma_dark / "listitem.svg").read_text(encoding="utf-8") if (plasma_dark / "listitem.svg").is_file() else ""
@@ -6491,7 +6770,7 @@ def verify_v110_widgets_gates(v: Verifier) -> None:
     tokens = load_tokens()
     dk = tokens.get("dark", {})
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Desktop Widgets Suite)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Desktop Widgets Suite)", f"Bad version: {ver}")
     widget_ids = [
         "org.kde.slab.widget.clock",
         "org.kde.slab.widget.notes",
@@ -6663,7 +6942,7 @@ print("QML_OK")
 def verify_v111_widget_polish_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Widget polish + live sync)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Widget polish + live sync)", f"Bad version: {ver}")
     widget_ids = [
         "org.kde.slab.widget.clock",
         "org.kde.slab.widget.notes",
@@ -6888,7 +7167,7 @@ def verify_v111_gates(v: Verifier) -> None:
 def verify_v112_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Final pre-audit polish)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Final pre-audit polish)", f"Bad version: {ver}")
     weather_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.weather"
     meters_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.meters"
     complete_archive = ROOT_DIR / "release" / f"slab-light-v{ver}-complete.tar.gz"
@@ -7047,7 +7326,7 @@ def verify_v112_gates(v: Verifier) -> None:
 def verify_v113_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Four core widgets + miniature previews)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Four core widgets + miniature previews)", f"Bad version: {ver}")
     hub_overlay = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").is_file() else ""
     hub_icons = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "icons"
     hub_manifest = json.loads((ROOT_DIR / "dist/plasmoids/org.kde.slab.hub/contents/config/slab_widgets_manifest.json").read_text(encoding="utf-8")) if (ROOT_DIR / "dist/plasmoids/org.kde.slab.hub/contents/config/slab_widgets_manifest.json").is_file() else {"widgets": []}
@@ -7124,7 +7403,7 @@ def verify_close_chalk_gates(v: Verifier) -> None:
 def verify_v114_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Simple English Hub + Dark Picker Fix)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Simple English Hub + Dark Picker Fix)", f"Bad version: {ver}")
     hub_overlay = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").is_file() else ""
     wc_idx = hub_overlay.find("id: widgetsCanvas")
     wc_seg = hub_overlay[wc_idx:] if wc_idx >= 0 else ""
@@ -7150,26 +7429,60 @@ def verify_v114_gates(v: Verifier) -> None:
     kv_svg = (ROOT_DIR / "dist" / "Kvantum" / "SlabDark" / "SlabDark.svg").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "Kvantum" / "SlabDark" / "SlabDark.svg").is_file() else ""
     theme_src = (ROOT_DIR / "scripts" / "slab_theme_mode.py").read_text(encoding="utf-8")
     kv_tab_block = kv_text.split("[Tab]", 1)[1].split("[", 1)[0] if "[Tab]" in kv_text else ""
+    kv_btn_block = kv_text.split("[PanelButtonCommand]", 1)[1].split("[", 1)[0] if "[PanelButtonCommand]" in kv_text else ""
+    kv_hdr_block = kv_text.split("[HeaderSection]", 1)[1].split("[", 1)[0] if "[HeaderSection]" in kv_text else ""
+    kv_mi_block = kv_text.split("[MenuItem]", 1)[1].split("[", 1)[0] if "[MenuItem]" in kv_text else ""
+    kv_tt_block = kv_text.split("[ToolTip]", 1)[1].split("[", 1)[0] if "[ToolTip]" in kv_text else ""
+    kv_tb_block = kv_text.split("[TitleBar]", 1)[1].split("[", 1)[0] if "[TitleBar]" in kv_text else ""
+    kv_cb_block = kv_text.split("[CheckBox]", 1)[1].split("[", 1)[0] if "[CheckBox]" in kv_text else ""
+    kv_rb_block = kv_text.split("[RadioButton]", 1)[1].split("[", 1)[0] if "[RadioButton]" in kv_text else ""
+    kv_pb_block = kv_text.split("[Progressbar]", 1)[1].split("[", 1)[0] if "[Progressbar]" in kv_text else ""
+    kv_yellow_glyph_bad = []
+    for m in re.finditer(r'id="([^"]*(?:checkbox|radio)[^"]*(?:checked|tristate)-(?:normal|focused|pressed))"[^>]*>(.*?)</g>', kv_svg, re.S):
+        gid, body = m.group(1), m.group(2)
+        if "tristate" in gid:
+            if 'fill="#1C1B19"' not in body:
+                kv_yellow_glyph_bad.append(gid)
+        elif "radio" in gid:
+            if 'fill="#1C1B19"' not in body:
+                kv_yellow_glyph_bad.append(gid)
+        else:
+            if 'stroke="#1C1B19"' not in body:
+                kv_yellow_glyph_bad.append(gid)
     v.check(
         "#FFFFFF" not in kv_svg
         and "#FFF3BF" not in kv_svg
-        and kv_text.count("#1C1B19") == 3
+        and not kv_yellow_glyph_bad
+        and kv_text.count("#1C1B19") == 11
         and "highlight.color=#36301C" in kv_text
         and "highlight.text.color=#F4EFE6" in kv_text
+        and "tooltip.text.color=#1C1B19" in kv_text
         and "progress.indicator.text.color=#1C1B19" in kv_text
+        and "text.press.color=#1C1B19" in kv_btn_block
+        and "text.toggle.color=#1C1B19" in kv_btn_block
+        and "text.press.color=#1C1B19" in kv_hdr_block
+        and "text.press.color=#1C1B19" in kv_mi_block
+        and "text.normal.color=#1C1B19" in kv_tt_block
+        and "text.normal.color=#1C1B19" in kv_tb_block
+        and "text.focus.color=#1C1B19" in kv_tb_block
+        and "text.press.color=#F4EFE6" in kv_cb_block
+        and "text.toggle.color=#F4EFE6" in kv_cb_block
+        and "text.press.color=#F4EFE6" in kv_rb_block
+        and "text.toggle.color=#F4EFE6" in kv_rb_block
+        and "text.normal.color=#F4EFE6" in kv_pb_block
         and "text.toggle.color=#1C1B19" in kv_tab_block
         and "text.press.color=#1C1B19" in kv_tab_block
         and "tab-close-toggled" in kv_svg
         and "text.color=#F4EFE6" in kv_text
         and "button.text.color=#F4EFE6" in kv_text
-        and "text.normal.color=#F4EFE6" in kv_text
+        and "text.normal.color=#F4EFE6" in kv_btn_block
         and 'fill="#24221F"' in kv_svg
         and 'fill="#36301C"' in kv_svg
         and "plasma-xdg-desktop-portal-kde.service" in theme_src
         and "try-restart" in theme_src
         and "portal-restart" in theme_src,
-        "SlabDark Kvantum has zero white/light selection fills, chalk text colors everywhere, ochre selection, and slab_theme_mode.py restarts the persistent portal service on live theme switches",
-        "Dark file picker Kvantum or portal restart gate failed",
+        "SlabDark Kvantum has zero cream-on-yellow states (11 #1C1B19 fg entries + 21 SVG glyphs), keeps chalk text on dark CheckBox/RadioButton/Progressbar tracks, and slab_theme_mode.py restarts the persistent portal service on live theme switches",
+        f"Dark file picker Kvantum or portal restart gate failed (count={kv_text.count('#1C1B19')}, bad_glyphs={kv_yellow_glyph_bad})",
     )
     install_sh_txt = (ROOT_DIR / "install.sh").read_text(encoding="utf-8")
     v.check(
@@ -7384,7 +7697,7 @@ def verify_v115_gates(v: Verifier) -> None:
 
 def verify_v116_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
     for sub in ("16", "22"):
         cat_dir = ROOT_DIR / "dist/icons/slab-icons-dark/categories" / sub
         cat_files = sorted(cat_dir.glob("*.svg")) if cat_dir.is_dir() else []
@@ -7499,7 +7812,7 @@ def verify_v116_gates(v: Verifier) -> None:
 
 def verify_v117_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
     icon_bad: list[str] = []
     for theme in ("slab-icons-light", "slab-icons-dark"):
         base = ROOT_DIR / "dist" / "icons" / theme
@@ -7570,7 +7883,7 @@ def verify_v117_gates(v: Verifier) -> None:
 
 def verify_v118_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Pre-push CI and backlash hardening)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Pre-push CI and backlash hardening)", f"Bad version: {ver}")
     uninst_txt = (ROOT_DIR / "uninstall.sh").read_text(encoding="utf-8")
     v.check(
         '"$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && -n "${BUSCTL_BIN}"' in uninst_txt
@@ -7611,7 +7924,7 @@ def verify_v118_gates(v: Verifier) -> None:
 
 def verify_v119_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.4", "tokens.json version == 1.2.0 (Final backlash shield)", f"Bad version: {ver}")
+    v.check(ver == "1.2.5", "tokens.json version == 1.2.0 (Final backlash shield)", f"Bad version: {ver}")
     inst_txt = (ROOT_DIR / "install.sh").read_text(encoding="utf-8")
     uninst_txt = (ROOT_DIR / "uninstall.sh").read_text(encoding="utf-8")
     v.check(

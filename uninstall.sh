@@ -6,7 +6,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
   exit 1
 fi
 
-VERSION="1.2.4"
+VERSION="1.2.5"
 SLUG="slab-light"
 SCHEME="SlabLight"
 PROFILE_NAME="Slab Light.profile"
@@ -367,19 +367,65 @@ remove_target "${CONFIG_DIR}/alacritty/themes/${DARK_SLUG}.toml"
 for gtk_ver in gtk-3.0 gtk-4.0; do
   gtk_dir="${CONFIG_DIR}/${gtk_ver}"
   remove_target "${gtk_dir}/${SLUG}-override.css"
+  remove_target "${gtk_dir}/${DARK_SLUG}-override.css"
   gtk_css="${gtk_dir}/gtk.css"
   if [[ -f "$gtk_css" ]]; then
     if [[ "$DRY_RUN" -eq 1 ]]; then
-      echo "[dry-run] strip SLAB LIGHT OVERRIDE block from $gtk_css"
+      echo "[dry-run] strip SLAB OVERRIDE block and legacy raw Slab CSS from $gtk_css"
     else
       python3 -c '
 from pathlib import Path
 import re, sys
 p = Path(sys.argv[1])
-txt = p.read_text(encoding="utf-8")
-cleaned = re.sub(r"/\* BEGIN SLAB LIGHT OVERRIDE \*/.*?/\* END SLAB LIGHT OVERRIDE \*/\n?", "", txt, flags=re.S)
-if cleaned.strip():
-    p.write_text(cleaned, encoding="utf-8", newline="\n")
+txt = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", p.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n"))
+cleaned = re.sub(
+    r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/.*?/\* END SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/[ \t]*\r?\n?",
+    "",
+    txt,
+    flags=re.S,
+)
+if (
+    "@define-color headerbar_bg_color #FFE066;" in cleaned
+    and ".sidebar, placessidebar {" in cleaned
+    and "entry:focus, searchentry:focus {" in cleaned
+):
+    start = cleaned.find("@define-color window_bg_color ")
+    if start >= 0:
+        end_m = re.search(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", cleaned[start:], flags=re.S)
+        if end_m is not None:
+            cleaned = cleaned[:start] + cleaned[start + end_m.end() :]
+colors_re = re.compile(
+    r"""^[ \t]*@import\s+(?:url\(\s*(['\''"]?)colors\.css\1\s*\)|(['\''"])colors\.css\2)\s*;[ \t]*$""",
+    re.M,
+)
+colors_line = ""
+cm = colors_re.search(cleaned)
+if cm is not None:
+    colors_line = cm.group(0).strip()
+    cleaned = colors_re.sub("", cleaned)
+user_imports = []
+body_lines = []
+in_header = True
+for line in cleaned.splitlines():
+    st = line.strip()
+    if in_header and not st:
+        continue
+    if in_header and st.startswith("@import "):
+        user_imports.append(st)
+        continue
+    in_header = False
+    body_lines.append(line)
+while body_lines and not body_lines[-1].strip():
+    body_lines.pop()
+parts = []
+if colors_line:
+    parts.append(colors_line)
+parts.extend(user_imports)
+out = "\n".join(parts)
+if body_lines:
+    out = (out + "\n\n" if out else "") + "\n".join(body_lines)
+if out.strip():
+    p.write_text(out + "\n", encoding="utf-8", newline="\n")
 else:
     p.unlink()
 ' "$gtk_css"

@@ -3,6 +3,23 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+WITH_GTK_CSS=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --with-gtk-css)
+      WITH_GTK_CSS=1
+      shift
+      ;;
+    -h|--help)
+      echo "Usage: $(basename "$0") [--with-gtk-css]"
+      exit 0
+      ;;
+    *)
+      echo "ERROR: Unknown option: $1" >&2
+      exit 2
+      ;;
+  esac
+done
 QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
 
 if [[ -z "${QDBUS_BIN}" ]]; then
@@ -30,7 +47,34 @@ if [[ -f "${HOME}/.config/plasmanotifyrc" && ! -f "${BACKUP_DIR}/plasmanotifyrc"
 fi
 for gver in gtk-3.0 gtk-4.0; do
   if [[ -f "${HOME}/.config/${gver}/gtk.css" && ! -f "${BACKUP_DIR}/${gver}-gtk.css" ]]; then
-    cp "${HOME}/.config/${gver}/gtk.css" "${BACKUP_DIR}/${gver}-gtk.css"
+    python3 - "${HOME}/.config/${gver}/gtk.css" "${BACKUP_DIR}/${gver}-gtk.css" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+src = Path(sys.argv[1])
+dst = Path(sys.argv[2])
+txt = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", src.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n"))
+cleaned = re.sub(
+    r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/.*?/\* END SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/[ \t]*\r?\n?",
+    "",
+    txt,
+    flags=re.S,
+)
+cleaned = re.sub(r"""^[ \t]*@import\s+url\(\s*(['"]?)slab-(?:light|dark)-override\.css\1\s*\)\s*;[ \t]*\r?\n?""", "", cleaned, flags=re.M)
+if (
+    "@define-color headerbar_bg_color #FFE066;" in cleaned
+    and ".sidebar, placessidebar {" in cleaned
+    and "entry:focus, searchentry:focus {" in cleaned
+):
+    start = cleaned.find("@define-color window_bg_color ")
+    if start >= 0:
+        end_m = re.search(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", cleaned[start:], flags=re.S)
+        if end_m is not None:
+            cleaned = cleaned[:start] + cleaned[start + end_m.end() :]
+if cleaned.strip():
+    dst.write_text(cleaned.strip() + "\n", encoding="utf-8", newline="\n")
+PY
   fi
 done
 if [[ ! -f "${BACKUP_DIR}/fonts.conf" && ! -f "${BACKUP_DIR}/fonts.conf.absent" ]]; then
@@ -159,9 +203,6 @@ cp -R "${ROOT_DIR}/dist/kwin/scripts/slab-krunner-pos" "${HOME}/.local/share/kwi
 rm -rf "${HOME}/.local/share/kwin/scripts/slab-window-gaps"
 cp -R "${ROOT_DIR}/dist/kwin/scripts/slab-window-gaps" "${HOME}/.local/share/kwin/scripts/slab-window-gaps"
 
-cp "${ROOT_DIR}/dist/gtk/gtk-3.0/gtk.css" "${HOME}/.config/gtk-3.0/gtk.css"
-cp "${ROOT_DIR}/dist/gtk/gtk-4.0/gtk.css" "${HOME}/.config/gtk-4.0/gtk.css"
-
 rm -rf "${HOME}/.config/Kvantum/SlabLight"
 cp -R "${ROOT_DIR}/dist/Kvantum/SlabLight" "${HOME}/.config/Kvantum/SlabLight"
 if [[ -d "${ROOT_DIR}/dist/Kvantum/SlabDark" ]]; then
@@ -217,15 +258,107 @@ if [[ -f "${ROOT_DIR}/scripts/slab_theme_mode.py" ]]; then
   cp "${ROOT_DIR}/scripts/slab_theme_mode.py" "${HOME}/.local/share/slab-light/scripts/slab_theme_mode.py"
   chmod 0755 "${HOME}/.local/share/slab-light/scripts/slab_theme_mode.py"
 fi
-if [[ -f "${ROOT_DIR}/dist/gtk/gtk.css" ]]; then
-  cp "${ROOT_DIR}/dist/gtk/gtk.css" "${HOME}/.local/share/slab-light/gtk/slab-light-override.css" || true
-fi
 if [[ -f "${ROOT_DIR}/extras/gtk/slab-dark-override.css" ]]; then
   cp "${ROOT_DIR}/extras/gtk/slab-dark-override.css" "${HOME}/.local/share/slab-light/gtk/slab-dark-override.css"
 fi
 if [[ -f "${ROOT_DIR}/extras/gtk/slab-light-override.css" ]]; then
   cp "${ROOT_DIR}/extras/gtk/slab-light-override.css" "${HOME}/.local/share/slab-light/gtk/slab-light-override.css"
 fi
+ACTIVE_GTK_MODE="light"
+if [[ -f "${HOME}/.local/state/slab-light/theme_mode.json" && -f "${HOME}/.local/share/slab-light/scripts/slab_theme_mode.py" ]]; then
+  _cur_gtk_mode="$(python3 "${HOME}/.local/share/slab-light/scripts/slab_theme_mode.py" get 2>/dev/null || echo light)"
+  if [[ "${_cur_gtk_mode}" == *"dark"* ]]; then
+    ACTIVE_GTK_MODE="dark"
+  fi
+fi
+for gver in gtk-3.0 gtk-4.0; do
+  gdir="${HOME}/.config/${gver}"
+  gcss="${gdir}/gtk.css"
+  should_link_gtk=0
+  if [[ "$WITH_GTK_CSS" -eq 1 ]]; then
+    should_link_gtk=1
+  elif [[ -f "$gcss" ]] && grep -Eq '/\* BEGIN SLAB( (LIGHT|DARK))? OVERRIDE \*/|@define-color headerbar_bg_color #FFE066;' "$gcss"; then
+    should_link_gtk=1
+  fi
+  if [[ "$should_link_gtk" -eq 1 ]]; then
+    mkdir -p "$gdir"
+    if [[ -f "${ROOT_DIR}/extras/gtk/slab-light-override.css" ]]; then
+      cp "${ROOT_DIR}/extras/gtk/slab-light-override.css" "${gdir}/slab-light-override.css"
+    fi
+    if [[ -f "${ROOT_DIR}/extras/gtk/slab-dark-override.css" ]]; then
+      cp "${ROOT_DIR}/extras/gtk/slab-dark-override.css" "${gdir}/slab-dark-override.css"
+    fi
+    python3 - "$gcss" "$ACTIVE_GTK_MODE" "${gdir}/colors.css" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+css_path = Path(sys.argv[1])
+mode = sys.argv[2]
+colors_css = Path(sys.argv[3])
+slug = "slab-dark" if mode == "dark" else "slab-light"
+content = css_path.read_text(encoding="utf-8", errors="ignore") if css_path.is_file() else ""
+marker_re = re.compile(
+    r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/.*?/\* END SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/[ \t]*\r?\n?",
+    re.S,
+)
+colors_re = re.compile(
+    r"""^[ \t]*@import\s+(?:url\(\s*(['"]?)colors\.css\1\s*\)|(['"])colors\.css\2)\s*;[ \t]*$""",
+    re.M,
+)
+raw_end_re = re.compile(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", re.S)
+normalized = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", content.replace("\r\n", "\n"))
+cleaned = marker_re.sub("", normalized)
+if (
+    "@define-color headerbar_bg_color #FFE066;" in cleaned
+    and ".sidebar, placessidebar {" in cleaned
+    and "entry:focus, searchentry:focus {" in cleaned
+):
+    start = cleaned.find("@define-color window_bg_color ")
+    if start >= 0:
+        end_m = raw_end_re.search(cleaned, start)
+        if end_m is not None:
+            cleaned = cleaned[:start] + cleaned[end_m.end() :]
+colors_line = ""
+cm = colors_re.search(cleaned)
+if cm is not None:
+    colors_line = cm.group(0).strip()
+    cleaned = colors_re.sub("", cleaned)
+elif colors_css.is_file():
+    colors_line = "@import 'colors.css';"
+block = "\n".join(
+    [
+        "/* BEGIN SLAB OVERRIDE */",
+        f'@import url("{slug}-override.css");',
+        "/* END SLAB OVERRIDE */",
+    ]
+)
+user_imports = []
+body_lines = []
+in_header = True
+for line in cleaned.splitlines():
+    st = line.strip()
+    if in_header and not st:
+        continue
+    if in_header and st.startswith("@import "):
+        user_imports.append(st)
+        continue
+    in_header = False
+    body_lines.append(line)
+while body_lines and not body_lines[-1].strip():
+    body_lines.pop()
+parts = []
+if colors_line:
+    parts.append(colors_line)
+parts.append(block)
+parts.extend(user_imports)
+out = "\n".join(parts)
+if body_lines:
+    out += "\n\n" + "\n".join(body_lines)
+css_path.write_text(out + "\n", encoding="utf-8", newline="\n")
+PY
+  fi
+done
 
 kpackagetool6 -t Plasma/Applet -u "${ROOT_DIR}/dist/plasmoids/org.kde.slab.island" >/dev/null 2>&1 \
   || kpackagetool6 -t Plasma/Applet -i "${ROOT_DIR}/dist/plasmoids/org.kde.slab.island"

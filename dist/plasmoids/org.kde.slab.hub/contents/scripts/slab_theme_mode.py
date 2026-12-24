@@ -296,51 +296,167 @@ def _konsole_profile(target: str, dry_run: bool, switched: list[str]) -> None:
         switched.append("konsole:skipped")
 
 
-def _gtk_css(target: str, dry_run: bool, switched: list[str]) -> None:
-    raw = os.environ.get("XDG_CONFIG_HOME", "").strip()
-    config_home = Path(raw) if raw else Path.home() / ".config"
+import re
+
+_GTK_MARKER_RE = re.compile(
+    r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/.*?/\* END SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/[ \t]*\r?\n?",
+    re.S,
+)
+_GTK_COLORS_IMPORT_RE = re.compile(
+    r"""^[ \t]*@import\s+(?:url\(\s*(['"]?)colors\.css\1\s*\)|(['"])colors\.css\2)\s*;[ \t]*$""",
+    re.M,
+)
+_GTK_RAW_SLAB_START = "@define-color window_bg_color "
+_GTK_RAW_SLAB_END_RE = re.compile(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", re.S)
+
+
+def _gtk_is_raw_slab_css(content: str) -> bool:
+    return (
+        "@define-color headerbar_bg_color #FFE066;" in content
+        and ".sidebar, placessidebar {" in content
+        and "entry:focus, searchentry:focus {" in content
+    )
+
+
+def _gtk_has_slab_override(content: str) -> bool:
+    return bool(_GTK_MARKER_RE.search(content)) or _gtk_is_raw_slab_css(content)
+
+
+def _gtk_strip_raw_slab(content: str) -> str:
+    start = content.find(_GTK_RAW_SLAB_START)
+    if start < 0:
+        return content
+    end_match = _GTK_RAW_SLAB_END_RE.search(content, start)
+    if end_match is None:
+        return content
+    return content[:start] + content[end_match.end() :]
+
+
+def _gtk_upsert_override(content: str, target: str, *, include_colors_import: bool = False) -> str:
     slug = "slab-dark" if target == "dark" else "slab-light"
-    data_home = Path(os.environ.get("XDG_DATA_HOME", "").strip() or Path.home() / ".local" / "share")
-    touched = False
-    has_marker = False
-    for ver in ("gtk-3.0", "gtk-4.0"):
-        css_path = config_home / ver / "gtk.css"
-        if css_path.is_file():
-            try:
-                content = css_path.read_text(encoding="utf-8", errors="ignore")
-            except Exception:
-                content = ""
-            if "slab" in content.lower():
-                has_marker = True
-    if not has_marker:
-        switched.append("gtk:skipped")
-        return
-    source: Path | None = None
-    candidates = [data_home / "slab-light" / "gtk" / f"{slug}-override.css"]
+    normalized = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", content.replace("\r\n", "\n"))
+    cleaned = _GTK_MARKER_RE.sub("", normalized)
+    if _gtk_is_raw_slab_css(cleaned):
+        cleaned = _gtk_strip_raw_slab(cleaned)
+    colors_line = ""
+    colors_match = _GTK_COLORS_IMPORT_RE.search(cleaned)
+    if colors_match is not None:
+        colors_line = colors_match.group(0).strip()
+        cleaned = _GTK_COLORS_IMPORT_RE.sub("", cleaned)
+    elif include_colors_import:
+        colors_line = "@import 'colors.css';"
+    block = "\n".join(
+        [
+            "/* BEGIN SLAB OVERRIDE */",
+            f'@import url("{slug}-override.css");',
+            "/* END SLAB OVERRIDE */",
+        ]
+    )
+    user_imports: list[str] = []
+    body_lines: list[str] = []
+    in_header = True
+    for line in cleaned.splitlines():
+        stripped = line.strip()
+        if in_header and not stripped:
+            continue
+        if in_header and stripped.startswith("@import "):
+            user_imports.append(stripped)
+            continue
+        in_header = False
+        body_lines.append(line)
+    while body_lines and not body_lines[-1].strip():
+        body_lines.pop()
+    parts: list[str] = []
+    if colors_line:
+        parts.append(colors_line)
+    parts.append(block)
+    if user_imports:
+        parts.extend(user_imports)
+    out = "\n".join(parts)
+    if body_lines:
+        out += "\n\n" + "\n".join(body_lines)
+    return out + "\n"
+
+
+def _gtk_find_override_source(mode: str, ver: str, config_home: Path, data_home: Path) -> Path | None:
+    slug = "slab-dark" if mode == "dark" else "slab-light"
+    candidates = [
+        data_home / "slab-light" / "gtk" / f"{slug}-override.css",
+    ]
     script_path = Path(__file__).resolve()
     for parent in script_path.parents:
         candidates.append(parent / "extras" / "gtk" / f"{slug}-override.css")
-        candidates.append(parent / "dist" / "gtk" / ("gtk.css" if target == "light" else "gtk-dark.css"))
+        candidates.append(parent / "dist" / "gtk" / (f"{ver}/gtk.css" if mode == "light" else "gtk-dark.css"))
+    candidates.append(config_home / ver / f"{slug}-override.css")
     for cand in candidates:
         if cand.is_file():
-            source = cand
-            break
-    if source is None:
-        switched.append("gtk:skipped")
-        return
+            return cand
+    return None
+
+
+def _gtk_css(target: str, dry_run: bool, switched: list[str]) -> None:
+    raw = os.environ.get("XDG_CONFIG_HOME", "").strip()
+    config_home = Path(raw) if raw else Path.home() / ".config"
+    data_home = Path(os.environ.get("XDG_DATA_HOME", "").strip() or Path.home() / ".local" / "share")
+    touched = False
+    for ver in ("gtk-3.0", "gtk-4.0"):
+        gtk_dir = config_home / ver
+        css_path = gtk_dir / "gtk.css"
+        if not css_path.is_file():
+            continue
+        try:
+            content = css_path.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        if not _gtk_has_slab_override(content):
+            continue
+        sources = {m: _gtk_find_override_source(m, ver, config_home, data_home) for m in ("light", "dark")}
+        if sources[target] is None:
+            continue
+        if dry_run:
+            touched = True
+            continue
+        try:
+            for m, src in sources.items():
+                if src is None:
+                    continue
+                slug_m = "slab-dark" if m == "dark" else "slab-light"
+                dst = gtk_dir / f"{slug_m}-override.css"
+                if src.resolve() != dst.resolve():
+                    payload = src.read_text(encoding="utf-8")
+                    if not payload.endswith("\n"):
+                        payload += "\n"
+                    if not dst.is_file() or dst.read_text(encoding="utf-8", errors="ignore") != payload:
+                        fd, tmp_name = tempfile.mkstemp(prefix=".slab-gtk-ovr.", suffix=".tmp", dir=str(gtk_dir))
+                        try:
+                            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+                                handle.write(payload)
+                            os.replace(tmp_name, dst)
+                        except Exception:
+                            try:
+                                os.unlink(tmp_name)
+                            except OSError:
+                                pass
+                            raise
+            updated = _gtk_upsert_override(content, target, include_colors_import=(gtk_dir / "colors.css").is_file())
+            fd, tmp_name = tempfile.mkstemp(prefix=".gtk.", suffix=".tmp", dir=str(gtk_dir))
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+                    handle.write(updated)
+                os.replace(tmp_name, css_path)
+            except Exception:
+                try:
+                    os.unlink(tmp_name)
+                except OSError:
+                    pass
+                raise
+            touched = True
+        except Exception:
+            continue
     if dry_run:
-        switched.append("gtk:planned")
-        return
-    try:
-        payload = source.read_text(encoding="utf-8")
-        for ver in ("gtk-3.0", "gtk-4.0"):
-            css_path = config_home / ver / "gtk.css"
-            if css_path.is_file() and "slab" in css_path.read_text(encoding="utf-8", errors="ignore").lower():
-                css_path.write_text(payload, encoding="utf-8", newline="\n")
-                touched = True
+        switched.append("gtk:planned" if touched else "gtk:skipped")
+    else:
         switched.append("gtk:ok" if touched else "gtk:skipped")
-    except Exception:
-        switched.append("gtk:skipped")
 
 
 def _gtk_settings_ini(target: str, dry_run: bool, switched: list[str]) -> None:

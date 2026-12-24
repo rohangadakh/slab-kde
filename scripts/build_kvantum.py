@@ -258,7 +258,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         f"window.text.color={c['ink']}",
         f"button.text.color={c['ink']}",
         f"disabled.text.color={c['ink_disabled']}",
-        f"tooltip.text.color={c['ink']}",
+        f"tooltip.text.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         f"highlight.text.color={c['ink']}",
         f"link.color={c['accent_link_text']}",
         f"link.visited.color={c['accent_visited']}",
@@ -295,8 +295,8 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "indicator.size=10",
         f"text.normal.color={c['ink']}",
         f"text.focus.color={c['ink']}",
-        f"text.press.color={c['ink']}",
-        f"text.toggle.color={c['ink']}",
+        f"text.press.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
+        f"text.toggle.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         "text.shadow=0",
         "text.margin=1",
         "text.iconspacing=6",
@@ -379,6 +379,8 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "interior.element=radio",
         "indicator.element=radio",
         "indicator.size=18",
+        f"text.press.color={c['ink']}",
+        f"text.toggle.color={c['ink']}",
         "text.margin=4",
         "",
         "[CheckBox]",
@@ -388,6 +390,8 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "interior.element=checkbox",
         "indicator.element=checkbox",
         "indicator.size=18",
+        f"text.press.color={c['ink']}",
+        f"text.toggle.color={c['ink']}",
         "text.margin=4",
         "",
         "[GenericFrame]",
@@ -480,7 +484,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         f"frame.right={b_sm}",
         f"text.normal.color={c['ink']}",
         f"text.focus.color={c['ink']}",
-        f"text.press.color={c['ink']}",
+        f"text.press.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         "text.bold=true",
         "",
         "[SizeGrip]",
@@ -622,7 +626,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "indicator.size=12",
         f"text.normal.color={c['ink']}",
         f"text.focus.color={c['ink']}",
-        f"text.press.color={c['ink']}",
+        f"text.press.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         f"text.normal.inactive.color={c['ink_disabled']}",
         "text.margin.top=1",
         "text.margin.bottom=1",
@@ -672,8 +676,8 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "interior.element=titlebar",
         "indicator.size=12",
         "indicator.element=mdi",
-        f"text.normal.color={c['ink']}",
-        f"text.focus.color={c['ink']}",
+        f"text.normal.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
+        f"text.focus.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         "text.bold=true",
         "frame.expansion=0",
         "",
@@ -735,7 +739,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "text.margin=4",
         "interior.element=tooltip",
         "frame.element=tooltip",
-        f"text.normal.color={c['ink']}",
+        f"text.normal.color={'#1C1B19' if m['slug'].endswith('dark') else c['ink']}",
         "frame.expansion=0",
         "",
         "[StatusBar]",
@@ -1013,18 +1017,19 @@ def build_kvantum_svg(tokens: dict[str, Any]) -> bytes:
     _emit_kv_rounded(doc, "progress-pattern-normal", 555, 415, spec_r4, fill=c["accent_primary"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=r_micro)
     _emit_kv_rounded(doc, "progress-pattern-disabled", 610, 415, spec_r4, fill=c["surface_inactive"], border_col=c["ink_disabled"], borders=(b_sm, b_sm, b_sm, b_sm), radius=r_micro)
 
+    accent_ink = "#1C1B19" if is_dark_kv else ink
     for p_idx, pfx in enumerate(("checkbox", "menu-checkbox", "item-checkbox")):
         cy = 485 + p_idx * 26
         _draw_checkbox_variant(doc, f"{pfx}-normal", 10, cy, ink, c["surface"], ink, "none")
         _draw_checkbox_variant(doc, f"{pfx}-focused", 34, cy, ink, c["surface_hover"], ink, "none")
         _draw_checkbox_variant(doc, f"{pfx}-pressed", 58, cy, ink, c["surface_hover"], ink, "none")
         _draw_checkbox_variant(doc, f"{pfx}-disabled", 82, cy, "#B8AE9E", c["canvas_alt"], c["ink_disabled"], "none")
-        _draw_checkbox_variant(doc, f"{pfx}-checked-normal", 106, cy, ink, c["accent_secondary"], ink, "checked")
-        _draw_checkbox_variant(doc, f"{pfx}-checked-focused", 130, cy, ink, c["accent_secondary"], ink, "checked")
-        _draw_checkbox_variant(doc, f"{pfx}-checked-pressed", 154, cy, ink, c["accent_secondary"], ink, "checked")
+        _draw_checkbox_variant(doc, f"{pfx}-checked-normal", 106, cy, ink, c["accent_secondary"], accent_ink, "checked")
+        _draw_checkbox_variant(doc, f"{pfx}-checked-focused", 130, cy, ink, c["accent_secondary"], accent_ink, "checked")
+        _draw_checkbox_variant(doc, f"{pfx}-checked-pressed", 154, cy, ink, c["accent_secondary"], accent_ink, "checked")
         _draw_checkbox_variant(doc, f"{pfx}-checked-disabled", 178, cy, "#B8AE9E", c["canvas_alt"], c["ink_disabled"], "checked")
-        _draw_checkbox_variant(doc, f"{pfx}-tristate-normal", 202, cy, ink, c["accent_secondary"], ink, "tristate")
-        _draw_checkbox_variant(doc, f"{pfx}-tristate-focused", 226, cy, ink, c["accent_secondary"], ink, "tristate")
+        _draw_checkbox_variant(doc, f"{pfx}-tristate-normal", 202, cy, ink, c["accent_secondary"], accent_ink, "tristate")
+        _draw_checkbox_variant(doc, f"{pfx}-tristate-focused", 226, cy, ink, c["accent_secondary"], accent_ink, "tristate")
         _draw_checkbox_variant(doc, f"{pfx}-tristate-disabled", 250, cy, "#B8AE9E", c["canvas_alt"], c["ink_disabled"], "tristate")
 
     for r_idx, pfx in enumerate(("radio", "menu-radio")):
@@ -1033,9 +1038,9 @@ def build_kvantum_svg(tokens: dict[str, Any]) -> bytes:
         _draw_radio_variant(doc, f"{pfx}-focused", 314, ry, ink, c["surface_hover"], ink, False)
         _draw_radio_variant(doc, f"{pfx}-pressed", 338, ry, ink, c["surface_hover"], ink, False)
         _draw_radio_variant(doc, f"{pfx}-disabled", 362, ry, "#B8AE9E", c["canvas_alt"], c["ink_disabled"], False)
-        _draw_radio_variant(doc, f"{pfx}-checked-normal", 386, ry, ink, c["accent_secondary"], ink, True)
-        _draw_radio_variant(doc, f"{pfx}-checked-focused", 410, ry, ink, c["accent_secondary"], ink, True)
-        _draw_radio_variant(doc, f"{pfx}-checked-pressed", 434, ry, ink, c["accent_secondary"], ink, True)
+        _draw_radio_variant(doc, f"{pfx}-checked-normal", 386, ry, ink, c["accent_secondary"], accent_ink, True)
+        _draw_radio_variant(doc, f"{pfx}-checked-focused", 410, ry, ink, c["accent_secondary"], accent_ink, True)
+        _draw_radio_variant(doc, f"{pfx}-checked-pressed", 434, ry, ink, c["accent_secondary"], accent_ink, True)
         _draw_radio_variant(doc, f"{pfx}-checked-disabled", 458, ry, "#B8AE9E", c["canvas_alt"], c["ink_disabled"], True)
 
     arrow_prefixes = ("arrow", "b-arrow", "s-arrow", "flat-b-arrow", "flat-s-arrow")

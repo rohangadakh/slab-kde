@@ -1,4 +1,4 @@
-# Local Verification & Ship Readiness Checklist: Slab KDE (`v1.2.4`)
+# Local Verification & Ship Readiness Checklist: Slab KDE (`v1.2.5`)
 
 **Maintainer:** Rohan Gadakh (`rohangadakh`)
 **Policy:** Strictly local until manual KDE Plasma desktop testing passes cleanly.
@@ -9,7 +9,7 @@
 
 - **Verified:** KDE Plasma 6.8.1 · Wayland · Fedora 45 KDE.
 - **Requirements:** KDE Plasma 6.2+ (Qt 6.7+). Plasma 5 rejected cleanly upfront by `install.sh`.
-- **Cursors:** Default Breeze cursors (`Breeze_Light` for Light, `breeze_cursors` for Dark). Custom Slab cursors are parked out of v1.2.4.
+- **Cursors:** Default Breeze cursors (`Breeze_Light` for Light, `breeze_cursors` for Dark). Custom Slab cursors are parked out of v1.2.5.
 - **X11:** Core theme, Island, Control Center, and widgets work. Full-screen Slab Hub overlay requires Wayland layer-shell (`layer-shell-qt`).
 - **Cross-distro installer guidance:** Tested offline/sandboxed for Fedora (`dnf5`/`dnf`), Arch / CachyOS / EndeavourOS (`pacman`/`checkupdates`), openSUSE (`zypper`), and Debian / Kubuntu (`apt`/`pkcon`). User-space install works on immutable distros (Kinoite, Bazzite, SteamOS).
 

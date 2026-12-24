@@ -1,6 +1,6 @@
 [%General]
 author=Rohan Gadakh
-comment=Slab Dark Swiss Print Kvantum theme v1.2.4
+comment=Slab Dark Swiss Print Kvantum theme v1.2.5
 x11drag=menubar_and_primary_toolbar
 alt_mnemonic=true
 left_tabs=true
@@ -74,7 +74,7 @@ text.color=#F4EFE6
 window.text.color=#F4EFE6
 button.text.color=#F4EFE6
 disabled.text.color=#B3AA9C
-tooltip.text.color=#F4EFE6
+tooltip.text.color=#1C1B19
 highlight.text.color=#F4EFE6
 link.color=#8DB4FF
 link.visited.color=#CFA8F5
@@ -111,8 +111,8 @@ interior.element=button
 indicator.size=10
 text.normal.color=#F4EFE6
 text.focus.color=#F4EFE6
-text.press.color=#F4EFE6
-text.toggle.color=#F4EFE6
+text.press.color=#1C1B19
+text.toggle.color=#1C1B19
 text.shadow=0
 text.margin=1
 text.iconspacing=6
@@ -195,6 +195,8 @@ interior=true
 interior.element=radio
 indicator.element=radio
 indicator.size=18
+text.press.color=#F4EFE6
+text.toggle.color=#F4EFE6
 text.margin=4
 
 [CheckBox]
@@ -204,6 +206,8 @@ interior=true
 interior.element=checkbox
 indicator.element=checkbox
 indicator.size=18
+text.press.color=#F4EFE6
+text.toggle.color=#F4EFE6
 text.margin=4
 
 [GenericFrame]
@@ -296,7 +300,7 @@ frame.left=2
 frame.right=2
 text.normal.color=#F4EFE6
 text.focus.color=#F4EFE6
-text.press.color=#F4EFE6
+text.press.color=#1C1B19
 text.bold=true
 
 [SizeGrip]
@@ -438,7 +442,7 @@ indicator.element=menuitem
 indicator.size=12
 text.normal.color=#F4EFE6
 text.focus.color=#F4EFE6
-text.press.color=#F4EFE6
+text.press.color=#1C1B19
 text.normal.inactive.color=#B3AA9C
 text.margin.top=1
 text.margin.bottom=1
@@ -488,8 +492,8 @@ frame=false
 interior.element=titlebar
 indicator.size=12
 indicator.element=mdi
-text.normal.color=#F4EFE6
-text.focus.color=#F4EFE6
+text.normal.color=#1C1B19
+text.focus.color=#1C1B19
 text.bold=true
 frame.expansion=0
 
@@ -551,7 +555,7 @@ text.shadow=0
 text.margin=4
 interior.element=tooltip
 frame.element=tooltip
-text.normal.color=#F4EFE6
+text.normal.color=#1C1B19
 frame.expansion=0
 
 [StatusBar]

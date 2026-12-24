@@ -2299,19 +2299,19 @@
     <rect x="106" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="107" y="486" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 111 485 L 119 485 A 5 5 0 0 1 124 490 L 124 498 A 5 5 0 0 1 119 503 L 111 503 A 5 5 0 0 1 106 498 L 106 490 A 5 5 0 0 1 111 485 Z M 111 487 A 3 3 0 0 0 108 490 L 108 498 A 3 3 0 0 0 111 501 L 119 501 A 3 3 0 0 0 122 498 L 122 490 A 3 3 0 0 0 119 487 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 110,494 L 114,498 L 120,490" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 110,494 L 114,498 L 120,490" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="checkbox-checked-focused" inkscape:label="#checkbox-checked-focused">
     <rect x="130" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="131" y="486" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 135 485 L 143 485 A 5 5 0 0 1 148 490 L 148 498 A 5 5 0 0 1 143 503 L 135 503 A 5 5 0 0 1 130 498 L 130 490 A 5 5 0 0 1 135 485 Z M 135 487 A 3 3 0 0 0 132 490 L 132 498 A 3 3 0 0 0 135 501 L 143 501 A 3 3 0 0 0 146 498 L 146 490 A 3 3 0 0 0 143 487 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 134,494 L 138,498 L 144,490" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 134,494 L 138,498 L 144,490" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="checkbox-checked-pressed" inkscape:label="#checkbox-checked-pressed">
     <rect x="154" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="155" y="486" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 159 485 L 167 485 A 5 5 0 0 1 172 490 L 172 498 A 5 5 0 0 1 167 503 L 159 503 A 5 5 0 0 1 154 498 L 154 490 A 5 5 0 0 1 159 485 Z M 159 487 A 3 3 0 0 0 156 490 L 156 498 A 3 3 0 0 0 159 501 L 167 501 A 3 3 0 0 0 170 498 L 170 490 A 3 3 0 0 0 167 487 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 158,494 L 162,498 L 168,490" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 158,494 L 162,498 L 168,490" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="checkbox-checked-disabled" inkscape:label="#checkbox-checked-disabled">
     <rect x="178" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2323,13 +2323,13 @@
     <rect x="202" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="203" y="486" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 207 485 L 215 485 A 5 5 0 0 1 220 490 L 220 498 A 5 5 0 0 1 215 503 L 207 503 A 5 5 0 0 1 202 498 L 202 490 A 5 5 0 0 1 207 485 Z M 207 487 A 3 3 0 0 0 204 490 L 204 498 A 3 3 0 0 0 207 501 L 215 501 A 3 3 0 0 0 218 498 L 218 490 A 3 3 0 0 0 215 487 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <rect x="207" y="493" width="8" height="2" rx="1" ry="1" fill="#F4EFE6"/>
+    <rect x="207" y="493" width="8" height="2" rx="1" ry="1" fill="#1C1B19"/>
   </g>
   <g id="checkbox-tristate-focused" inkscape:label="#checkbox-tristate-focused">
     <rect x="226" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="227" y="486" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 231 485 L 239 485 A 5 5 0 0 1 244 490 L 244 498 A 5 5 0 0 1 239 503 L 231 503 A 5 5 0 0 1 226 498 L 226 490 A 5 5 0 0 1 231 485 Z M 231 487 A 3 3 0 0 0 228 490 L 228 498 A 3 3 0 0 0 231 501 L 239 501 A 3 3 0 0 0 242 498 L 242 490 A 3 3 0 0 0 239 487 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <rect x="231" y="493" width="8" height="2" rx="1" ry="1" fill="#F4EFE6"/>
+    <rect x="231" y="493" width="8" height="2" rx="1" ry="1" fill="#1C1B19"/>
   </g>
   <g id="checkbox-tristate-disabled" inkscape:label="#checkbox-tristate-disabled">
     <rect x="250" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2361,19 +2361,19 @@
     <rect x="106" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="107" y="512" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 111 511 L 119 511 A 5 5 0 0 1 124 516 L 124 524 A 5 5 0 0 1 119 529 L 111 529 A 5 5 0 0 1 106 524 L 106 516 A 5 5 0 0 1 111 511 Z M 111 513 A 3 3 0 0 0 108 516 L 108 524 A 3 3 0 0 0 111 527 L 119 527 A 3 3 0 0 0 122 524 L 122 516 A 3 3 0 0 0 119 513 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 110,520 L 114,524 L 120,516" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 110,520 L 114,524 L 120,516" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="menu-checkbox-checked-focused" inkscape:label="#menu-checkbox-checked-focused">
     <rect x="130" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="131" y="512" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 135 511 L 143 511 A 5 5 0 0 1 148 516 L 148 524 A 5 5 0 0 1 143 529 L 135 529 A 5 5 0 0 1 130 524 L 130 516 A 5 5 0 0 1 135 511 Z M 135 513 A 3 3 0 0 0 132 516 L 132 524 A 3 3 0 0 0 135 527 L 143 527 A 3 3 0 0 0 146 524 L 146 516 A 3 3 0 0 0 143 513 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 134,520 L 138,524 L 144,516" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 134,520 L 138,524 L 144,516" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="menu-checkbox-checked-pressed" inkscape:label="#menu-checkbox-checked-pressed">
     <rect x="154" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="155" y="512" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 159 511 L 167 511 A 5 5 0 0 1 172 516 L 172 524 A 5 5 0 0 1 167 529 L 159 529 A 5 5 0 0 1 154 524 L 154 516 A 5 5 0 0 1 159 511 Z M 159 513 A 3 3 0 0 0 156 516 L 156 524 A 3 3 0 0 0 159 527 L 167 527 A 3 3 0 0 0 170 524 L 170 516 A 3 3 0 0 0 167 513 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 158,520 L 162,524 L 168,516" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 158,520 L 162,524 L 168,516" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="menu-checkbox-checked-disabled" inkscape:label="#menu-checkbox-checked-disabled">
     <rect x="178" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2385,13 +2385,13 @@
     <rect x="202" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="203" y="512" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 207 511 L 215 511 A 5 5 0 0 1 220 516 L 220 524 A 5 5 0 0 1 215 529 L 207 529 A 5 5 0 0 1 202 524 L 202 516 A 5 5 0 0 1 207 511 Z M 207 513 A 3 3 0 0 0 204 516 L 204 524 A 3 3 0 0 0 207 527 L 215 527 A 3 3 0 0 0 218 524 L 218 516 A 3 3 0 0 0 215 513 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <rect x="207" y="519" width="8" height="2" rx="1" ry="1" fill="#F4EFE6"/>
+    <rect x="207" y="519" width="8" height="2" rx="1" ry="1" fill="#1C1B19"/>
   </g>
   <g id="menu-checkbox-tristate-focused" inkscape:label="#menu-checkbox-tristate-focused">
     <rect x="226" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="227" y="512" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 231 511 L 239 511 A 5 5 0 0 1 244 516 L 244 524 A 5 5 0 0 1 239 529 L 231 529 A 5 5 0 0 1 226 524 L 226 516 A 5 5 0 0 1 231 511 Z M 231 513 A 3 3 0 0 0 228 516 L 228 524 A 3 3 0 0 0 231 527 L 239 527 A 3 3 0 0 0 242 524 L 242 516 A 3 3 0 0 0 239 513 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <rect x="231" y="519" width="8" height="2" rx="1" ry="1" fill="#F4EFE6"/>
+    <rect x="231" y="519" width="8" height="2" rx="1" ry="1" fill="#1C1B19"/>
   </g>
   <g id="menu-checkbox-tristate-disabled" inkscape:label="#menu-checkbox-tristate-disabled">
     <rect x="250" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2423,19 +2423,19 @@
     <rect x="106" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="107" y="538" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 111 537 L 119 537 A 5 5 0 0 1 124 542 L 124 550 A 5 5 0 0 1 119 555 L 111 555 A 5 5 0 0 1 106 550 L 106 542 A 5 5 0 0 1 111 537 Z M 111 539 A 3 3 0 0 0 108 542 L 108 550 A 3 3 0 0 0 111 553 L 119 553 A 3 3 0 0 0 122 550 L 122 542 A 3 3 0 0 0 119 539 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 110,546 L 114,550 L 120,542" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 110,546 L 114,550 L 120,542" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="item-checkbox-checked-focused" inkscape:label="#item-checkbox-checked-focused">
     <rect x="130" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="131" y="538" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 135 537 L 143 537 A 5 5 0 0 1 148 542 L 148 550 A 5 5 0 0 1 143 555 L 135 555 A 5 5 0 0 1 130 550 L 130 542 A 5 5 0 0 1 135 537 Z M 135 539 A 3 3 0 0 0 132 542 L 132 550 A 3 3 0 0 0 135 553 L 143 553 A 3 3 0 0 0 146 550 L 146 542 A 3 3 0 0 0 143 539 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 134,546 L 138,550 L 144,542" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 134,546 L 138,550 L 144,542" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="item-checkbox-checked-pressed" inkscape:label="#item-checkbox-checked-pressed">
     <rect x="154" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="155" y="538" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 159 537 L 167 537 A 5 5 0 0 1 172 542 L 172 550 A 5 5 0 0 1 167 555 L 159 555 A 5 5 0 0 1 154 550 L 154 542 A 5 5 0 0 1 159 537 Z M 159 539 A 3 3 0 0 0 156 542 L 156 550 A 3 3 0 0 0 159 553 L 167 553 A 3 3 0 0 0 170 550 L 170 542 A 3 3 0 0 0 167 539 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <path d="M 158,546 L 162,550 L 168,542" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 158,546 L 162,550 L 168,542" fill="none" stroke="#1C1B19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="item-checkbox-checked-disabled" inkscape:label="#item-checkbox-checked-disabled">
     <rect x="178" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2447,13 +2447,13 @@
     <rect x="202" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="203" y="538" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 207 537 L 215 537 A 5 5 0 0 1 220 542 L 220 550 A 5 5 0 0 1 215 555 L 207 555 A 5 5 0 0 1 202 550 L 202 542 A 5 5 0 0 1 207 537 Z M 207 539 A 3 3 0 0 0 204 542 L 204 550 A 3 3 0 0 0 207 553 L 215 553 A 3 3 0 0 0 218 550 L 218 542 A 3 3 0 0 0 215 539 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <rect x="207" y="545" width="8" height="2" rx="1" ry="1" fill="#F4EFE6"/>
+    <rect x="207" y="545" width="8" height="2" rx="1" ry="1" fill="#1C1B19"/>
   </g>
   <g id="item-checkbox-tristate-focused" inkscape:label="#item-checkbox-tristate-focused">
     <rect x="226" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <rect x="227" y="538" width="16" height="16" rx="4" ry="4" fill="#FFE066"/>
     <path d="M 231 537 L 239 537 A 5 5 0 0 1 244 542 L 244 550 A 5 5 0 0 1 239 555 L 231 555 A 5 5 0 0 1 226 550 L 226 542 A 5 5 0 0 1 231 537 Z M 231 539 A 3 3 0 0 0 228 542 L 228 550 A 3 3 0 0 0 231 553 L 239 553 A 3 3 0 0 0 242 550 L 242 542 A 3 3 0 0 0 239 539 Z" fill="#F4EFE6" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
-    <rect x="231" y="545" width="8" height="2" rx="1" ry="1" fill="#F4EFE6"/>
+    <rect x="231" y="545" width="8" height="2" rx="1" ry="1" fill="#1C1B19"/>
   </g>
   <g id="item-checkbox-tristate-disabled" inkscape:label="#item-checkbox-tristate-disabled">
     <rect x="250" y="537" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2480,17 +2480,17 @@
   <g id="radio-checked-normal" inkscape:label="#radio-checked-normal">
     <rect x="386" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 388 494 A 7 7 0 1 0 402 494 A 7 7 0 1 0 388 494 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="2"/>
-    <path d="M 392 494 A 3 3 0 1 0 398 494 A 3 3 0 1 0 392 494 Z" fill="#F4EFE6"/>
+    <path d="M 392 494 A 3 3 0 1 0 398 494 A 3 3 0 1 0 392 494 Z" fill="#1C1B19"/>
   </g>
   <g id="radio-checked-focused" inkscape:label="#radio-checked-focused">
     <rect x="410" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 412 494 A 7 7 0 1 0 426 494 A 7 7 0 1 0 412 494 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="2"/>
-    <path d="M 416 494 A 3 3 0 1 0 422 494 A 3 3 0 1 0 416 494 Z" fill="#F4EFE6"/>
+    <path d="M 416 494 A 3 3 0 1 0 422 494 A 3 3 0 1 0 416 494 Z" fill="#1C1B19"/>
   </g>
   <g id="radio-checked-pressed" inkscape:label="#radio-checked-pressed">
     <rect x="434" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 436 494 A 7 7 0 1 0 450 494 A 7 7 0 1 0 436 494 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="2"/>
-    <path d="M 440 494 A 3 3 0 1 0 446 494 A 3 3 0 1 0 440 494 Z" fill="#F4EFE6"/>
+    <path d="M 440 494 A 3 3 0 1 0 446 494 A 3 3 0 1 0 440 494 Z" fill="#1C1B19"/>
   </g>
   <g id="radio-checked-disabled" inkscape:label="#radio-checked-disabled">
     <rect x="458" y="485" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -2516,17 +2516,17 @@
   <g id="menu-radio-checked-normal" inkscape:label="#menu-radio-checked-normal">
     <rect x="386" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 388 520 A 7 7 0 1 0 402 520 A 7 7 0 1 0 388 520 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="2"/>
-    <path d="M 392 520 A 3 3 0 1 0 398 520 A 3 3 0 1 0 392 520 Z" fill="#F4EFE6"/>
+    <path d="M 392 520 A 3 3 0 1 0 398 520 A 3 3 0 1 0 392 520 Z" fill="#1C1B19"/>
   </g>
   <g id="menu-radio-checked-focused" inkscape:label="#menu-radio-checked-focused">
     <rect x="410" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 412 520 A 7 7 0 1 0 426 520 A 7 7 0 1 0 412 520 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="2"/>
-    <path d="M 416 520 A 3 3 0 1 0 422 520 A 3 3 0 1 0 416 520 Z" fill="#F4EFE6"/>
+    <path d="M 416 520 A 3 3 0 1 0 422 520 A 3 3 0 1 0 416 520 Z" fill="#1C1B19"/>
   </g>
   <g id="menu-radio-checked-pressed" inkscape:label="#menu-radio-checked-pressed">
     <rect x="434" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
     <path d="M 436 520 A 7 7 0 1 0 450 520 A 7 7 0 1 0 436 520 Z" fill="#FFE066" stroke="#F4EFE6" stroke-width="2"/>
-    <path d="M 440 520 A 3 3 0 1 0 446 520 A 3 3 0 1 0 440 520 Z" fill="#F4EFE6"/>
+    <path d="M 440 520 A 3 3 0 1 0 446 520 A 3 3 0 1 0 440 520 Z" fill="#1C1B19"/>
   </g>
   <g id="menu-radio-checked-disabled" inkscape:label="#menu-radio-checked-disabled">
     <rect x="458" y="511" width="18" height="18" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>

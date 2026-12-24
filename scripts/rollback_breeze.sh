@@ -109,9 +109,41 @@ if command -v fc-cache >/dev/null 2>&1; then
 fi
 
 for gver in gtk-3.0 gtk-4.0; do
+  rm -f "${HOME}/.config/${gver}/slab-light-override.css" "${HOME}/.config/${gver}/slab-dark-override.css"
   if [[ -f "${BACKUP_DIR}/${gver}-gtk.css" ]]; then
     mkdir -p "${HOME}/.config/${gver}"
     cp "${BACKUP_DIR}/${gver}-gtk.css" "${HOME}/.config/${gver}/gtk.css"
+    python3 - "${HOME}/.config/${gver}/gtk.css" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+if not p.is_file():
+    raise SystemExit(0)
+txt = re.sub(r"(\})([ \t]*@import\b)", r"\1\n\2", p.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n"))
+cleaned = re.sub(
+    r"/\* BEGIN SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/.*?/\* END SLAB(?: (?:LIGHT|DARK))? OVERRIDE \*/[ \t]*\r?\n?",
+    "",
+    txt,
+    flags=re.S,
+)
+cleaned = re.sub(r"""^[ \t]*@import\s+url\(\s*(['"]?)slab-(?:light|dark)-override\.css\1\s*\)\s*;[ \t]*\r?\n?""", "", cleaned, flags=re.M)
+if (
+    "@define-color headerbar_bg_color #FFE066;" in cleaned
+    and ".sidebar, placessidebar {" in cleaned
+    and "entry:focus, searchentry:focus {" in cleaned
+):
+    start = cleaned.find("@define-color window_bg_color ")
+    if start >= 0:
+        end_m = re.search(r"scrollbar slider:hover\s*\{[^}]*\}[ \t]*\r?\n?", cleaned[start:], flags=re.S)
+        if end_m is not None:
+            cleaned = cleaned[:start] + cleaned[start + end_m.end() :]
+if cleaned.strip():
+    p.write_text(cleaned.strip() + "\n", encoding="utf-8", newline="\n")
+else:
+    p.unlink()
+PY
   else
     rm -f "${HOME}/.config/${gver}/gtk.css"
   fi

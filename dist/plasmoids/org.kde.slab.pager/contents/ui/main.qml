@@ -194,7 +194,7 @@ PlasmoidItem {
         Row {
             x: 1
             anchors.verticalCenter: parent.verticalCenter
-            anchors.verticalCenterOffset: -1
+            anchors.verticalCenterOffset: 0
             spacing: 8
 
             Repeater {

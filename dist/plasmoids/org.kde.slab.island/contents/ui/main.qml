@@ -1159,7 +1159,7 @@ PlasmoidItem {
 
         Row {
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: -1
+            anchors.verticalCenterOffset: 0
             spacing: root.alertVisible ? 0 : 8
 
             Item {
@@ -1170,6 +1170,7 @@ PlasmoidItem {
 
                 SatChip {
                     x: 2
+                    y: 1
                     mode: root.leftSatMode
                     onHoveredChanged: root.leftSatHovered = hovered
                 }
@@ -1891,6 +1892,7 @@ PlasmoidItem {
                 mode: root.rightSatMode
                 visible: !root.alertVisible
                 anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: 1
                 onHoveredChanged: root.rightSatHovered = hovered
             }
         }
