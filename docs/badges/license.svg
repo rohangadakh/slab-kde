@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="254" height="28" viewBox="0 0 254 28" role="img" aria-label="License: GPL-3.0 / CC-BY-SA">
+<title>License: GPL-3.0 / CC-BY-SA</title>
+<style>.shadow{fill:#1C1B19}.frame{fill:#1C1B19}.label-bg{fill:#FBF7F0}.label-fg{fill:#1C1B19}.chip-bg{fill:#FF9E8A}.chip-fg{fill:#1C1B19}text{font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', sans-serif;font-size:11px;font-weight:700;text-anchor:middle}@media (prefers-color-scheme: dark){.shadow{fill:#090908}.frame{fill:#6E675C}.label-bg{fill:#24221F}.label-fg{fill:#F4EFE6}}</style>
+<rect class="shadow" x="2" y="2" width="252" height="26" rx="8" ry="8"/>
+<rect class="frame" x="0" y="0" width="252" height="26" rx="8" ry="8"/>
+<rect class="label-bg" x="2" y="2" width="80" height="22" rx="6" ry="6"/>
+<rect class="label-bg" x="76" y="2" width="6" height="22"/>
+<rect class="chip-bg" x="84" y="2" width="166" height="22" rx="6" ry="6"/>
+<rect class="chip-bg" x="84" y="2" width="6" height="22"/>
+<rect class="frame" x="82" y="2" width="2" height="22"/>
+<text class="label-fg" x="42" y="17">LICENSE</text>
+<text class="chip-fg" x="167" y="17">GPL-3.0 / CC-BY-SA</text>
+</svg>

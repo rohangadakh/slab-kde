@@ -10,6 +10,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "scripts"))
 
 from build_aurorae import build_all_aurorae
+from build_badges import build_all_badges
 from build_colors import build_all_colors
 from build_dashboard import build_all_dashboard
 from build_dark import build_all_dark
@@ -63,6 +64,7 @@ def main() -> None:
     written.extend(build_all_lookandfeel(tokens, ROOT_DIR))
     written.extend(build_all_extras(tokens, ROOT_DIR))
     written.extend(build_all_dark(tokens, ROOT_DIR))
+    written.extend(build_all_badges(tokens, ROOT_DIR))
 
     print(
         f"Slab Light + Slab Dark v{tokens['meta']['version']} built cleanly: "
