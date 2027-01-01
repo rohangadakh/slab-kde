@@ -11,7 +11,7 @@ DIST_DIR="${SCRIPT_DIR}/dist"
 EXTRAS_DIR="${SCRIPT_DIR}/extras"
 SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
 
-VERSION="1.2.8"
+VERSION="1.2.9"
 SLUG="slab-light"
 SCHEME="SlabLight"
 PROFILE_NAME="Slab Light.profile"

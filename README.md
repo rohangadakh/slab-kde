@@ -7,7 +7,7 @@
 **Neo-Brutalist KDE Plasma 6 suite in Warm Risograph Light and Warm Obsidian Dark.**
 
 [![GitHub stars](https://raw.githubusercontent.com/rohangadakh/slab-kde/badges/stars.svg)](https://github.com/rohangadakh/slab-kde/stargazers)
-[![Release v1.2.8](docs/badges/release.svg)](https://github.com/rohangadakh/slab-kde/releases)
+[![Release v1.2.9](docs/badges/release.svg)](https://github.com/rohangadakh/slab-kde/releases)
 [![KDE Plasma 6.2+ Wayland](docs/badges/plasma.svg)](#compatibility-matrix)
 <br />
 [![Themes: Light + Dark](docs/badges/themes.svg)](#full-light-and-dark-gallery)
@@ -73,7 +73,7 @@ cd slab-kde
 
 - Bare `./install.sh` installs both Light and Dark packages, copies bundled `Plus Jakarta Sans` and `JetBrains Mono` fonts, lets you pick Light or Dark interactively (defaults to Light non-interactively), applies Breeze cursors (`Breeze_Light` / `breeze_cursors`), configures the Slab top bar and floating dock, and auto-detects Kvantum when `kvantummanager` is present.
 - Saves an immutable pre-Slab baseline backup under `${XDG_STATE_HOME:-$HOME/.local/state}/slab-light/backups/baseline/` before modifying your session.
-- Alternatively, extract `slab-light-v1.2.8-complete.tar.gz` and run `./install.sh` from inside it (reopen apps or log out and back in if updated fonts do not appear immediately).
+- Alternatively, extract `slab-light-v1.2.9-complete.tar.gz` and run `./install.sh` from inside it (reopen apps or log out and back in if updated fonts do not appear immediately).
 
 ### Flags
 

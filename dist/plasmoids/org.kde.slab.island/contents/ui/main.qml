@@ -244,6 +244,23 @@ PlasmoidItem {
         }
     }
     Plasma5Support.DataSource {
+        id: tempUnitDs
+        engine: "executable"
+        connectedSources: []
+        onNewData: function(sourceName, data) {
+            var out = (data && data["stdout"]) ? String(data["stdout"]).trim() : ""
+            disconnectSource(sourceName)
+            if (out.length === 0) return
+            try {
+                var obj = JSON.parse(out)
+                var u = (obj && typeof obj.temp_unit === "string") ? obj.temp_unit.trim().toUpperCase() : "C"
+                root.tempUnit = (u === "F") ? "F" : "C"
+            } catch (e) {
+                root.tempUnit = "C"
+            }
+        }
+    }
+    Plasma5Support.DataSource {
         id: timerStateDs
         engine: "executable"
         connectedSources: []
@@ -293,6 +310,7 @@ PlasmoidItem {
     readonly property bool effectivePrivacy: privacyEnabled && (micActive || camActive)
     readonly property bool hasActiveTimer: timerEnabled && (timerRunning || timerSeconds > 0)
 
+    property string tempUnit: "C"
     readonly property int weatherTemp: weatherLoader.item ? weatherLoader.item.temp : 24
     readonly property bool weatherTempValid: weatherLoader.item ? Boolean(weatherLoader.item.tempValid) : false
     readonly property int weatherFeels: weatherLoader.item ? weatherLoader.item.feelsLike : 24
@@ -330,6 +348,21 @@ PlasmoidItem {
         } catch (e) {
             return false
         }
+    }
+    function formatTemp(cVal) {
+        if (cVal === null || cVal === undefined || isNaN(Number(cVal))) return "--°"
+        var num = Number(cVal)
+        var v = tempUnit === "F" ? Math.round(num * 9 / 5 + 32) : Math.round(num)
+        return v + "°"
+    }
+    function formatWind(kmhVal) {
+        if (!weatherTempValid && kmhVal === 0) return "--"
+        if (tempUnit === "F") return Math.round(Number(kmhVal) * 0.621371) + " mph"
+        return Math.round(Number(kmhVal)) + " km/h"
+    }
+    function refreshTempUnit() {
+        var code = "import os,json\np=os.path.join(os.environ.get('XDG_STATE_HOME',os.path.expanduser('~/.local/state')),'slab-light','hub_config.json')\nu='C'\ntry:\n with open(p,'r',encoding='utf-8') as f:\n  d=json.load(f)\n if isinstance(d,dict):\n  v=str(d.get('temp_unit','C')).strip().upper()\n  if v in ('C','F'):\n   u=v\nexcept Exception:\n pass\nprint(json.dumps({'temp_unit':u}))"
+        tempUnitDs.connectSource("python3 -c " + shellQuote(code))
     }
     function refreshClockFormat() {
         var code = "import os,json,sys; p=os.path.join(os.environ.get('XDG_STATE_HOME', os.path.expanduser('~/.local/state')), 'slab-light', 'clock_format.json'); print(json.dumps({'use24Hour': json.load(open(p)).get('use24Hour', True)}) if os.path.isfile(p) else '')"
@@ -688,6 +721,7 @@ except BaseException:
         rebuildCalendar(true)
         root.locale12Hour = root.detect12Hour(new Date())
         root.refreshClockFormat()
+        root.refreshTempUnit()
         root.clockFmtReady = true
         root.syncClockDisplay(new Date())
         syncMediaCache()
@@ -723,7 +757,10 @@ except BaseException:
         interval: 2000
         running: true
         repeat: true
-        onTriggered: root.refreshClockFormat()
+        onTriggered: {
+            root.refreshClockFormat()
+            root.refreshTempUnit()
+        }
     }
 
     onExpandedChanged: {
@@ -731,6 +768,7 @@ except BaseException:
             weatherDeferredTimer.restart()
             plannerDeferredTimer.restart()
             root.refreshClockFormat()
+            root.refreshTempUnit()
         } else {
             weatherDeferredTimer.stop()
             plannerDeferredTimer.stop()
@@ -1879,7 +1917,7 @@ except BaseException:
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: (root.weatherNeedsCity || !root.weatherTempValid) ? "--°" : (root.weatherTemp + "°")
+                                    text: (root.weatherNeedsCity || !root.weatherTempValid) ? "--°" : root.formatTemp(root.weatherTemp)
                                     color: root.inkColor
                                     font.family: root.monoFont
                                     font.pixelSize: 12
@@ -2835,7 +2873,7 @@ except BaseException:
                                     Layout.fillWidth: true
                                     spacing: 0
                                     Text {
-                                        text: (root.weatherNeedsCity || !root.weatherTempValid) ? "--°C" : (root.weatherTemp + "°C")
+                                        text: (root.weatherNeedsCity || !root.weatherTempValid) ? ("--°" + root.tempUnit) : (root.formatTemp(root.weatherTemp) + root.tempUnit)
                                         color: root.inkColor
                                         font.family: root.uiFont
                                         font.pixelSize: 26
@@ -3037,7 +3075,7 @@ except BaseException:
                                     Text {
                                         id: feelsTxt
                                         anchors.centerIn: parent
-                                        text: (root.weatherNeedsCity || !root.weatherTempValid) ? "FEELS --°" : ("FEELS " + root.weatherFeels + "°")
+                                        text: (root.weatherNeedsCity || !root.weatherTempValid) ? "FEELS --°" : ("FEELS " + root.formatTemp(root.weatherFeels))
                                         color: root.cInkOnAccent
                                         font.family: root.monoFont
                                         font.pixelSize: 10
@@ -3083,7 +3121,7 @@ except BaseException:
                                     Text {
                                         id: windTxt
                                         anchors.centerIn: parent
-                                        text: "WIND " + root.weatherWind + " km/h"
+                                        text: "WIND " + root.formatWind(root.weatherWind)
                                         color: root.inkColor
                                         font.family: root.monoFont
                                         font.pixelSize: 10
@@ -3153,7 +3191,7 @@ except BaseException:
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.top: hourIcon.bottom
                                     anchors.topMargin: root.cityEditing ? 1 : 3
-                                    text: String(modelData.temp) + "°"
+                                    text: root.formatTemp(modelData.temp)
                                     color: root.inkColor
                                     font.family: root.uiFont
                                     font.pixelSize: 12

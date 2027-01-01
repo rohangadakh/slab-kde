@@ -2,6 +2,11 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.9] - 2027-01-01
+
+- Synced Dynamic Island temperature (`C`/`F`) and wind (`km/h`/`mph`) units live from Slab Hub's `hub_config.json` on startup, the existing 2s poll timer, and popup expand using local metric conversion with zero extra weather fetches or cache invalidation.
+- Added a `scripts/verify_all.py` regression gate verifying Dynamic Island `tempUnit` syncing, safe `"C"` fallback, local conversion helpers, and removal of hardcoded weather unit suffixes.
+
 ## [1.2.8] - 2027-01-01
 
 - Fixed Global Menu hover dismissal on Wayland (GitHub Issue #12): set `shadowless_popup=false` with `menu_shadow_depth=0`, `tooltip_shadow_depth=0`, and `submenu_overlap=0` in both Kvantum themes.

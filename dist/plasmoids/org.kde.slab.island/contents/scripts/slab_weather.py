@@ -59,7 +59,7 @@ WMO_TABLE: dict[int, tuple[str, str, str]] = {
 
 
 def _http_json(url: str, timeout: float = 5.0) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": "SlabKDE-Weather/1.2.8"})
+    req = urllib.request.Request(url, headers={"User-Agent": "SlabKDE-Weather/1.2.9"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
