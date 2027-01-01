@@ -832,9 +832,9 @@ PlasmoidItem {
 
         function popupNeedsSync(win) {
             if (!win) return false
+            var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating
             if (win.removeBorderStrategy !== undefined && win.removeBorderStrategy !== 0) return true
-            if (win.floating !== undefined && !win.floating) return true
-            if (win.margin !== undefined && Number(win.margin) !== 8) return true
+            if (win.floating !== undefined && Boolean(win.floating) !== wantFloating) return true
             if (win.animated !== undefined && !win.animated) return true
             return false
         }
@@ -842,14 +842,12 @@ PlasmoidItem {
         function enforceRoundedPopup() {
             var w = deckBody.Window.window
             if (!w) return
+            var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating
             if (w.removeBorderStrategy !== undefined && w.removeBorderStrategy !== 0) {
                 w.removeBorderStrategy = 0
             }
-            if (w.floating !== undefined && !w.floating) {
-                w.floating = true
-            }
-            if (w.margin !== undefined && Number(w.margin) !== 8) {
-                w.margin = 8
+            if (w.floating !== undefined && Boolean(w.floating) !== wantFloating) {
+                w.floating = wantFloating
             }
             if (w.animated !== undefined && !w.animated) {
                 w.animated = true

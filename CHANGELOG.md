@@ -2,6 +2,18 @@
 
 All notable changes to **Slab** (`slab-kde`) by **Rohan Gadakh** (`rohangadakh`) are documented here.
 
+## [1.2.8] - 2027-01-01
+
+- Fixed Global Menu hover dismissal on Wayland (GitHub Issue #12): set `shadowless_popup=false` with `menu_shadow_depth=0`, `tooltip_shadow_depth=0`, and `submenu_overlap=0` in both Kvantum themes.
+- Fixed Global Menu hover pill vertical alignment: symmetric `4/4` translucent panel margins and 1:1 `44px` `widgets/menubaritem.svg` (`inset=(2,7)`) for a centered `30px` pill.
+- Fixed 1:1 Kvantum corner scaling for menu highlights (`44x32`, `r=5`, `inset=(3,1)`, crisp `2px` borders) and tabs (`48x44`, `r=6`, `inset=(4,2)`).
+- Redesigned Slab Dark tabs: removed leaked `#C9C0B3` inactive border; warm dark amber active tab (`#3D3418` fill, `2px` `#FFE066` border) and `#181715`/`#3E3A34` inactive tabs.
+- Enforced `org.kde.kwin.aurorae.v2` in `scripts/install_local_fedora.sh`, `install.sh`, and `scripts/slab_theme_mode.py` so KWin decorations cannot get stuck on Breeze.
+- Improved 12H/24H clock support and live sync (GitHub Issue #11): added `clockFormat` (`auto`/`24h`/`12h`) to Dynamic Island Configure UI, synced Slab Hub's `clock_24` with shared `clock_format.json`, added 2s live polling across Split-Flap Clock/Island/Hub, and added locale-based 12H/24H AM/PM support to `LockScreenUi.qml`.
+- Improved live Light/Dark theme switching (GitHub Issue #13): apply Kvantum before `plasma-apply-colorscheme`, emit `KGlobalSettings` `StyleChanged` (`int32:2`) during a `SIGINT`/`SIGTERM`-guarded `widgetStyle` bounce, and selectively switch running Slab Konsole sessions/windows over D-Bus.
+- Fixed Slab Deck and Dynamic Island popup anchoring offset by preserving `CompactApplet.qml`'s declarative `margin` binding and matching `TopEdge` `floating` behavior.
+- Added regression checks in `scripts/verify_all.py` for all fixes above.
+
 ## [1.2.7] - 2026-12-31
 
 - Removed the Deck shortcut button (`5cfdcb0`).

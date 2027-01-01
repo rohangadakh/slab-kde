@@ -26,6 +26,7 @@ def _xdg_dir(env_name: str, fallback: Path) -> Path:
 
 STATE_DIR = _xdg_dir("XDG_STATE_HOME", Path.home() / ".local" / "state") / "slab-light"
 CONFIG_FILE = STATE_DIR / "hub_config.json"
+CLOCK_FORMAT_FILE = STATE_DIR / "clock_format.json"
 LOCK_FILE = STATE_DIR / ".hub_config.lock"
 
 ALLOWED_ICONS = ("github", "youtube", "spark", "mail", "reddit", "globe", "code", "music")
@@ -185,18 +186,55 @@ def normalize_config(raw: Any) -> dict[str, Any]:
     return cfg
 
 
+def _read_shared_clock_24() -> bool | None:
+    if not CLOCK_FORMAT_FILE.is_file():
+        return None
+    try:
+        raw = json.loads(CLOCK_FORMAT_FILE.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and isinstance(raw.get("use24Hour"), bool):
+            return raw["use24Hour"]
+    except Exception:
+        return None
+    return None
+
+
+def _write_shared_clock_24(use24: bool) -> None:
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(STATE_DIR), prefix=".clock_format.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"use24Hour": bool(use24)}, fh)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, CLOCK_FORMAT_FILE)
+    except BaseException:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+        raise
+
+
 def load_config() -> dict[str, Any]:
     if not CONFIG_FILE.is_file():
-        return default_config()
-    try:
-        raw = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-        if not isinstance(raw, dict):
+        cfg = default_config()
+    else:
+        try:
+            raw = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                _backup_corrupt(CONFIG_FILE)
+                cfg = default_config()
+            else:
+                cfg = normalize_config(raw)
+        except Exception:
             _backup_corrupt(CONFIG_FILE)
-            return default_config()
-        return normalize_config(raw)
-    except Exception:
-        _backup_corrupt(CONFIG_FILE)
-        return default_config()
+            cfg = default_config()
+    shared_24 = _read_shared_clock_24()
+    if shared_24 is not None:
+        cfg["clock_24"] = shared_24
+    return cfg
 
 
 def _parse_bool(raw: str) -> bool | None:
@@ -270,6 +308,8 @@ def main(argv: list[str]) -> int:
                     print(json.dumps(_response(cfg, ok=False, error=f"invalid boolean for {key}"), separators=(",", ":")))
                     return 2
                 cfg[key] = bval
+                if key == "clock_24":
+                    _write_shared_clock_24(bval)
             elif key.startswith("modules."):
                 mk = key.split(".", 1)[1]
                 if mk not in MODULE_KEYS:

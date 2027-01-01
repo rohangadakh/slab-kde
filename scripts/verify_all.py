@@ -807,6 +807,344 @@ def verify_wcag_contrast(v: Verifier) -> list[tuple[str, str, str, float, float,
     return rows
 
 
+def verify_polish_11_12_13_gates(v: Verifier) -> None:
+    for tname in ("SlabLight", "SlabDark"):
+        cfg_path = ROOT_DIR / "dist" / "Kvantum" / tname / f"{tname}.kvconfig"
+        ini = parse_kde_ini(cfg_path)
+        v.check(
+            ini.get("%General", "submenu_overlap", fallback="") == "0"
+            and ini.get("%General", "menu_shadow_depth", fallback="") == "0"
+            and ini.get("%General", "tooltip_shadow_depth", fallback="") == "0"
+            and ini.get("%General", "shadowless_popup", fallback="") == "false",
+            f"Kvantum {tname} sets submenu_overlap=0, menu_shadow_depth=0, tooltip_shadow_depth=0, shadowless_popup=false",
+            f"Kvantum {tname} popup/submenu settings mismatch",
+        )
+        svg_path = ROOT_DIR / "dist" / "Kvantum" / tname / f"{tname}.svg"
+        svg_root = etree.fromstring(svg_path.read_bytes())
+        mi_boxes: dict[str, tuple[int, int, int, int]] = {}
+        mi_inset_ok = True
+        for st in ("normal", "focused", "pressed", "toggled"):
+            pfx = f"menuitem-{st}"
+            xs, ys, x2s, y2s = [], [], [], []
+            for suf in SLICE_SUFFIXES:
+                gid = pfx if suf == "center" else f"{pfx}-{suf}"
+                grp = svg_root.find(f".//*[@id='{gid}']")
+                if grp is None:
+                    mi_inset_ok = False
+                    break
+                for r in grp:
+                    if r.tag.split("}")[-1] == "rect" and r.get("fill-opacity") == "0":
+                        rx, ry, rw, rh = int(r.get("x")), int(r.get("y")), int(r.get("width")), int(r.get("height"))
+                        xs.append(rx)
+                        ys.append(ry)
+                        x2s.append(rx + rw)
+                        y2s.append(ry + rh)
+            if not xs:
+                mi_inset_ok = False
+                continue
+            bx0, by0, bx1, by1 = min(xs), min(ys), max(x2s), max(y2s)
+            mi_boxes[pfx] = (bx0, by0, bx1, by1)
+            if bx1 - bx0 != 44 or by1 - by0 != 32:
+                mi_inset_ok = False
+            if st != "normal":
+                tl_g = svg_root.find(f".//*[@id='{pfx}-topleft']")
+                if tl_g is None or not any("A 5 5" in (ch.get("d") or "") for ch in tl_g if ch.tag.split("}")[-1] == "path"):
+                    mi_inset_ok = False
+                top_g = svg_root.find(f".//*[@id='{pfx}-top']")
+                left_g = svg_root.find(f".//*[@id='{pfx}-left']")
+                bot_g = svg_root.find(f".//*[@id='{pfx}-bottom']")
+                right_g = svg_root.find(f".//*[@id='{pfx}-right']")
+                def _edge_pad(grp_el: etree._Element | None, side: str) -> int:
+                    if grp_el is None:
+                        return -1
+                    base = None
+                    vis = []
+                    for ch in grp_el:
+                        if ch.tag.split("}")[-1] == "rect":
+                            vals = (int(ch.get("x")), int(ch.get("y")), int(ch.get("width")), int(ch.get("height")))
+                            if ch.get("fill-opacity") == "0":
+                                base = vals
+                            else:
+                                vis.append(vals)
+                    if not base or not vis:
+                        return -1
+                    if side == "top":
+                        return min(v0[1] for v0 in vis) - base[1]
+                    if side == "bottom":
+                        return (base[1] + base[3]) - max(v0[1] + v0[3] for v0 in vis)
+                    if side == "left":
+                        return min(v0[0] for v0 in vis) - base[0]
+                    return (base[0] + base[2]) - max(v0[0] + v0[2] for v0 in vis)
+                if (
+                    _edge_pad(top_g, "top") != 1
+                    or _edge_pad(bot_g, "bottom") != 1
+                    or _edge_pad(left_g, "left") != 3
+                    or _edge_pad(right_g, "right") != 3
+                ):
+                    mi_inset_ok = False
+        row_items: dict[str, tuple[int, int, int, int]] = dict(mi_boxes)
+        for family in ("menu-normal", "menubar-normal", "tooltip-normal"):
+            fxs, fys, fx2s, fy2s = [], [], [], []
+            for suf in SLICE_SUFFIXES:
+                gid = family if suf == "center" else f"{family}-{suf}"
+                grp = svg_root.find(f".//*[@id='{gid}']")
+                if grp is None:
+                    continue
+                for r in grp:
+                    if r.tag.split("}")[-1] == "rect" and r.get("fill-opacity") == "0":
+                        rx, ry, rw, rh = int(r.get("x")), int(r.get("y")), int(r.get("width")), int(r.get("height"))
+                        fxs.append(rx)
+                        fys.append(ry)
+                        fx2s.append(rx + rw)
+                        fy2s.append(ry + rh)
+            if fxs:
+                row_items[family] = (min(fxs), min(fys), max(fx2s), max(fy2s))
+        ms_el = svg_root.find(".//*[@id='menu-shadow']")
+        if ms_el is not None:
+            mx, my, mw, mh = int(ms_el.get("x")), int(ms_el.get("y")), int(ms_el.get("width")), int(ms_el.get("height"))
+            row_items["menu-shadow"] = (mx, my, mx + mw, my + mh)
+        overlaps: list[str] = []
+        names = sorted(row_items.keys())
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                a, b = row_items[names[i]], row_items[names[j]]
+                if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                    overlaps.append(f"{names[i]}<->{names[j]}")
+        v.check(
+            mi_inset_ok and not overlaps,
+            f"Kvantum {tname}.svg menuitem-* use radius=5 and inset=(3,1) in 44x32 slices with zero row overlaps",
+            f"Kvantum {tname}.svg menuitem inset/radius={mi_inset_ok} overlaps={overlaps}",
+        )
+        parity_ok = True
+        for sec, pfx in (("MenuItem", "menuitem-focused"), ("MenuBarItem", "menuitem-focused"), ("Tab", "tab-toggled")):
+            tl_el = svg_root.find(f".//*[@id='{pfx}-topleft']")
+            br_el = svg_root.find(f".//*[@id='{pfx}-bottomright']")
+            tl_r = next((ch for ch in tl_el if ch.tag.split("}")[-1] == "rect" and ch.get("fill-opacity") == "0"), None) if tl_el is not None else None
+            br_r = next((ch for ch in br_el if ch.tag.split("}")[-1] == "rect" and ch.get("fill-opacity") == "0"), None) if br_el is not None else None
+            if tl_r is None or br_r is None:
+                parity_ok = False
+                break
+            sw_l, sw_t = int(tl_r.get("width")), int(tl_r.get("height"))
+            sw_r, sw_b = int(br_r.get("width")), int(br_r.get("height"))
+            if (
+                ini.get(sec, "frame.left") != str(sw_l)
+                or ini.get(sec, "frame.top") != str(sw_t)
+                or ini.get(sec, "frame.right") != str(sw_r)
+                or ini.get(sec, "frame.bottom") != str(sw_b)
+            ):
+                parity_ok = False
+        v.check(
+            parity_ok,
+            f"Kvantum {tname} [MenuItem]/[MenuBarItem]/[Tab] frame.* match SVG NineSliceSpec corners 1:1",
+            f"Kvantum {tname} frame.* vs SVG corner 1:1 parity mismatch",
+        )
+
+    for slug in ("slab-light", "slab-dark"):
+        tr_pb_el = etree.fromstring((ROOT_DIR / "dist" / "plasma" / "desktoptheme" / slug / "translucent" / "widgets" / "panel-background.svg").read_bytes())
+        t_h = int(tr_pb_el.find(".//*[@id='hint-top-margin']").get("height"))
+        b_h = int(tr_pb_el.find(".//*[@id='hint-bottom-margin']").get("height"))
+        v.check(
+            t_h == 4 and b_h == 4,
+            f"{slug} translucent/widgets/panel-background.svg has symmetric top=4 bottom=4 margins",
+            f"{slug} translucent panel margins mismatch: top={t_h} bottom={b_h}",
+        )
+        mb_el = etree.fromstring((ROOT_DIR / "dist" / "plasma" / "desktoptheme" / slug / "widgets" / "menubaritem.svg").read_bytes())
+        mb_ok = True
+        for st in ("hover", "pressed"):
+            top_g = mb_el.find(f".//*[@id='{st}-top']")
+            mid_g = mb_el.find(f".//*[@id='{st}-center']")
+            bot_g = mb_el.find(f".//*[@id='{st}-bottom']")
+            tm = int(mb_el.find(f".//*[@id='{st}-hint-top-margin']").get("height"))
+            bm = int(mb_el.find(f".//*[@id='{st}-hint-bottom-margin']").get("height"))
+            if tm != 6 or bm != 6 or top_g is None or mid_g is None or bot_g is None:
+                mb_ok = False
+                continue
+            top_h = next((int(r.get("height")) for r in top_g if r.tag.endswith("rect") and r.get("fill-opacity") == "0"), -1)
+            mid_h = next((int(r.get("height")) for r in mid_g if r.tag.endswith("rect") and r.get("fill-opacity") == "0"), -1)
+            bot_h = next((int(r.get("height")) for r in bot_g if r.tag.endswith("rect") and r.get("fill-opacity") == "0"), -1)
+            tb = next((int(r.get("y")) for r in top_g if r.tag.endswith("rect") and r.get("fill-opacity") == "0"), -1)
+            tv = min((int(r.get("y")) for r in top_g if r.tag.endswith("rect") and r.get("fill-opacity") != "0"), default=-1)
+            bb = next((int(r.get("y")) + int(r.get("height")) for r in bot_g if r.tag.endswith("rect") and r.get("fill-opacity") == "0"), -1)
+            bv = max((int(r.get("y")) + int(r.get("height")) for r in bot_g if r.tag.endswith("rect") and r.get("fill-opacity") != "0"), default=-1)
+            if top_h + mid_h + bot_h != 44 or tv - tb != 7 or bb - bv != 7:
+                mb_ok = False
+        v.check(
+            mb_ok,
+            f"{slug} widgets/menubaritem.svg uses 1:1 44px total_h with symmetric 7px vertical inset (30px pill) and 6/6 margins",
+            f"{slug} widgets/menubaritem.svg 1:1 44px / 7px inset check failed",
+        )
+
+    hub_ov_txt = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8")
+    hub_open_idx = hub_ov_txt.rfind("function openOverlay()")
+    hub_open_slice = hub_ov_txt[hub_open_idx:hub_open_idx + 400] if hub_open_idx >= 0 else ""
+    isl_main_txt = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.island" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
+    clk_main_txt = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.clock" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
+    v.check(
+        'runHubConfig("get")' in hub_open_slice
+        and "clockFmtPollTimer" in isl_main_txt
+        and "interval: 2000" in isl_main_txt
+        and "root.refreshClockFormat()" in isl_main_txt
+        and "function refreshClockFormat()" in clk_main_txt
+        and "clockFmtReadDs" in clk_main_txt
+        and "interval: 2000" in clk_main_txt,
+        "Hub openOverlay refreshes shared clock config, Island polls every 2s and on expand, and widget.clock refreshes externally updated clock_format.json every 2s",
+        "Live clock format sync check failed across hub/island/widget.clock",
+    )
+
+    isl_xml = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.island" / "contents" / "config" / "main.xml").read_text(encoding="utf-8")
+    isl_cfg = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.island" / "contents" / "ui" / "configGeneral.qml").read_text(encoding="utf-8")
+    v.check(
+        'name="clockFormat"' in isl_xml and "cfg_clockFormat" in isl_cfg and "clockFmtCombo" in isl_cfg,
+        "Dynamic Island exposes clockFormat config UI in main.xml and configGeneral.qml",
+        "Dynamic Island clockFormat config UI missing",
+    )
+
+    hub_sync_ok = False
+    hub_sync_detail = ""
+    try:
+        with tempfile.TemporaryDirectory(prefix="slab-hub-clk-") as htmp:
+            henv = dict(os.environ)
+            henv["HOME"] = htmp
+            henv["XDG_STATE_HOME"] = str(Path(htmp) / "state")
+            hscript = str(ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "scripts" / "slab_hub_config.py")
+            r1 = subprocess.run([sys.executable, "-B", hscript, "set", "clock_24", "false"], env=henv, capture_output=True, text=True, timeout=10, check=False)
+            cf = Path(htmp) / "state" / "slab-light" / "clock_format.json"
+            cf_obj = json.loads(cf.read_text(encoding="utf-8")) if cf.is_file() else {}
+            cf.write_text(json.dumps({"use24Hour": True}), encoding="utf-8")
+            r2 = subprocess.run([sys.executable, "-B", hscript, "get"], env=henv, capture_output=True, text=True, timeout=10, check=False)
+            g_obj = json.loads(r2.stdout) if r2.returncode == 0 and r2.stdout.strip() else {}
+            hub_sync_ok = r1.returncode == 0 and cf_obj.get("use24Hour") is False and g_obj.get("clock_24") is True
+            hub_sync_detail = f"r1={r1.returncode} cf={cf_obj} g={g_obj}"
+    except Exception as exc:
+        hub_sync_detail = str(exc)
+    v.check(
+        hub_sync_ok,
+        "Slab Hub slab_hub_config.py syncs clock_24 bidirectionally with shared clock_format.json",
+        f"Slab Hub clock_format.json sync failed: {hub_sync_detail}",
+    )
+
+    for lnf_slug in ("org.kde.slab-light", "org.kde.slab-dark"):
+        ls_txt = (ROOT_DIR / "dist" / "plasma" / "look-and-feel" / lnf_slug / "contents" / "lockscreen" / "LockScreenUi.qml").read_text(encoding="utf-8")
+        v.check(
+            "Locale.ShortFormat" in ls_txt and "clockAmPm" in ls_txt and "clock_format.json" not in ls_txt,
+            f"{lnf_slug} LockScreenUi.qml detects locale 12H/24H with AM/PM and zero user-home file I/O",
+            f"{lnf_slug} LockScreenUi.qml locale 12H/24H check failed",
+        )
+
+    src_tm = ROOT_DIR / "scripts" / "slab_theme_mode.py"
+    deck_tm = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "scripts" / "slab_theme_mode.py"
+    hub_tm = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "scripts" / "slab_theme_mode.py"
+    tm_bytes = src_tm.read_bytes()
+    v.check(
+        deck_tm.read_bytes() == tm_bytes and hub_tm.read_bytes() == tm_bytes,
+        "All 3 slab_theme_mode.py copies (scripts, deck, hub) are byte-identical",
+        "slab_theme_mode.py copies diverged",
+    )
+
+    tm_unit_ok = False
+    tm_unit_detail = ""
+    try:
+        with tempfile.TemporaryDirectory(prefix="slab-tm-unit-") as ttmp:
+            tp = Path(ttmp)
+            tcfg = tp / "config"
+            tcfg.mkdir(parents=True, exist_ok=True)
+            (tcfg / "kdeglobals").write_text("[KDE]\nwidgetStyle=kvantum\n", encoding="utf-8")
+            ucode = (
+                "import json, sys, unittest.mock as um\n"
+                "from pathlib import Path\n"
+                "sys.path.insert(0, sys.argv[1])\n"
+                "import slab_theme_mode as m\n"
+                "m.STYLE_BOUNCE_DELAY = 0\n"
+                "calls = []\n"
+                "def fake_run(cmd, dry_run, switched, label, timeout=3.0):\n"
+                "    calls.append(('run', label))\n"
+                "    switched.append(f'{label}:ok')\n"
+                "def fake_kv(t, d, s, l):\n"
+                "    calls.append(('kv', l))\n"
+                "    s.append(f'{l}:ok')\n"
+                "def fake_kwn(f, g, k, v):\n"
+                "    calls.append(('kwn', v))\n"
+                "    return True\n"
+                "def fake_sub(cmd, **kw):\n"
+                "    if len(cmd) == 1:\n"
+                "        return type('R', (), {'returncode': 0, 'stdout': ' org.kde.konsole-101\\n', 'stderr': ''})()\n"
+                "    if len(cmd) == 2:\n"
+                "        return type('R', (), {'returncode': 0, 'stdout': '/Windows/1\\n/Sessions/1\\n/Sessions/2\\n', 'stderr': ''})()\n"
+                "    if len(cmd) == 4:\n"
+                "        val = 'Slab Dark' if cmd[2] in ('/Windows/1', '/Sessions/1') else 'Custom Profile'\n"
+                "        return type('R', (), {'returncode': 0, 'stdout': val + '\\n', 'stderr': ''})()\n"
+                "    if cmd[0].endswith('dbus-send'):\n"
+                "        calls.append(('style_dbus', cmd[4], cmd[5], cmd[6]))\n"
+                "        return type('R', (), {'returncode': 0, 'stdout': '', 'stderr': ''})()\n"
+                "    calls.append(('dbus_set', cmd[2], cmd[4]))\n"
+                "    return type('R', (), {'returncode': 0, 'stdout': '', 'stderr': ''})()\n"
+                "with um.patch.object(m, '_live_session_allowed', return_value=True), \\\n"
+                "     um.patch.object(m, '_run', side_effect=fake_run), \\\n"
+                "     um.patch.object(m, '_kvantum_config', side_effect=fake_kv), \\\n"
+                "     um.patch.object(m, '_kwrite_notify', side_effect=fake_kwn), \\\n"
+                "     um.patch.object(m, '_qdbus_bin', return_value='/usr/bin/qdbus-qt6'), \\\n"
+                "     um.patch.object(m.subprocess, 'run', side_effect=fake_sub), \\\n"
+                "     um.patch.object(m.shutil, 'which', side_effect=lambda x: f'/usr/bin/{x}'), \\\n"
+                "     um.patch.object(m, '_cursor_theme'), \\\n"
+                "     um.patch.object(m, '_konsole_profile'), \\\n"
+                "     um.patch.object(m, '_gtk_css'), \\\n"
+                "     um.patch.object(m, '_gtk_settings_ini'), \\\n"
+                "     um.patch.object(m, '_gsettings_sync'), \\\n"
+                "     um.patch.object(m, '_swap_wallpaper'), \\\n"
+                "     um.patch.object(m, '_notify_icon_change'), \\\n"
+                "     um.patch.object(m, '_restart_portal'), \\\n"
+                "     um.patch.object(m, '_write_mode'):\n"
+                "    res = m.switch_mode('light')\n"
+                "kv_idx = [i for i, c in enumerate(calls) if c == ('kv', 'kvantum-config')][0]\n"
+                "cs_idx = [i for i, c in enumerate(calls) if c == ('run', 'colorscheme')][0]\n"
+                "dbus_sets = [(c[1], c[2]) for c in calls if c[0] == 'dbus_set']\n"
+                "style_dbus = [(c[1], c[2], c[3]) for c in calls if c[0] == 'style_dbus']\n"
+                "err_calls = []\n"
+                "m.STYLE_BOUNCE_DELAY = 0.01\n"
+                "with um.patch.object(m, '_kwrite_notify', side_effect=lambda f, g, k, v: (err_calls.append(v), True)[1]), \\\n"
+                "     um.patch.object(m.time, 'sleep', side_effect=RuntimeError('boom')):\n"
+                "    try:\n"
+                "        m._bounce_kvantum_style(False, True, [])\n"
+                "    except RuntimeError:\n"
+                "        pass\n"
+                "(Path(sys.argv[2]) / 'kdeglobals').write_text('[KDE]\\nwidgetStyle=Breeze\\n', encoding='utf-8')\n"
+                "skip_sw = []\n"
+                "skip_calls = []\n"
+                "with um.patch.object(m, '_kwrite_notify', side_effect=lambda f, g, k, v: (skip_calls.append(v), True)[1]):\n"
+                "    m._bounce_kvantum_style(False, True, skip_sw)\n"
+                "print(json.dumps({'ok': res['ok'], 'order': kv_idx < cs_idx, 'dbus': dbus_sets, 'style_dbus': style_dbus, 'err_calls': err_calls, 'skip_sw': skip_sw, 'skip_calls': skip_calls}))\n"
+            )
+            tenv = dict(os.environ)
+            tenv["HOME"] = ttmp
+            tenv["XDG_CONFIG_HOME"] = str(tcfg)
+            tenv["XDG_DATA_HOME"] = str(tp / "data")
+            tenv["XDG_STATE_HOME"] = str(tp / "state")
+            tr = subprocess.run([sys.executable, "-B", "-c", ucode, str(ROOT_DIR / "scripts"), str(tcfg)], env=tenv, capture_output=True, text=True, timeout=15, check=False)
+            tobj = json.loads(tr.stdout) if tr.returncode == 0 and tr.stdout.strip() else {}
+            tm_unit_ok = (
+                tr.returncode == 0
+                and tobj.get("ok") is True
+                and tobj.get("order") is True
+                and tobj.get("dbus") == [["/Windows/1", "Slab Light"], ["/Sessions/1", "Slab Light"]]
+                and tobj.get("style_dbus") == [
+                    ["org.kde.KGlobalSettings.notifyChange", "int32:2", "int32:0"],
+                    ["org.kde.KGlobalSettings.notifyChange", "int32:2", "int32:0"],
+                ]
+                and len(tobj.get("err_calls", [])) == 2
+                and tobj.get("err_calls", [])[-1] == "kvantum"
+                and tobj.get("skip_sw") == ["style-reload:skipped"]
+                and tobj.get("skip_calls") == []
+            )
+            tm_unit_detail = f"rc={tr.returncode} out={tobj} err={tr.stderr[-300:]}"
+    except Exception as exc:
+        tm_unit_detail = str(exc)
+    v.check(
+        tm_unit_ok,
+        "slab_theme_mode.py runs Kvantum before apply_scheme, restores case-preserved widgetStyle on error, skips non-Kvantum bounce, and switches only Slab Konsole profiles live",
+        f"slab_theme_mode unit tests failed: {tm_unit_detail}",
+    )
+
+
 def verify_sandbox_install_roundtrip(v: Verifier) -> None:
     with tempfile.TemporaryDirectory(prefix="slab-kde-sandbox-") as tmp:
         sandbox = Path(tmp) / "prefix"
@@ -1051,9 +1389,16 @@ def verify_v083_gates(v: Verifier) -> None:
 
     deck_qml = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
     v.check(
-        "w.removeBorderStrategy !== 0" in deck_qml and "!w.floating" in deck_qml and "Number(w.margin) !== 8" in deck_qml and "!w.animated" in deck_qml and "popupNeedsSync" in deck_qml,
-        "slab.deck enforceRoundedPopup uses strict inequality guards and popupNeedsSync",
-        "slab.deck enforceRoundedPopup missing strict guards",
+        "w.removeBorderStrategy !== 0" in deck_qml
+        and "var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating" in deck_qml
+        and "Boolean(w.floating) !== wantFloating" in deck_qml
+        and "w.floating = wantFloating" in deck_qml
+        and "w.floating = true" not in deck_qml
+        and "w.margin = 8" not in deck_qml
+        and "!w.animated" in deck_qml
+        and "popupNeedsSync" in deck_qml,
+        "slab.deck enforceRoundedPopup matches Kickoff panel floating/margin binding with strict guards",
+        "slab.deck enforceRoundedPopup regressed to overriding panel floating or margin",
     )
     v.check(
         "openRefreshTimer.restart()" in deck_qml and "onExpandedChanged:" in deck_qml,
@@ -1069,9 +1414,16 @@ def verify_v083_gates(v: Verifier) -> None:
 
     island_qml = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.island" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
     v.check(
-        "w.removeBorderStrategy !== 0" in island_qml and "!w.floating" in island_qml and "Number(w.margin) !== 8" in island_qml and "!w.animated" in island_qml and "popupNeedsSync" in island_qml,
-        "slab.island enforceRoundedPopup uses strict inequality guards and popupNeedsSync",
-        "slab.island enforceRoundedPopup missing strict guards",
+        "w.removeBorderStrategy !== 0" in island_qml
+        and "var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating" in island_qml
+        and "Boolean(w.floating) !== wantFloating" in island_qml
+        and "w.floating = wantFloating" in island_qml
+        and "w.floating = true" not in island_qml
+        and "w.margin = 8" not in island_qml
+        and "!w.animated" in island_qml
+        and "popupNeedsSync" in island_qml,
+        "slab.island enforceRoundedPopup matches Kickoff panel floating/margin binding with strict guards",
+        "slab.island enforceRoundedPopup regressed to overriding panel floating or margin",
     )
     v.check(
         "weatherDeferredTimer.restart()" in island_qml,
@@ -1677,8 +2029,10 @@ def verify_v093_gates(v: Verifier) -> None:
 
     v.check(
         kv_ini.get("%General", "menu_shadow_depth") == "0"
-        and kv_ini.get("%General", "shadowless_popup") == "true"
+        and kv_ini.get("%General", "shadowless_popup") == "false"
         and kv_ini.get("%General", "menu_blur_radius") == "0"
+        and kv_ini.get("%General", "tooltip_shadow_depth") == "0"
+        and kv_ini.get("%General", "submenu_overlap") == "0"
         and kv_ini.get("%General", "translucent_windows") == "false"
         and kv_ini.get("%General", "blurring") == "false"
         and kv_ini.get("%General", "transient_scrollbar") == "true"
@@ -1692,8 +2046,8 @@ def verify_v093_gates(v: Verifier) -> None:
     v.check(
         kv_ini.get("Menu", "frame.top") == "14"
         and kv_ini.get("Menu", "text.margin.top") == "6"
-        and kv_ini.get("MenuItem", "frame.top") == "6"
-        and kv_ini.get("MenuItem", "frame.bottom") == "6"
+        and kv_ini.get("MenuItem", "frame.top") == "8"
+        and kv_ini.get("MenuItem", "frame.bottom") == "8"
         and kv_ini.get("MenuItem", "text.margin.top") == "1"
         and kv_ini.get("MenuItem", "text.margin.bottom") == "1"
         and kv_ini.get("MenuItem", "min_height") == "0",
@@ -2054,7 +2408,7 @@ print("OK")
 def verify_v096_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     v.check(
-        tokens["meta"].get("version") in {"0.9.8", "0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5", "1.2.6", "1.2.7"}
+        tokens["meta"].get("version") in {"0.9.8", "0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5", "1.2.6", "1.2.7", "1.2.8"}
         and tokens["aurorae_layout"].get("border_left") == 10
         and tokens["aurorae_layout"].get("border_right") == 10
         and tokens["aurorae_layout"].get("border_bottom") == 10,
@@ -2330,7 +2684,7 @@ print("QML_OK")
 
 def verify_v099_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
-    v.check(tokens["meta"].get("version") in {"0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5", "1.2.6", "1.2.7"}, "tokens.json version >= 0.9.9", f"Bad version: {tokens['meta'].get('version')}")
+    v.check(tokens["meta"].get("version") in {"0.9.9", "1.0.0", "1.0.1", "1.0.2", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5", "1.1.6", "1.1.7", "1.1.8", "1.1.9", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5", "1.2.6", "1.2.7", "1.2.8"}, "tokens.json version >= 0.9.9", f"Bad version: {tokens['meta'].get('version')}")
     hub_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub"
     sysinfo_dst = hub_dir / "contents" / "scripts" / "slab_sysinfo.py"
     v.check(sysinfo_dst.is_file(), "Bundled slab_sysinfo.py present in slab.hub", "Missing slab_sysinfo.py in slab.hub")
@@ -2424,7 +2778,7 @@ def verify_v099_gates(v: Verifier) -> None:
 def verify_v100_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0", f"Bad version: {ver}")
 
     lnf_dir = ROOT_DIR / "dist" / "plasma" / "look-and-feel" / "org.kde.slab-light"
     lnf_meta = json.loads((lnf_dir / "metadata.json").read_text(encoding="utf-8"))
@@ -2708,7 +3062,7 @@ def verify_v100_gates(v: Verifier) -> None:
 
 def verify_v102_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
-    v.check(tokens["meta"].get("version") == "1.2.7", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {tokens['meta'].get('version')}")
+    v.check(tokens["meta"].get("version") == "1.2.8", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {tokens['meta'].get('version')}")
 
     deck_main = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
     v.check(
@@ -3234,7 +3588,7 @@ def verify_v107_gates(v: Verifier) -> None:
     tokens = json.loads((ROOT_DIR / "design" / "tokens.json").read_text(encoding="utf-8"))
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Wave 4 publication hardening)", f"Bad version: {ver}")
 
     master_path = ROOT_DIR / "dist" / "icons" / "slab-icons-light" / "apps" / "scalable" / "slab-bento.svg"
     legacy_logo = ROOT_DIR / "dist" / "icons" / "slab-light-logo.svg"
@@ -5421,7 +5775,7 @@ def verify_v108_gates(v: Verifier) -> None:
     tokens = load_tokens()
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Vibrant palette + tactile motion)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Vibrant palette + tactile motion)", f"Bad version: {ver}")
 
     finalized = {
         "accent_primary": "#FFE066",
@@ -5811,7 +6165,7 @@ def verify_v109_gates(v: Verifier) -> None:
     tokens = load_tokens()
     c = tokens["colors"]
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Live UI, icon, color and animation fixes)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Live UI, icon, color and animation fixes)", f"Bad version: {ver}")
     v.check(
         c.get("accent_danger") == "#FF8080"
         and c.get("accent_danger_hover") == "#FF6666"
@@ -7144,7 +7498,7 @@ def verify_v110_widgets_gates(v: Verifier) -> None:
     tokens = load_tokens()
     dk = tokens.get("dark", {})
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Desktop Widgets Suite)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Desktop Widgets Suite)", f"Bad version: {ver}")
     widget_ids = [
         "org.kde.slab.widget.clock",
         "org.kde.slab.widget.notes",
@@ -7332,7 +7686,7 @@ print("QML_OK")
 def verify_v111_widget_polish_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Widget polish + live sync)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Widget polish + live sync)", f"Bad version: {ver}")
     widget_ids = [
         "org.kde.slab.widget.clock",
         "org.kde.slab.widget.notes",
@@ -7556,7 +7910,7 @@ def verify_v111_gates(v: Verifier) -> None:
 def verify_v112_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Final pre-audit polish)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Final pre-audit polish)", f"Bad version: {ver}")
     weather_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.weather"
     meters_dir = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.widget.meters"
     complete_archive = ROOT_DIR / "release" / f"slab-light-v{ver}-complete.tar.gz"
@@ -7712,7 +8066,7 @@ def verify_v112_gates(v: Verifier) -> None:
 def verify_v113_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Four core widgets + miniature previews)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Four core widgets + miniature previews)", f"Bad version: {ver}")
     hub_overlay = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").is_file() else ""
     hub_icons = ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "icons"
     hub_manifest = json.loads((ROOT_DIR / "dist/plasmoids/org.kde.slab.hub/contents/config/slab_widgets_manifest.json").read_text(encoding="utf-8")) if (ROOT_DIR / "dist/plasmoids/org.kde.slab.hub/contents/config/slab_widgets_manifest.json").is_file() else {"widgets": []}
@@ -7789,7 +8143,7 @@ def verify_close_chalk_gates(v: Verifier) -> None:
 def verify_v114_gates(v: Verifier) -> None:
     tokens = load_tokens()
     ver = tokens["meta"].get("version", "")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Simple English Hub + Dark Picker Fix)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Simple English Hub + Dark Picker Fix)", f"Bad version: {ver}")
     hub_overlay = (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").read_text(encoding="utf-8") if (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "ui" / "HubOverlay.qml").is_file() else ""
     wc_idx = hub_overlay.find("id: widgetsCanvas")
     wc_seg = hub_overlay[wc_idx:] if wc_idx >= 0 else ""
@@ -7915,20 +8269,62 @@ def verify_v114_gates(v: Verifier) -> None:
         "Kvantum [ToolTip] enables frame=true and aligns tooltip.base.color, tooltip-normal fill, and text color with [Colors:Tooltip] in both themes",
         f"Kvantum tooltip alignment failed: dk={dk_tt_hex}/{_group_fills(kv_dark_el, 'tooltip-normal')} lt={lt_tt_hex}/{_group_fills(kv_light_el, 'tooltip-normal')}",
     )
+    def _has_no_bottom_accent_bar(root_el: etree._Element | None, pfx: str, col: str, thick: int) -> bool:
+        if root_el is None:
+            return False
+        bot = root_el.find(f".//{{{SVG_NS}}}g[@id='{pfx}-bottom']")
+        if bot is None:
+            return False
+        return not any(
+            el.tag.split("}")[-1] == "rect"
+            and (el.get("fill") or "").upper() == col
+            and int(el.get("height", "0")) == thick
+            for el in bot
+        )
+
     dark_tab_ok = (
-        "#36301C" in _group_fills(kv_dark_el, "tab-toggled")
+        "#3D3418" in _group_fills(kv_dark_el, "tab-toggled")
         and "#FFE066" in _group_fills(kv_dark_el, "tab-toggled-topleft")
-        and "#36301C" in _group_fills(kv_dark_el, "tab-toggled-topleft")
-        and "#36301C" in _group_fills(kv_dark_el, "floating-tab-toggled")
+        and "#3D3418" in _group_fills(kv_dark_el, "tab-toggled-topleft")
+        and _has_no_bottom_accent_bar(kv_dark_el, "tab-toggled", "#FFE066", 3)
+        and "#3D3418" in _group_fills(kv_dark_el, "floating-tab-toggled")
         and "#FFE066" in _group_fills(kv_dark_el, "floating-tab-toggled-topleft")
-        and "#36301C" in _group_fills(kv_dark_el, "floating-tab-toggled-topleft")
+        and "#3D3418" in _group_fills(kv_dark_el, "floating-tab-toggled-topleft")
+        and _has_no_bottom_accent_bar(kv_dark_el, "floating-tab-toggled", "#FFE066", 3)
+        and "#2F2C27" in _group_fills(kv_dark_el, "tab-focused")
+        and "#8C8375" in _group_fills(kv_dark_el, "tab-focused-topleft")
+        and "#181715" in _group_fills(kv_dark_el, "tab-normal")
+        and "#3E3A34" in _group_fills(kv_dark_el, "tab-normal-topleft")
+        and "#C9C0B3" not in _group_fills(kv_dark_el, "tab-normal-topleft")
+        and "#181715" in _group_fills(kv_dark_el, "floating-tab-normal")
+        and "#3E3A34" in _group_fills(kv_dark_el, "floating-tab-normal-topleft")
+        and "#C9C0B3" not in _group_fills(kv_dark_el, "floating-tab-normal-topleft")
         and "#F4EFE6" in _group_fills(kv_dark_el, "tab-close-toggled")
         and "#1C1B19" not in _group_fills(kv_dark_el, "tab-close-toggled")
     )
     v.check(
         dark_tab_ok,
-        "SlabDark tab-toggled and floating-tab-toggled use #36301C fill with #FFE066 border and #F4EFE6 tab-close-toggled glyph",
-        f"SlabDark active tab check failed: tab={_group_fills(kv_dark_el, 'tab-toggled')}/{_group_fills(kv_dark_el, 'tab-toggled-topleft')} float={_group_fills(kv_dark_el, 'floating-tab-toggled')}/{_group_fills(kv_dark_el, 'floating-tab-toggled-topleft')} close={_group_fills(kv_dark_el, 'tab-close-toggled')}",
+        "SlabDark active tabs use #3D3418 with #FFE066 border (no detached 3px bar), hover uses #2F2C27/#8C8375, normal uses #181715/#3E3A34 (no #C9C0B3), and tab-close-toggled uses #F4EFE6",
+        f"SlabDark active/inactive tab check failed: tab={_group_fills(kv_dark_el, 'tab-toggled')}/{_group_fills(kv_dark_el, 'tab-toggled-topleft')} foc={_group_fills(kv_dark_el, 'tab-focused')}/{_group_fills(kv_dark_el, 'tab-focused-topleft')} norm={_group_fills(kv_dark_el, 'tab-normal')}/{_group_fills(kv_dark_el, 'tab-normal-topleft')} float={_group_fills(kv_dark_el, 'floating-tab-toggled')}/{_group_fills(kv_dark_el, 'floating-tab-toggled-topleft')} close={_group_fills(kv_dark_el, 'tab-close-toggled')}",
+    )
+
+    inst_fed_txt = (ROOT_DIR / "scripts" / "install_local_fedora.sh").read_text(encoding="utf-8")
+    inst_root_txt = (ROOT_DIR / "install.sh").read_text(encoding="utf-8")
+    tm_copies_ok = (
+        (ROOT_DIR / "scripts" / "slab_theme_mode.py").read_bytes()
+        == (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.deck" / "contents" / "scripts" / "slab_theme_mode.py").read_bytes()
+        == (ROOT_DIR / "dist" / "plasmoids" / "org.kde.slab.hub" / "contents" / "scripts" / "slab_theme_mode.py").read_bytes()
+    )
+    v.check(
+        "library org.kde.breeze" not in inst_fed_txt
+        and "org.kde.kwin.aurorae.v2" in inst_fed_txt
+        and 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"' in inst_fed_txt
+        and 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"' in inst_root_txt
+        and "org.kde.kwin.aurorae.v2" in inst_root_txt
+        and '"library", "org.kde.kwin.aurorae.v2"' in theme_src
+        and tm_copies_ok,
+        "install_local_fedora.sh, install.sh, and all 3 byte-identical slab_theme_mode.py copies enforce org.kde.kwin.aurorae.v2 and never leave library=org.kde.breeze",
+        "Aurorae library=org.kde.kwin.aurorae.v2 enforcement regression",
     )
     mb_dark_path = ROOT_DIR / "dist" / "plasma" / "desktoptheme" / "slab-dark" / "widgets" / "menubaritem.svg"
     mb_dark_ok = False
@@ -8230,7 +8626,7 @@ def verify_v115_gates(v: Verifier) -> None:
 
 def verify_v116_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
     for sub in ("16", "22"):
         cat_dir = ROOT_DIR / "dist/icons/slab-icons-dark/categories" / sub
         cat_files = sorted(cat_dir.glob("*.svg")) if cat_dir.is_dir() else []
@@ -8356,7 +8752,7 @@ def verify_v116_gates(v: Verifier) -> None:
 
 def verify_v117_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Kickoff edge and live icon recoloring)", f"Bad version: {ver}")
     icon_bad: list[str] = []
     for theme in ("slab-icons-light", "slab-icons-dark"):
         base = ROOT_DIR / "dist" / "icons" / theme
@@ -8401,14 +8797,19 @@ def verify_v117_gates(v: Verifier) -> None:
         "Top-right corner alignment gate failed",
     )
     theme_mode_txt = (ROOT_DIR / "scripts" / "slab_theme_mode.py").read_text(encoding="utf-8")
+    bounce_block = theme_mode_txt.split("def _bounce_kvantum_style", 1)[1].split("\ndef ", 1)[0] if "def _bounce_kvantum_style" in theme_mode_txt else ""
+    outside_bounce = theme_mode_txt.replace(bounce_block, "")
     v.check(
         '"/KIconLoader"' in theme_mode_txt
         and "org.kde.KIconLoader.iconChanged" in theme_mode_txt
         and "dbus-send" in theme_mode_txt
         and "org.kde.klauncher" not in theme_mode_txt
-        and "KGlobalSettings" not in theme_mode_txt,
-        "Live icon theme change broadcasts the real Plasma 6 KIconLoader iconChanged D-Bus signal",
-        "Icon-notify D-Bus gate failed",
+        and "int32:4" not in theme_mode_txt
+        and "KGlobalSettings" not in outside_bounce
+        and "org.kde.KGlobalSettings.notifyChange" in bounce_block
+        and "int32:2" in bounce_block,
+        "Icon reload uses KIconLoader.iconChanged while StyleChanged KGlobalSettings (int32:2) is restricted to _bounce_kvantum_style with zero klauncher or int32:4",
+        "Icon-notify / StyleChanged D-Bus gate failed",
     )
     v.check(
         "--key floatingApplets 1" in layout_txt and "--key floatingApplets true" not in layout_txt,
@@ -8429,7 +8830,7 @@ def verify_v117_gates(v: Verifier) -> None:
 
 def verify_v118_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.5 (Pre-push CI and backlash hardening)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.5 (Pre-push CI and backlash hardening)", f"Bad version: {ver}")
     uninst_txt = (ROOT_DIR / "uninstall.sh").read_text(encoding="utf-8")
     v.check(
         '"$DRY_RUN" -eq 0 && "$CUSTOM_PREFIX" -eq 0 && "$IS_SANDBOX_HOME" -eq 0 && -n "${BUSCTL_BIN}"' in uninst_txt
@@ -8478,7 +8879,7 @@ def verify_v118_gates(v: Verifier) -> None:
 
 def verify_v119_gates(v: Verifier) -> None:
     ver = json.loads((ROOT_DIR / "design/tokens.json").read_text(encoding="utf-8"))["meta"].get("version")
-    v.check(ver == "1.2.7", "tokens.json version == 1.2.0 (Final backlash shield)", f"Bad version: {ver}")
+    v.check(ver == "1.2.8", "tokens.json version == 1.2.0 (Final backlash shield)", f"Bad version: {ver}")
     inst_txt = (ROOT_DIR / "install.sh").read_text(encoding="utf-8")
     uninst_txt = (ROOT_DIR / "uninstall.sh").read_text(encoding="utf-8")
     v.check(
@@ -9287,6 +9688,7 @@ def main() -> int:
     verify_phase3_gates(v)
     verify_phase4_gates(v)
     verify_phase5_gates(v)
+    verify_polish_11_12_13_gates(v)
     verify_sandbox_install_roundtrip(v)
     if args.check_rendered_seams:
         verify_rendered_seams(v)

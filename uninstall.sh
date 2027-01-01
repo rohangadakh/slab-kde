@@ -6,7 +6,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
   exit 1
 fi
 
-VERSION="1.2.7"
+VERSION="1.2.8"
 SLUG="slab-light"
 SCHEME="SlabLight"
 PROFILE_NAME="Slab Light.profile"

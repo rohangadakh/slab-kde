@@ -28,5 +28,8 @@
     <entry name="autoReturnSeconds" type="Int">
       <default>15</default>
     </entry>
+    <entry name="clockFormat" type="String">
+      <default>auto</default>
+    </entry>
   </group>
 </kcfg>

@@ -6,9 +6,12 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
@@ -18,6 +21,8 @@ __author__ = "Rohan Gadakh"
 MODES = ("light", "dark")
 SLAB_LIGHT_NAMES = ("slab-light-studio-4k.png", "slab-light-editorial-4k.png")
 SLAB_DARK_NAMES = ("slab-dark-studio-4k.png", "slab-dark-editorial-4k.png")
+SLAB_KONSOLE_PROFILES = ("Slab Dark", "Slab Light", "SlabDark", "SlabLight")
+STYLE_BOUNCE_DELAY = 0.2
 
 
 def _state_dir() -> Path:
@@ -381,6 +386,199 @@ def _swap_wallpaper(target: str, dry_run: bool, switched: list[str]) -> None:
     switched.append("wallpaper:skipped")
 
 
+def _kwrite_notify(file_name: str, group: str, key: str, value: str) -> bool:
+    kw6 = shutil.which("kwriteconfig6")
+    if kw6 is not None:
+        cmd = [kw6, "--notify", "--file", file_name, "--group", group, "--key", key, value]
+    else:
+        kw5 = shutil.which("kwriteconfig5")
+        if kw5 is None:
+            return False
+        cmd = [kw5, "--file", file_name, "--group", group, "--key", key, value]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=3.0, check=False, env=_c_env())
+        return proc.returncode == 0
+    except Exception:
+        return False
+
+
+def _read_widget_style() -> str:
+    raw = os.environ.get("XDG_CONFIG_HOME", "").strip()
+    cfg_path = (Path(raw) if raw else Path.home() / ".config") / "kdeglobals"
+    if not cfg_path.is_file():
+        return ""
+    try:
+        parser = _parse_kde_ini(cfg_path)
+        if parser.has_section("KDE"):
+            return parser.get("KDE", "widgetStyle", fallback="").strip()
+    except Exception:
+        return ""
+    return ""
+
+
+def _pick_bounce_style() -> str:
+    style_dirs = (
+        Path("/usr/lib64/qt6/plugins/styles"),
+        Path("/usr/lib/qt6/plugins/styles"),
+        Path("/usr/lib/x86_64-linux-gnu/qt6/plugins/styles"),
+        Path("/usr/lib/aarch64-linux-gnu/qt6/plugins/styles"),
+    )
+    for d in style_dirs:
+        if (d / "breeze6.so").is_file() or (d / "breeze.so").is_file():
+            return "Breeze"
+    return "Fusion"
+
+
+def _bounce_kvantum_style(dry_run: bool, live_ok: bool, switched: list[str]) -> None:
+    if dry_run:
+        switched.append("style-reload:planned")
+        return
+    if not live_ok:
+        switched.append("style-reload:skipped")
+        return
+    cur_style = _read_widget_style()
+    if cur_style.lower() != "kvantum":
+        switched.append("style-reload:skipped")
+        return
+    bounce_target = _pick_bounce_style()
+    restored = False
+    is_main = threading.current_thread() is threading.main_thread()
+    prev_handlers: dict[int, Any] = {}
+
+    dbus_bin = shutil.which("dbus-send")
+
+    def _broadcast_style_changed() -> None:
+        if dbus_bin is None or dry_run or not live_ok:
+            return
+        try:
+            subprocess.run(
+                [
+                    dbus_bin,
+                    "--session",
+                    "--type=signal",
+                    "/KGlobalSettings",
+                    "org.kde.KGlobalSettings.notifyChange",
+                    "int32:2",
+                    "int32:0",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=2.0,
+                check=False,
+                env=_c_env(),
+            )
+        except Exception:
+            pass
+
+    def _restore() -> bool:
+        nonlocal restored
+        if restored:
+            return True
+        ok = _kwrite_notify("kdeglobals", "KDE", "widgetStyle", cur_style)
+        if ok:
+            _broadcast_style_changed()
+        restored = ok
+        return ok
+
+    def _handle_sig(signum: int, _frame: Any) -> None:
+        _restore()
+        prev = prev_handlers.get(signum)
+        if prev is not None:
+            signal.signal(signum, prev)
+        os.kill(os.getpid(), signum)
+
+    if is_main:
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            prev_handlers[sig] = signal.getsignal(sig)
+            signal.signal(sig, _handle_sig)
+
+    ok_bounce = False
+    ok_restore = False
+    try:
+        ok_bounce = _kwrite_notify("kdeglobals", "KDE", "widgetStyle", bounce_target)
+        if ok_bounce:
+            _broadcast_style_changed()
+            if STYLE_BOUNCE_DELAY > 0:
+                time.sleep(STYLE_BOUNCE_DELAY)
+    finally:
+        ok_restore = _restore()
+        if is_main:
+            for sig, prev in prev_handlers.items():
+                signal.signal(sig, prev)
+    switched.append("style-reload:ok" if (ok_bounce and ok_restore) else "style-reload:skipped")
+
+
+def _konsole_live_reload(target: str, dry_run: bool, switched: list[str]) -> None:
+    if dry_run:
+        switched.append("konsole-live:planned")
+        return
+    if not _live_session_allowed():
+        switched.append("konsole-live:skipped")
+        return
+    qdbus = _qdbus_bin()
+    if qdbus is None:
+        switched.append("konsole-live:skipped")
+        return
+    wanted = "Slab Dark" if target == "dark" else "Slab Light"
+    try:
+        proc = subprocess.run([qdbus], capture_output=True, text=True, timeout=2.0, check=False, env=_c_env())
+        if proc.returncode != 0:
+            switched.append("konsole-live:skipped")
+            return
+        services = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip().startswith("org.kde.konsole")]
+    except Exception:
+        switched.append("konsole-live:skipped")
+        return
+    if not services:
+        switched.append("konsole-live:skipped")
+        return
+    updated = 0
+    for svc in services:
+        try:
+            paths_proc = subprocess.run([qdbus, svc], capture_output=True, text=True, timeout=2.0, check=False, env=_c_env())
+            if paths_proc.returncode != 0:
+                continue
+            paths = [ln.strip() for ln in paths_proc.stdout.splitlines() if ln.strip()]
+        except Exception:
+            continue
+        for obj_path in paths:
+            if re.fullmatch(r"/Windows/\d+", obj_path):
+                get_method = "org.kde.konsole.Window.defaultProfile"
+                set_method = "org.kde.konsole.Window.setDefaultProfile"
+            elif re.fullmatch(r"/Sessions/\d+", obj_path):
+                get_method = "org.kde.konsole.Session.profile"
+                set_method = "org.kde.konsole.Session.setProfile"
+            else:
+                continue
+            try:
+                cur_proc = subprocess.run(
+                    [qdbus, svc, obj_path, get_method],
+                    capture_output=True,
+                    text=True,
+                    timeout=2.0,
+                    check=False,
+                    env=_c_env(),
+                )
+                if cur_proc.returncode != 0:
+                    continue
+                cur_prof = cur_proc.stdout.strip()
+                if cur_prof not in SLAB_KONSOLE_PROFILES:
+                    continue
+                set_proc = subprocess.run(
+                    [qdbus, svc, obj_path, set_method, wanted],
+                    capture_output=True,
+                    text=True,
+                    timeout=2.0,
+                    check=False,
+                    env=_c_env(),
+                )
+                if set_proc.returncode == 0:
+                    updated += 1
+            except Exception:
+                continue
+    switched.append("konsole-live:ok" if updated > 0 else "konsole-live:skipped")
+
+
 def _kvantum_config(target: str, dry_run: bool, switched: list[str], label: str) -> None:
     theme = "SlabDark" if target == "dark" else "SlabLight"
     if dry_run:
@@ -713,6 +911,10 @@ def switch_mode(target: str, *, no_wallpaper: bool = False, dry_run: bool = Fals
     live_ok = _live_session_allowed()
     _kwrite("kdeglobals", "Icons", "Theme", icons, dry_run, switched, "icons")
     _cursor_theme(target, dry_run, switched)
+    kvantummanager = shutil.which("kvantummanager")
+    if kvantummanager is not None:
+        _run([kvantummanager, "--set", scheme], dry_run, switched, "kvantum")
+    _kvantum_config(target, dry_run, switched, "kvantum-config")
     apply_scheme = shutil.which("plasma-apply-colorscheme")
     if apply_scheme is not None and (dry_run or live_ok):
         _run([apply_scheme, scheme], dry_run, switched, "colorscheme")
@@ -724,13 +926,11 @@ def switch_mode(target: str, *, no_wallpaper: bool = False, dry_run: bool = Fals
             _run([theme_binary, slug], dry_run, switched, "plasma-style")
         else:
             switched.append("plasma-style:skipped")
-    kvantummanager = shutil.which("kvantummanager")
-    if kvantummanager is not None:
-        _run([kvantummanager, "--set", scheme], dry_run, switched, "kvantum")
-    _kvantum_config(target, dry_run, switched, "kvantum-config")
+    _bounce_kvantum_style(dry_run, live_ok, switched)
     _kwrite("kdeglobals", "KDE", "LookAndFeelPackage", lnf, dry_run, switched, "lookandfeel")
     _kwrite("ksplashrc", "KSplash", "Theme", lnf, dry_run, switched, "splash")
     _kwrite("kscreenlockerrc", "Daemon", "Theme", lnf, dry_run, switched, "lockscreen")
+    _kwrite("kwinrc", "org.kde.kdecoration2", "library", "org.kde.kwin.aurorae.v2", dry_run, switched, "aurorae-library")
     _kwrite("kwinrc", "org.kde.kdecoration2", "theme", aurorae, dry_run, switched, "aurorae")
     _kwrite("kwinrc", "TabBox", "LayoutName", slug, dry_run, switched, "tabbox")
     _kwrite("plasmanotifyrc", "Notifications", "PopupPosition", "TopRight", dry_run, switched, "notification-popup-position")
@@ -741,6 +941,7 @@ def switch_mode(target: str, *, no_wallpaper: bool = False, dry_run: bool = Fals
         else:
             switched.append("kwin-reconfigure:skipped")
     _konsole_profile(target, dry_run, switched)
+    _konsole_live_reload(target, dry_run, switched)
     _gtk_css(target, dry_run, switched)
     _gtk_settings_ini(target, dry_run, switched)
     _gsettings_sync(target, dry_run, switched)

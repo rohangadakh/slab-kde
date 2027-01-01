@@ -309,7 +309,7 @@ def _svg_transparent_panel_background() -> bytes:
         y = 55 + idx * 45
         _emit_transparent_box(doc, direction, 10, y, spec)
         _emit_transparent_box(doc, f"{direction}-shadow", 55, y, spec)
-    doc.add_margins("", 10, 225, 4, 4, 1, 4)
+    doc.add_margins("", 10, 225, 4, 4, 4, 4)
     doc.add_hint_stretch_borders(10, 240)
     return doc.to_bytes()
 
@@ -1156,11 +1156,12 @@ def _svg_viewitem(c: dict[str, str], rad: dict[str, Any], g: dict[str, Any]) -> 
 
 
 def _svg_menubaritem(c: dict[str, str], rad: dict[str, Any], g: dict[str, Any]) -> bytes:
-    doc = SvgDocument(200, 180)
+    doc = SvgDocument(200, 176)
     bw = g["border_sm"]
     r = rad["radius_control"]
-    corner = max(r + bw + 2, 12)
-    spec = NineSliceSpec(corner, corner, corner, corner, 24, 20)
+    corner_x = max(r + bw + 2, 12)
+    corner_y = max(r + bw + 9, 19)
+    spec = NineSliceSpec(corner_x, corner_y, corner_x, corner_y, 24, 6)
     doc.add_hint_stretch_borders(10, 10)
 
     _emit_transparent_box(doc, "normal", 10, 26, spec)
@@ -1183,7 +1184,7 @@ def _svg_menubaritem(c: dict[str, str], rad: dict[str, Any], g: dict[str, Any]) 
             border_color=bd,
             border_w=bw,
             radius=r,
-            inset=(2, 1),
+            inset=(2, 7),
         )
         doc.add_margins(st, 60, y, 6, 10, 6, 10)
     return doc.to_bytes()

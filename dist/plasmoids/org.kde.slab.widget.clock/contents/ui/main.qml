@@ -38,6 +38,7 @@ PlasmoidItem {
     }
     property date nowDate: new Date()
     property bool colonOn: true
+    property real pendingSaveUntil: 0
     readonly property bool use24Hour: Plasmoid.configuration.use24Hour !== false
     readonly property int hourRaw: nowDate.getHours()
     readonly property int hour12: hourRaw % 12 === 0 ? 12 : hourRaw % 12
@@ -47,14 +48,43 @@ PlasmoidItem {
     readonly property string weekdayText: Qt.formatDate(nowDate, "ddd").toUpperCase()
     readonly property string monthText: Qt.formatDate(nowDate, "MMM").toUpperCase()
     function saveClockFormat(nextUse24) {
+        pendingSaveUntil = Date.now() + 2500
         var code = "import json,os,sys,tempfile\nd=os.path.join(os.environ.get('XDG_STATE_HOME',os.path.expanduser('~/.local/state')),'slab-light')\nos.makedirs(d,exist_ok=True)\np=os.path.join(d,'clock_format.json')\ndata=json.dumps({'use24Hour':sys.stdin.read().strip()=='true'}).encode('utf-8')\nfd,t=tempfile.mkstemp(dir=d,prefix='.clock_format.',suffix='.tmp')\ntry:\n with os.fdopen(fd,'wb') as fh:\n  fd=-1\n  fh.write(data)\n  fh.flush()\n  os.fsync(fh.fileno())\n os.replace(t,p)\nexcept BaseException:\n if fd>=0:\n  os.close(fd)\n try:\n  os.unlink(t)\n except OSError:\n  pass\n raise\n"
         clockFmtDs.connectSource("printf '%s' " + shellQuote(nextUse24 ? "true" : "false") + " | python3 -c " + shellQuote(code))
+    }
+    function refreshClockFormat() {
+        if (Date.now() < pendingSaveUntil) return
+        var code = "import json,os\np=os.path.join(os.environ.get('XDG_STATE_HOME',os.path.expanduser('~/.local/state')),'slab-light','clock_format.json')\nprint(json.dumps({'use24Hour':bool(json.load(open(p)).get('use24Hour',True))}) if os.path.isfile(p) else '')\n"
+        clockFmtReadDs.connectSource("python3 -c " + shellQuote(code))
     }
     Plasma5Support.DataSource {
         id: clockFmtDs
         engine: "executable"
         connectedSources: []
         onNewData: function(sourceName, data) { disconnectSource(sourceName) }
+    }
+    Plasma5Support.DataSource {
+        id: clockFmtReadDs
+        engine: "executable"
+        connectedSources: []
+        onNewData: function(sourceName, data) {
+            var raw = (data && data["stdout"]) ? String(data["stdout"]).trim() : ""
+            disconnectSource(sourceName)
+            if (raw.length === 0 || Date.now() < root.pendingSaveUntil) return
+            try {
+                var obj = JSON.parse(raw)
+                if (obj && typeof obj.use24Hour === "boolean" && obj.use24Hour !== root.use24Hour) {
+                    Plasmoid.configuration.use24Hour = obj.use24Hour
+                }
+            } catch (e) {}
+        }
+    }
+    Timer {
+        interval: 2000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: root.refreshClockFormat()
     }
     Timer {
         interval: 1000

@@ -565,6 +565,7 @@ Item {
         function openOverlay() {
             wasActivated = false
             isOpen = true
+            runHubConfig("get")
             refreshClock()
             hubAnim.stop()
             hubAnim.from = openProgress
@@ -967,7 +968,10 @@ Item {
         function applyHubConfig(obj) {
             if (!obj || typeof obj !== "object") return
             if (obj.temp_unit === "C" || obj.temp_unit === "F") cfgTempUnit = obj.temp_unit
-            if (typeof obj.clock_24 === "boolean") cfgClock24 = obj.clock_24
+            if (typeof obj.clock_24 === "boolean") {
+                cfgClock24 = obj.clock_24
+                refreshClock()
+            }
             if (typeof obj.close_on_launch === "boolean") cfgCloseOnLaunch = obj.close_on_launch
             if (typeof obj.compact_cards === "boolean") cfgCompactCards = obj.compact_cards
             if (obj.modules && typeof obj.modules === "object") {

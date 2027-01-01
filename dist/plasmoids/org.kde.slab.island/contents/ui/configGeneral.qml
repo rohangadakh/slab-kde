@@ -12,6 +12,7 @@ KCM.SimpleKCM {
     property alias cfg_enablePrivacy: privacyCheck.checked
     property alias cfg_weatherCity: cityField.text
     property alias cfg_autoReturnSeconds: autoReturnSpin.value
+    property alias cfg_clockFormat: clockFmtCombo.currentValue
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
@@ -46,6 +47,17 @@ KCM.SimpleKCM {
             renderType: Text.NativeRendering
             opacity: 0.78
             text: "Auto-location uses IP geolocation (get.geojs.io / ipwho.is) and Open-Meteo. Setting a manual city disables IP lookup."
+        }
+        QQC2.ComboBox {
+            id: clockFmtCombo
+            Kirigami.FormData.label: "Clock format:"
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: "Follow Clock Widget / System", value: "auto" },
+                { text: "24-hour (14:30)", value: "24h" },
+                { text: "12-hour (2:30 PM)", value: "12h" }
+            ]
         }
         QQC2.SpinBox {
             id: autoReturnSpin

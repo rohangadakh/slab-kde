@@ -77,9 +77,22 @@ PlasmoidItem {
     property bool locale12Hour: false
     property bool clockFormatKnown: false
     property bool clockFormatUse24: true
-    readonly property bool use24HourClock: clockFormatKnown ? clockFormatUse24 : !locale12Hour
+    property bool clockFmtReady: false
+    readonly property string clockFormatPref: String(Plasmoid.configuration.clockFormat || "auto")
+    readonly property bool use24HourClock: clockFormatPref === "24h" ? true : (clockFormatPref === "12h" ? false : (clockFormatKnown ? clockFormatUse24 : !locale12Hour))
     readonly property bool is12Hour: !use24HourClock
     readonly property string ampmText: clockHour24 < 12 ? "AM" : "PM"
+    onClockFormatPrefChanged: {
+        if (clockFormatPref === "24h" || clockFormatPref === "12h") {
+            var nextUse24 = (clockFormatPref === "24h")
+            root.clockFormatKnown = true
+            root.clockFormatUse24 = nextUse24
+            if (root.clockFmtReady) {
+                root.saveClockFormat(nextUse24)
+            }
+        }
+        root.syncClockDisplay(new Date())
+    }
     property string dateShortText: Qt.formatDate(new Date(), "MMM dd").toUpperCase()
     property string focusedMode: "calendar"
     property string activeTab: "calendar"
@@ -321,6 +334,43 @@ PlasmoidItem {
     function refreshClockFormat() {
         var code = "import os,json,sys; p=os.path.join(os.environ.get('XDG_STATE_HOME', os.path.expanduser('~/.local/state')), 'slab-light', 'clock_format.json'); print(json.dumps({'use24Hour': json.load(open(p)).get('use24Hour', True)}) if os.path.isfile(p) else '')"
         clockFormatDs.connectSource("python3 -c " + shellQuote(code))
+    }
+    function saveClockFormat(nextUse24) {
+        var code = "import json,os,sys,tempfile
+d=os.path.join(os.environ.get('XDG_STATE_HOME',os.path.expanduser('~/.local/state')),'slab-light')
+os.makedirs(d,exist_ok=True)
+p=os.path.join(d,'clock_format.json')
+data=json.dumps({'use24Hour':sys.stdin.read().strip()=='true'}).encode('utf-8')
+fd,t=tempfile.mkstemp(dir=d,prefix='.clock_format.',suffix='.tmp')
+try:
+ with os.fdopen(fd,'wb') as fh:
+  fd=-1
+  fh.write(data)
+  fh.flush()
+  os.fsync(fh.fileno())
+ os.replace(t,p)
+except BaseException:
+ if fd>=0:
+  os.close(fd)
+ try:
+  os.unlink(t)
+ except OSError:
+  pass
+ raise
+"
+        clockFormatDs.connectSource("printf '%s' " + (nextUse24 ? "true" : "false") + " | python3 -c " + shellQuote(code))
+    }
+    function syncClockDisplay(now) {
+        root.clockHour24 = now.getHours()
+        root.locale12Hour = root.detect12Hour(now)
+        if (root.is12Hour) {
+            var h12 = now.getHours() % 12
+            if (h12 === 0) h12 = 12
+            root.clockText = h12 + ":" + Qt.formatTime(now, "mm")
+        } else {
+            root.clockText = Qt.formatTime(now, "HH:mm")
+        }
+        root.dateShortText = Qt.formatDate(now, "MMM dd").toUpperCase()
     }
     function pad2(v) {
         return v < 10 ? ("0" + v) : String(v)
@@ -638,6 +688,8 @@ PlasmoidItem {
         rebuildCalendar(true)
         root.locale12Hour = root.detect12Hour(new Date())
         root.refreshClockFormat()
+        root.clockFmtReady = true
+        root.syncClockDisplay(new Date())
         syncMediaCache()
         if (Plasmoid.location === PlasmaCore.Types.Floating) {
             root.expanded = true
@@ -666,10 +718,19 @@ PlasmoidItem {
         }
     }
 
+    Timer {
+        id: clockFmtPollTimer
+        interval: 2000
+        running: true
+        repeat: true
+        onTriggered: root.refreshClockFormat()
+    }
+
     onExpandedChanged: {
         if (root.expanded) {
             weatherDeferredTimer.restart()
             plannerDeferredTimer.restart()
+            root.refreshClockFormat()
         } else {
             weatherDeferredTimer.stop()
             plannerDeferredTimer.stop()
@@ -1065,16 +1126,7 @@ PlasmoidItem {
         repeat: true
         onTriggered: {
             var now = new Date()
-            root.clockHour24 = now.getHours()
-            root.locale12Hour = root.detect12Hour(now)
-            if (root.is12Hour) {
-                var h12 = now.getHours() % 12
-                if (h12 === 0) h12 = 12
-                root.clockText = h12 + ":" + Qt.formatTime(now, "mm")
-            } else {
-                root.clockText = Qt.formatTime(now, "HH:mm")
-            }
-            root.dateShortText = Qt.formatDate(now, "MMM dd").toUpperCase()
+            root.syncClockDisplay(now)
             var minKey = Qt.formatDateTime(now, "yyyy-MM-dd HH:mm")
             if (root.reminderBootDone && minKey !== root.lastCheckedMinute) {
                 root.lastCheckedMinute = minKey
@@ -1971,9 +2023,9 @@ PlasmoidItem {
 
         function popupNeedsSync(win) {
             if (!win) return false
+            var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating
             if (win.removeBorderStrategy !== undefined && win.removeBorderStrategy !== 0) return true
-            if (win.floating !== undefined && !win.floating) return true
-            if (win.margin !== undefined && Number(win.margin) !== 8) return true
+            if (win.floating !== undefined && Boolean(win.floating) !== wantFloating) return true
             if (win.animated !== undefined && !win.animated) return true
             return false
         }
@@ -1981,14 +2033,12 @@ PlasmoidItem {
         function enforceRoundedPopup() {
             var w = popupBody.Window.window
             if (!w) return
+            var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating
             if (w.removeBorderStrategy !== undefined && w.removeBorderStrategy !== 0) {
                 w.removeBorderStrategy = 0
             }
-            if (w.floating !== undefined && !w.floating) {
-                w.floating = true
-            }
-            if (w.margin !== undefined && Number(w.margin) !== 8) {
-                w.margin = 8
+            if (w.floating !== undefined && Boolean(w.floating) !== wantFloating) {
+                w.floating = wantFloating
             }
             if (w.animated !== undefined && !w.animated) {
                 w.animated = true

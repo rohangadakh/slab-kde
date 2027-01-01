@@ -198,10 +198,10 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "progressbar_thickness=12",
         "composite=true",
         "menu_shadow_depth=0",
-        "shadowless_popup=true",
+        "shadowless_popup=false",
         "menu_blur_radius=0",
         "tooltip_blur_radius=0",
-        f"tooltip_shadow_depth={sh_m}",
+        "tooltip_shadow_depth=0",
         "splitter_width=1",
         "scroll_width=6",
         "scroll_min_extent=36",
@@ -241,7 +241,7 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "scrollbar_in_view=false",
         "menu_separator_height=9",
         "spread_menuitems=true",
-        "submenu_overlap=2",
+        "submenu_overlap=0",
         "submenu_delay=120",
         "tooltip_delay=-1",
         "",
@@ -447,8 +447,8 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "text.margin.right=6",
         "text.margin.top=2",
         "text.margin.bottom=2",
-        "frame.top=6",
-        "frame.bottom=6",
+        "frame.top=10",
+        "frame.bottom=10",
         "frame.left=12",
         "frame.right=12",
         f"text.normal.color={c['ink'] if m['slug'].endswith('dark') else c['ink_inactive']}",
@@ -642,10 +642,10 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "text.margin.bottom=1",
         "text.margin.left=8",
         "text.margin.right=10",
-        "frame.top=6",
-        "frame.bottom=6",
-        "frame.left=8",
-        "frame.right=8",
+        "frame.top=8",
+        "frame.bottom=8",
+        "frame.left=10",
+        "frame.right=10",
         "frame.expansion=0",
         "min_height=0",
         "min_width=0",
@@ -668,10 +668,10 @@ def build_kvconfig(tokens: dict[str, Any]) -> str:
         "frame=true",
         "frame.element=menuitem",
         "interior.element=menuitem",
-        "frame.top=6",
-        "frame.bottom=6",
-        "frame.left=8",
-        "frame.right=8",
+        "frame.top=8",
+        "frame.bottom=8",
+        "frame.left=10",
+        "frame.right=10",
         "text.margin.left=6",
         "text.margin.right=6",
         f"text.normal.color={c['ink']}",
@@ -883,8 +883,8 @@ def build_kvantum_svg(tokens: dict[str, Any]) -> bytes:
     spec_r4 = NineSliceSpec(c_micro, c_micro, c_micro, c_micro, 18, 18)
     spec_scroll = NineSliceSpec(6, 6, 6, 6, 16, 16)
     spec_line = NineSliceSpec(2, 2, 2, 2, 24, 24)
-    spec_tab = NineSliceSpec(14, 14, 14, 14, 24, 24)
-    spec_mi = NineSliceSpec(6, 6, 6, 6, 24, 16)
+    spec_tab = NineSliceSpec(12, 10, 12, 10, 24, 24)
+    spec_mi = NineSliceSpec(10, 8, 10, 8, 24, 16)
 
     for pfx, ox, spec, fill, bcol, shad, shift in (
         ("button-normal", 10, spec_btn_up, c["surface"], "#C9C0B3", None, (0, 0)),
@@ -963,14 +963,18 @@ def build_kvantum_svg(tokens: dict[str, Any]) -> bytes:
     _emit_kv_rounded(doc, "dock-focused", 290, 125, spec_line, fill=c["canvas"], border_col=c["canvas"], borders=(0, 0, 0, 0), radius=0)
 
     is_dark_kv = tokens.get("dark") if tokens["meta"]["slug"].endswith("dark") else None
-    tab_act_fill = c["selection_bg"] if is_dark_kv else c["accent_secondary"]
+    tab_norm_fill = c["canvas"] if is_dark_kv else c["canvas_alt"]
+    tab_norm_border = c["frame_subtle"] if is_dark_kv else "#C9C0B3"
+    tab_foc_fill = c["surface_alt"] if is_dark_kv else c["surface_hover"]
+    tab_foc_border = "#8C8375" if is_dark_kv else ink
+    tab_act_fill = "#3D3418" if is_dark_kv else c["accent_secondary"]
     tab_act_border = c["selection_border"] if is_dark_kv else ink
-    _emit_kv_rounded(doc, "tab-normal", 10, 180, spec_tab, fill=c["canvas_alt"], border_col="#C9C0B3", borders=(b_sm, b_sm, b_sm, b_sm), radius=r_kv, inset=(4, 4), round_bottom=True)
-    _emit_kv_rounded(doc, "tab-focused", 65, 180, spec_tab, fill=c["surface_hover"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=r_kv, inset=(4, 4), round_bottom=True)
-    _emit_kv_rounded(doc, "tab-toggled", 120, 180, spec_tab, fill=tab_act_fill, border_col=tab_act_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=r_kv, inset=(4, 4), round_bottom=True)
-    _emit_kv_rounded(doc, "floating-tab-normal", 175, 180, spec_tab, fill=c["canvas_alt"], border_col="#C9C0B3", borders=(b_sm, b_sm, b_sm, b_sm), radius=r_kv, inset=(4, 4), round_bottom=True)
-    _emit_kv_rounded(doc, "floating-tab-focused", 230, 180, spec_tab, fill=c["surface_hover"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=r_kv, inset=(4, 4), round_bottom=True)
-    _emit_kv_rounded(doc, "floating-tab-toggled", 285, 180, spec_tab, fill=tab_act_fill, border_col=tab_act_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=r_kv, inset=(4, 4), round_bottom=True)
+    _emit_kv_rounded(doc, "tab-normal", 10, 180, spec_tab, fill=tab_norm_fill, border_col=tab_norm_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=6, inset=(4, 2), round_bottom=True)
+    _emit_kv_rounded(doc, "tab-focused", 65, 180, spec_tab, fill=tab_foc_fill, border_col=tab_foc_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=6, inset=(4, 2), round_bottom=True)
+    _emit_kv_rounded(doc, "tab-toggled", 120, 180, spec_tab, fill=tab_act_fill, border_col=tab_act_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=6, inset=(4, 2), round_bottom=True)
+    _emit_kv_rounded(doc, "floating-tab-normal", 175, 180, spec_tab, fill=tab_norm_fill, border_col=tab_norm_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=6, inset=(4, 2), round_bottom=True)
+    _emit_kv_rounded(doc, "floating-tab-focused", 230, 180, spec_tab, fill=tab_foc_fill, border_col=tab_foc_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=6, inset=(4, 2), round_bottom=True)
+    _emit_kv_rounded(doc, "floating-tab-toggled", 285, 180, spec_tab, fill=tab_act_fill, border_col=tab_act_border, borders=(b_sm, b_sm, b_sm, b_sm), radius=6, inset=(4, 2), round_bottom=True)
     _emit_kv_rounded(doc, "tabframe-normal", 340, 180, spec_r8, fill=c["surface"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=r_card, transparent_center=True)
     _emit_kv_rounded(doc, "tabbarFrame-normal", 395, 180, spec_line, fill=c["surface"], border_col=ink, borders=(0, 0, 0, b_sm), radius=0)
 
@@ -989,10 +993,10 @@ def build_kvantum_svg(tokens: dict[str, Any]) -> bytes:
     _emit_kv_rounded(doc, "menu-normal", 235, 290, spec_r8, fill=c["canvas"], border_col=ink, borders=(b_md, b_md, b_md, b_md), radius=r_card)
     doc.add_rect(290, 290, 28, 28, "#000000", fill_opacity="0", stroke_opacity="0", element_id="menu-shadow")
 
-    _emit_kv_rounded(doc, "menuitem-normal", 360, 290, spec_mi, fill=c["canvas"], border_col=c["canvas"], borders=(0, 0, 0, 0), radius=4, transparent_center=True)
-    _emit_kv_rounded(doc, "menuitem-focused", 415, 290, spec_mi, fill=c["surface_hover"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=4)
-    _emit_kv_rounded(doc, "menuitem-pressed", 470, 290, spec_mi, fill=c["accent_secondary"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=4)
-    _emit_kv_rounded(doc, "menuitem-toggled", 525, 290, spec_mi, fill=c["surface_hover"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=4)
+    _emit_kv_rounded(doc, "menuitem-normal", 330, 290, spec_mi, fill=c["canvas"], border_col=c["canvas"], borders=(0, 0, 0, 0), radius=5, inset=(3, 1), transparent_center=True)
+    _emit_kv_rounded(doc, "menuitem-focused", 380, 290, spec_mi, fill=c["surface_hover"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=5, inset=(3, 1))
+    _emit_kv_rounded(doc, "menuitem-pressed", 430, 290, spec_mi, fill=c["accent_secondary"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=5, inset=(3, 1))
+    _emit_kv_rounded(doc, "menuitem-toggled", 480, 290, spec_mi, fill=c["surface_hover"], border_col=ink, borders=(b_sm, b_sm, b_sm, b_sm), radius=5, inset=(3, 1))
     _emit_kv_rounded(doc, "menubar-normal", 565, 290, spec_line, fill=c["canvas"], border_col=c["canvas"], borders=(0, 0, 0, 0), radius=0, accent_bar=("bottom", 1, c["frame_subtle"]))
     tooltip_bg = c["surface_topbar"] if is_dark_kv else c["canvas"]
     _emit_kv_rounded(doc, "tooltip-normal", 620, 290, spec_r6, fill=tooltip_bg, border_col=ink, borders=(b_md, b_md, b_md, b_md), radius=r_kv)

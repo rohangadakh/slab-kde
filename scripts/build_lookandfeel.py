@@ -276,6 +276,7 @@ Item {{
 
     property string clockHour: "00"
     property string clockMinute: "00"
+    property string clockAmPm: ""
     property string clockWeekday: "MONDAY"
     property string clockMonthDay: "DEC 14"
 
@@ -304,9 +305,26 @@ Item {{
         ? ("file://" + String(kscreenlocker_userImage).split("/").map(encodeURIComponent).join("/"))
         : ""
 
+    function detect12Hour(now) {{
+        try {{
+            const s = Qt.formatTime(now, Locale.ShortFormat)
+            return s.indexOf("AP") >= 0 || s.indexOf("ap") >= 0
+        }} catch (e) {{
+            return false
+        }}
+    }}
+
     function updateClock() {{
         const now = new Date()
-        clockHour = String(now.getHours()).padStart(2, "0")
+        const hr = now.getHours()
+        if (detect12Hour(now)) {{
+            const h12 = hr % 12 === 0 ? 12 : hr % 12
+            clockHour = String(h12).padStart(2, "0")
+            clockAmPm = hr < 12 ? "AM" : "PM"
+        }} else {{
+            clockHour = String(hr).padStart(2, "0")
+            clockAmPm = ""
+        }}
         clockMinute = String(now.getMinutes()).padStart(2, "0")
         const days = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"]
         const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -574,6 +592,37 @@ Item {{
                         color: "#1C1B19"
                         font.family: uiRoot.monoFont
                         font.pixelSize: 30
+                        font.bold: true
+                        renderType: Text.NativeRendering
+                    }}
+                }}
+            }}
+
+            Item {{
+                visible: uiRoot.clockAmPm.length > 0
+                width: 35
+                height: 61
+                Rectangle {{
+                    x: 3
+                    y: 3
+                    width: 32
+                    height: 58
+                    radius: 10
+                    color: uiRoot.shadowColor
+                }}
+                Rectangle {{
+                    width: 32
+                    height: 58
+                    radius: 10
+                    color: uiRoot.surfaceColor
+                    border.width: 2
+                    border.color: uiRoot.frameColor
+                    Text {{
+                        anchors.centerIn: parent
+                        text: uiRoot.clockAmPm
+                        color: uiRoot.inkColor
+                        font.family: uiRoot.monoFont
+                        font.pixelSize: 12
                         font.bold: true
                         renderType: Text.NativeRendering
                     }}

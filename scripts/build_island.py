@@ -174,6 +174,9 @@ def build_main_xml(tokens: dict[str, Any]) -> str:
     <entry name="autoReturnSeconds" type="Int">
       <default>15</default>
     </entry>
+    <entry name="clockFormat" type="String">
+      <default>auto</default>
+    </entry>
   </group>
 </kcfg>
 """
@@ -209,6 +212,7 @@ KCM.SimpleKCM {{
     property alias cfg_enablePrivacy: privacyCheck.checked
     property alias cfg_weatherCity: cityField.text
     property alias cfg_autoReturnSeconds: autoReturnSpin.value
+    property alias cfg_clockFormat: clockFmtCombo.currentValue
 
     Kirigami.FormLayout {{
         QQC2.ComboBox {{
@@ -243,6 +247,17 @@ KCM.SimpleKCM {{
             renderType: Text.NativeRendering
             opacity: 0.78
             text: "Auto-location uses IP geolocation (get.geojs.io / ipwho.is) and Open-Meteo. Setting a manual city disables IP lookup."
+        }}
+        QQC2.ComboBox {{
+            id: clockFmtCombo
+            Kirigami.FormData.label: "Clock format:"
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                {{ text: "Follow Clock Widget / System", value: "auto" }},
+                {{ text: "24-hour (14:30)", value: "24h" }},
+                {{ text: "12-hour (2:30 PM)", value: "12h" }}
+            ]
         }}
         QQC2.SpinBox {{
             id: autoReturnSpin
@@ -884,9 +899,22 @@ PlasmoidItem {{
     property bool locale12Hour: false
     property bool clockFormatKnown: false
     property bool clockFormatUse24: true
-    readonly property bool use24HourClock: clockFormatKnown ? clockFormatUse24 : !locale12Hour
+    property bool clockFmtReady: false
+    readonly property string clockFormatPref: String(Plasmoid.configuration.clockFormat || "auto")
+    readonly property bool use24HourClock: clockFormatPref === "24h" ? true : (clockFormatPref === "12h" ? false : (clockFormatKnown ? clockFormatUse24 : !locale12Hour))
     readonly property bool is12Hour: !use24HourClock
     readonly property string ampmText: clockHour24 < 12 ? "AM" : "PM"
+    onClockFormatPrefChanged: {{
+        if (clockFormatPref === "24h" || clockFormatPref === "12h") {{
+            var nextUse24 = (clockFormatPref === "24h")
+            root.clockFormatKnown = true
+            root.clockFormatUse24 = nextUse24
+            if (root.clockFmtReady) {{
+                root.saveClockFormat(nextUse24)
+            }}
+        }}
+        root.syncClockDisplay(new Date())
+    }}
     property string dateShortText: Qt.formatDate(new Date(), "MMM dd").toUpperCase()
     property string focusedMode: "calendar"
     property string activeTab: "calendar"
@@ -1128,6 +1156,22 @@ PlasmoidItem {{
     function refreshClockFormat() {{
         var code = "import os,json,sys; p=os.path.join(os.environ.get('XDG_STATE_HOME', os.path.expanduser('~/.local/state')), 'slab-light', 'clock_format.json'); print(json.dumps({{'use24Hour': json.load(open(p)).get('use24Hour', True)}}) if os.path.isfile(p) else '')"
         clockFormatDs.connectSource("python3 -c " + shellQuote(code))
+    }}
+    function saveClockFormat(nextUse24) {{
+        var code = "import json,os,sys,tempfile\nd=os.path.join(os.environ.get('XDG_STATE_HOME',os.path.expanduser('~/.local/state')),'slab-light')\nos.makedirs(d,exist_ok=True)\np=os.path.join(d,'clock_format.json')\ndata=json.dumps({{'use24Hour':sys.stdin.read().strip()=='true'}}).encode('utf-8')\nfd,t=tempfile.mkstemp(dir=d,prefix='.clock_format.',suffix='.tmp')\ntry:\n with os.fdopen(fd,'wb') as fh:\n  fd=-1\n  fh.write(data)\n  fh.flush()\n  os.fsync(fh.fileno())\n os.replace(t,p)\nexcept BaseException:\n if fd>=0:\n  os.close(fd)\n try:\n  os.unlink(t)\n except OSError:\n  pass\n raise\n"
+        clockFormatDs.connectSource("printf '%s' " + (nextUse24 ? "true" : "false") + " | python3 -c " + shellQuote(code))
+    }}
+    function syncClockDisplay(now) {{
+        root.clockHour24 = now.getHours()
+        root.locale12Hour = root.detect12Hour(now)
+        if (root.is12Hour) {{
+            var h12 = now.getHours() % 12
+            if (h12 === 0) h12 = 12
+            root.clockText = h12 + ":" + Qt.formatTime(now, "mm")
+        }} else {{
+            root.clockText = Qt.formatTime(now, "HH:mm")
+        }}
+        root.dateShortText = Qt.formatDate(now, "MMM dd").toUpperCase()
     }}
     function pad2(v) {{
         return v < 10 ? ("0" + v) : String(v)
@@ -1445,6 +1489,8 @@ PlasmoidItem {{
         rebuildCalendar(true)
         root.locale12Hour = root.detect12Hour(new Date())
         root.refreshClockFormat()
+        root.clockFmtReady = true
+        root.syncClockDisplay(new Date())
         syncMediaCache()
         if (Plasmoid.location === PlasmaCore.Types.Floating) {{
             root.expanded = true
@@ -1473,10 +1519,19 @@ PlasmoidItem {{
         }}
     }}
 
+    Timer {{
+        id: clockFmtPollTimer
+        interval: 2000
+        running: true
+        repeat: true
+        onTriggered: root.refreshClockFormat()
+    }}
+
     onExpandedChanged: {{
         if (root.expanded) {{
             weatherDeferredTimer.restart()
             plannerDeferredTimer.restart()
+            root.refreshClockFormat()
         }} else {{
             weatherDeferredTimer.stop()
             plannerDeferredTimer.stop()
@@ -1872,16 +1927,7 @@ PlasmoidItem {{
         repeat: true
         onTriggered: {{
             var now = new Date()
-            root.clockHour24 = now.getHours()
-            root.locale12Hour = root.detect12Hour(now)
-            if (root.is12Hour) {{
-                var h12 = now.getHours() % 12
-                if (h12 === 0) h12 = 12
-                root.clockText = h12 + ":" + Qt.formatTime(now, "mm")
-            }} else {{
-                root.clockText = Qt.formatTime(now, "HH:mm")
-            }}
-            root.dateShortText = Qt.formatDate(now, "MMM dd").toUpperCase()
+            root.syncClockDisplay(now)
             var minKey = Qt.formatDateTime(now, "yyyy-MM-dd HH:mm")
             if (root.reminderBootDone && minKey !== root.lastCheckedMinute) {{
                 root.lastCheckedMinute = minKey
@@ -2778,9 +2824,9 @@ PlasmoidItem {{
 
         function popupNeedsSync(win) {{
             if (!win) return false
+            var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating
             if (win.removeBorderStrategy !== undefined && win.removeBorderStrategy !== 0) return true
-            if (win.floating !== undefined && !win.floating) return true
-            if (win.margin !== undefined && Number(win.margin) !== 8) return true
+            if (win.floating !== undefined && Boolean(win.floating) !== wantFloating) return true
             if (win.animated !== undefined && !win.animated) return true
             return false
         }}
@@ -2788,14 +2834,12 @@ PlasmoidItem {{
         function enforceRoundedPopup() {{
             var w = popupBody.Window.window
             if (!w) return
+            var wantFloating = Plasmoid.location === PlasmaCore.Types.Floating
             if (w.removeBorderStrategy !== undefined && w.removeBorderStrategy !== 0) {{
                 w.removeBorderStrategy = 0
             }}
-            if (w.floating !== undefined && !w.floating) {{
-                w.floating = true
-            }}
-            if (w.margin !== undefined && Number(w.margin) !== 8) {{
-                w.margin = 8
+            if (w.floating !== undefined && Boolean(w.floating) !== wantFloating) {{
+                w.floating = wantFloating
             }}
             if (w.animated !== undefined && !w.animated) {{
                 w.animated = true

@@ -905,268 +905,268 @@
     <rect x="316" y="151" width="2" height="2" rx="0" ry="0" fill="#FBF7F0" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-normal-topleft" inkscape:label="#tab-normal-topleft">
-    <rect x="10" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 22 185 L 24 185 L 24 194 L 15 194 L 15 192 A 7 7 0 0 1 22 185 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 22 184 L 24 184 L 24 194 L 14 194 L 14 192 A 8 8 0 0 1 22 184 Z M 22 186 A 6 6 0 0 0 16 192 L 16 194 L 24 194 L 24 186 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="10" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 20 183 L 22 183 L 22 190 L 15 190 L 15 188 A 5 5 0 0 1 20 183 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 20 182 L 22 182 L 22 190 L 14 190 L 14 188 A 6 6 0 0 1 20 182 Z M 20 184 A 4 4 0 0 0 16 188 L 16 190 L 22 190 L 22 184 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-normal-top" inkscape:label="#tab-normal-top">
-    <rect x="24" y="180" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="24" y="185" width="24" height="9" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="24" y="184" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="22" y="180" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="22" y="183" width="24" height="7" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="22" y="182" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-normal-topright" inkscape:label="#tab-normal-topright">
-    <rect x="48" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 48 185 L 50 185 A 7 7 0 0 1 57 192 L 57 194 L 48 194 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 48 184 L 50 184 A 8 8 0 0 1 58 192 L 58 194 L 48 194 Z M 48 186 L 48 194 L 56 194 L 56 192 A 6 6 0 0 0 50 186 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="46" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 46 183 L 48 183 A 5 5 0 0 1 53 188 L 53 190 L 46 190 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 46 182 L 48 182 A 6 6 0 0 1 54 188 L 54 190 L 46 190 Z M 46 184 L 46 190 L 52 190 L 52 188 A 4 4 0 0 0 48 184 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-normal-left" inkscape:label="#tab-normal-left">
-    <rect x="10" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="15" y="194" width="9" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="14" y="194" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="10" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="15" y="190" width="7" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="14" y="190" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-normal" inkscape:label="#tab-normal">
-    <rect x="24" y="194" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="24" y="194" width="24" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="22" y="190" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="22" y="190" width="24" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-normal-right" inkscape:label="#tab-normal-right">
-    <rect x="48" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="48" y="194" width="9" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="56" y="194" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="46" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="46" y="190" width="7" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="52" y="190" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-normal-bottomleft" inkscape:label="#tab-normal-bottomleft">
-    <rect x="10" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 15 218 L 24 218 L 24 227 L 22 227 A 7 7 0 0 1 15 220 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 14 218 L 24 218 L 24 228 L 22 228 A 8 8 0 0 1 14 220 Z M 16 218 L 16 220 A 6 6 0 0 0 22 226 L 24 226 L 24 218 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="10" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 15 214 L 22 214 L 22 221 L 20 221 A 5 5 0 0 1 15 216 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 14 214 L 22 214 L 22 222 L 20 222 A 6 6 0 0 1 14 216 Z M 16 214 L 16 216 A 4 4 0 0 0 20 220 L 22 220 L 22 214 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-normal-bottom" inkscape:label="#tab-normal-bottom">
-    <rect x="24" y="218" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="24" y="218" width="24" height="9" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="24" y="226" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="22" y="214" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="22" y="214" width="24" height="7" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="22" y="220" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-normal-bottomright" inkscape:label="#tab-normal-bottomright">
-    <rect x="48" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 48 218 L 57 218 L 57 220 A 7 7 0 0 1 50 227 L 48 227 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 48 218 L 58 218 L 58 220 A 8 8 0 0 1 50 228 L 48 228 Z M 48 218 L 48 226 L 50 226 A 6 6 0 0 0 56 220 L 56 218 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="46" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 46 214 L 53 214 L 53 216 A 5 5 0 0 1 48 221 L 46 221 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 46 214 L 54 214 L 54 216 A 6 6 0 0 1 48 222 L 46 222 Z M 46 214 L 46 220 L 48 220 A 4 4 0 0 0 52 216 L 52 214 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-focused-topleft" inkscape:label="#tab-focused-topleft">
-    <rect x="65" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 77 185 L 79 185 L 79 194 L 70 194 L 70 192 A 7 7 0 0 1 77 185 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 77 184 L 79 184 L 79 194 L 69 194 L 69 192 A 8 8 0 0 1 77 184 Z M 77 186 A 6 6 0 0 0 71 192 L 71 194 L 79 194 L 79 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="65" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 75 183 L 77 183 L 77 190 L 70 190 L 70 188 A 5 5 0 0 1 75 183 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 75 182 L 77 182 L 77 190 L 69 190 L 69 188 A 6 6 0 0 1 75 182 Z M 75 184 A 4 4 0 0 0 71 188 L 71 190 L 77 190 L 77 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-focused-top" inkscape:label="#tab-focused-top">
-    <rect x="79" y="180" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="79" y="185" width="24" height="9" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="79" y="184" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="77" y="180" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="77" y="183" width="24" height="7" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="77" y="182" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-focused-topright" inkscape:label="#tab-focused-topright">
-    <rect x="103" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 103 185 L 105 185 A 7 7 0 0 1 112 192 L 112 194 L 103 194 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 103 184 L 105 184 A 8 8 0 0 1 113 192 L 113 194 L 103 194 Z M 103 186 L 103 194 L 111 194 L 111 192 A 6 6 0 0 0 105 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="101" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 101 183 L 103 183 A 5 5 0 0 1 108 188 L 108 190 L 101 190 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 101 182 L 103 182 A 6 6 0 0 1 109 188 L 109 190 L 101 190 Z M 101 184 L 101 190 L 107 190 L 107 188 A 4 4 0 0 0 103 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-focused-left" inkscape:label="#tab-focused-left">
-    <rect x="65" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="70" y="194" width="9" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="69" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="65" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="70" y="190" width="7" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="69" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-focused" inkscape:label="#tab-focused">
-    <rect x="79" y="194" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="79" y="194" width="24" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="77" y="190" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="77" y="190" width="24" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-focused-right" inkscape:label="#tab-focused-right">
-    <rect x="103" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="103" y="194" width="9" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="111" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="101" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="101" y="190" width="7" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="107" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-focused-bottomleft" inkscape:label="#tab-focused-bottomleft">
-    <rect x="65" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 70 218 L 79 218 L 79 227 L 77 227 A 7 7 0 0 1 70 220 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 69 218 L 79 218 L 79 228 L 77 228 A 8 8 0 0 1 69 220 Z M 71 218 L 71 220 A 6 6 0 0 0 77 226 L 79 226 L 79 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="65" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 70 214 L 77 214 L 77 221 L 75 221 A 5 5 0 0 1 70 216 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 69 214 L 77 214 L 77 222 L 75 222 A 6 6 0 0 1 69 216 Z M 71 214 L 71 216 A 4 4 0 0 0 75 220 L 77 220 L 77 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-focused-bottom" inkscape:label="#tab-focused-bottom">
-    <rect x="79" y="218" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="79" y="218" width="24" height="9" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="79" y="226" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="77" y="214" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="77" y="214" width="24" height="7" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="77" y="220" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-focused-bottomright" inkscape:label="#tab-focused-bottomright">
-    <rect x="103" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 103 218 L 112 218 L 112 220 A 7 7 0 0 1 105 227 L 103 227 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 103 218 L 113 218 L 113 220 A 8 8 0 0 1 105 228 L 103 228 Z M 103 218 L 103 226 L 105 226 A 6 6 0 0 0 111 220 L 111 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="101" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 101 214 L 108 214 L 108 216 A 5 5 0 0 1 103 221 L 101 221 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 101 214 L 109 214 L 109 216 A 6 6 0 0 1 103 222 L 101 222 Z M 101 214 L 101 220 L 103 220 A 4 4 0 0 0 107 216 L 107 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-toggled-topleft" inkscape:label="#tab-toggled-topleft">
-    <rect x="120" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 132 185 L 134 185 L 134 194 L 125 194 L 125 192 A 7 7 0 0 1 132 185 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 132 184 L 134 184 L 134 194 L 124 194 L 124 192 A 8 8 0 0 1 132 184 Z M 132 186 A 6 6 0 0 0 126 192 L 126 194 L 134 194 L 134 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="120" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 130 183 L 132 183 L 132 190 L 125 190 L 125 188 A 5 5 0 0 1 130 183 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 130 182 L 132 182 L 132 190 L 124 190 L 124 188 A 6 6 0 0 1 130 182 Z M 130 184 A 4 4 0 0 0 126 188 L 126 190 L 132 190 L 132 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-toggled-top" inkscape:label="#tab-toggled-top">
-    <rect x="134" y="180" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="134" y="185" width="24" height="9" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="134" y="184" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="132" y="180" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="132" y="183" width="24" height="7" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="132" y="182" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-toggled-topright" inkscape:label="#tab-toggled-topright">
-    <rect x="158" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 158 185 L 160 185 A 7 7 0 0 1 167 192 L 167 194 L 158 194 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 158 184 L 160 184 A 8 8 0 0 1 168 192 L 168 194 L 158 194 Z M 158 186 L 158 194 L 166 194 L 166 192 A 6 6 0 0 0 160 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="156" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 156 183 L 158 183 A 5 5 0 0 1 163 188 L 163 190 L 156 190 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 156 182 L 158 182 A 6 6 0 0 1 164 188 L 164 190 L 156 190 Z M 156 184 L 156 190 L 162 190 L 162 188 A 4 4 0 0 0 158 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-toggled-left" inkscape:label="#tab-toggled-left">
-    <rect x="120" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="125" y="194" width="9" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="124" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="120" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="125" y="190" width="7" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="124" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-toggled" inkscape:label="#tab-toggled">
-    <rect x="134" y="194" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="134" y="194" width="24" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="132" y="190" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="132" y="190" width="24" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-toggled-right" inkscape:label="#tab-toggled-right">
-    <rect x="158" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="158" y="194" width="9" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="166" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="156" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="156" y="190" width="7" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="162" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-toggled-bottomleft" inkscape:label="#tab-toggled-bottomleft">
-    <rect x="120" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 125 218 L 134 218 L 134 227 L 132 227 A 7 7 0 0 1 125 220 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 124 218 L 134 218 L 134 228 L 132 228 A 8 8 0 0 1 124 220 Z M 126 218 L 126 220 A 6 6 0 0 0 132 226 L 134 226 L 134 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="120" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 125 214 L 132 214 L 132 221 L 130 221 A 5 5 0 0 1 125 216 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 124 214 L 132 214 L 132 222 L 130 222 A 6 6 0 0 1 124 216 Z M 126 214 L 126 216 A 4 4 0 0 0 130 220 L 132 220 L 132 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tab-toggled-bottom" inkscape:label="#tab-toggled-bottom">
-    <rect x="134" y="218" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="134" y="218" width="24" height="9" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="134" y="226" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="132" y="214" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="132" y="214" width="24" height="7" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="132" y="220" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="tab-toggled-bottomright" inkscape:label="#tab-toggled-bottomright">
-    <rect x="158" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 158 218 L 167 218 L 167 220 A 7 7 0 0 1 160 227 L 158 227 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 158 218 L 168 218 L 168 220 A 8 8 0 0 1 160 228 L 158 228 Z M 158 218 L 158 226 L 160 226 A 6 6 0 0 0 166 220 L 166 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="156" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 156 214 L 163 214 L 163 216 A 5 5 0 0 1 158 221 L 156 221 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 156 214 L 164 214 L 164 216 A 6 6 0 0 1 158 222 L 156 222 Z M 156 214 L 156 220 L 158 220 A 4 4 0 0 0 162 216 L 162 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-normal-topleft" inkscape:label="#floating-tab-normal-topleft">
-    <rect x="175" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 187 185 L 189 185 L 189 194 L 180 194 L 180 192 A 7 7 0 0 1 187 185 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 187 184 L 189 184 L 189 194 L 179 194 L 179 192 A 8 8 0 0 1 187 184 Z M 187 186 A 6 6 0 0 0 181 192 L 181 194 L 189 194 L 189 186 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="175" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 185 183 L 187 183 L 187 190 L 180 190 L 180 188 A 5 5 0 0 1 185 183 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 185 182 L 187 182 L 187 190 L 179 190 L 179 188 A 6 6 0 0 1 185 182 Z M 185 184 A 4 4 0 0 0 181 188 L 181 190 L 187 190 L 187 184 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-normal-top" inkscape:label="#floating-tab-normal-top">
-    <rect x="189" y="180" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="189" y="185" width="24" height="9" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="189" y="184" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="187" y="180" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="187" y="183" width="24" height="7" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="187" y="182" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-normal-topright" inkscape:label="#floating-tab-normal-topright">
-    <rect x="213" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 213 185 L 215 185 A 7 7 0 0 1 222 192 L 222 194 L 213 194 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 213 184 L 215 184 A 8 8 0 0 1 223 192 L 223 194 L 213 194 Z M 213 186 L 213 194 L 221 194 L 221 192 A 6 6 0 0 0 215 186 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="211" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 211 183 L 213 183 A 5 5 0 0 1 218 188 L 218 190 L 211 190 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 211 182 L 213 182 A 6 6 0 0 1 219 188 L 219 190 L 211 190 Z M 211 184 L 211 190 L 217 190 L 217 188 A 4 4 0 0 0 213 184 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-normal-left" inkscape:label="#floating-tab-normal-left">
-    <rect x="175" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="180" y="194" width="9" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="179" y="194" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="175" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="180" y="190" width="7" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="179" y="190" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-normal" inkscape:label="#floating-tab-normal">
-    <rect x="189" y="194" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="189" y="194" width="24" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="187" y="190" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="187" y="190" width="24" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-normal-right" inkscape:label="#floating-tab-normal-right">
-    <rect x="213" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="213" y="194" width="9" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="221" y="194" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="211" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="211" y="190" width="7" height="24" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="217" y="190" width="2" height="24" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-normal-bottomleft" inkscape:label="#floating-tab-normal-bottomleft">
-    <rect x="175" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 180 218 L 189 218 L 189 227 L 187 227 A 7 7 0 0 1 180 220 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 179 218 L 189 218 L 189 228 L 187 228 A 8 8 0 0 1 179 220 Z M 181 218 L 181 220 A 6 6 0 0 0 187 226 L 189 226 L 189 218 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="175" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 180 214 L 187 214 L 187 221 L 185 221 A 5 5 0 0 1 180 216 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 179 214 L 187 214 L 187 222 L 185 222 A 6 6 0 0 1 179 216 Z M 181 214 L 181 216 A 4 4 0 0 0 185 220 L 187 220 L 187 214 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-normal-bottom" inkscape:label="#floating-tab-normal-bottom">
-    <rect x="189" y="218" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="189" y="218" width="24" height="9" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
-    <rect x="189" y="226" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
+    <rect x="187" y="214" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="187" y="214" width="24" height="7" rx="0" ry="0" fill="#F2ECE1" shape-rendering="crispEdges"/>
+    <rect x="187" y="220" width="24" height="2" rx="0" ry="0" fill="#C9C0B3" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-normal-bottomright" inkscape:label="#floating-tab-normal-bottomright">
-    <rect x="213" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 213 218 L 222 218 L 222 220 A 7 7 0 0 1 215 227 L 213 227 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
-    <path d="M 213 218 L 223 218 L 223 220 A 8 8 0 0 1 215 228 L 213 228 Z M 213 218 L 213 226 L 215 226 A 6 6 0 0 0 221 220 L 221 218 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="211" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 211 214 L 218 214 L 218 216 A 5 5 0 0 1 213 221 L 211 221 Z" fill="#F2ECE1" shape-rendering="geometricPrecision"/>
+    <path d="M 211 214 L 219 214 L 219 216 A 6 6 0 0 1 213 222 L 211 222 Z M 211 214 L 211 220 L 213 220 A 4 4 0 0 0 217 216 L 217 214 Z" fill="#C9C0B3" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-focused-topleft" inkscape:label="#floating-tab-focused-topleft">
-    <rect x="230" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 242 185 L 244 185 L 244 194 L 235 194 L 235 192 A 7 7 0 0 1 242 185 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 242 184 L 244 184 L 244 194 L 234 194 L 234 192 A 8 8 0 0 1 242 184 Z M 242 186 A 6 6 0 0 0 236 192 L 236 194 L 244 194 L 244 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="230" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 240 183 L 242 183 L 242 190 L 235 190 L 235 188 A 5 5 0 0 1 240 183 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 240 182 L 242 182 L 242 190 L 234 190 L 234 188 A 6 6 0 0 1 240 182 Z M 240 184 A 4 4 0 0 0 236 188 L 236 190 L 242 190 L 242 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-focused-top" inkscape:label="#floating-tab-focused-top">
-    <rect x="244" y="180" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="244" y="185" width="24" height="9" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="244" y="184" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="242" y="180" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="242" y="183" width="24" height="7" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="242" y="182" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-focused-topright" inkscape:label="#floating-tab-focused-topright">
-    <rect x="268" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 268 185 L 270 185 A 7 7 0 0 1 277 192 L 277 194 L 268 194 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 268 184 L 270 184 A 8 8 0 0 1 278 192 L 278 194 L 268 194 Z M 268 186 L 268 194 L 276 194 L 276 192 A 6 6 0 0 0 270 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="266" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 266 183 L 268 183 A 5 5 0 0 1 273 188 L 273 190 L 266 190 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 266 182 L 268 182 A 6 6 0 0 1 274 188 L 274 190 L 266 190 Z M 266 184 L 266 190 L 272 190 L 272 188 A 4 4 0 0 0 268 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-focused-left" inkscape:label="#floating-tab-focused-left">
-    <rect x="230" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="235" y="194" width="9" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="234" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="230" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="235" y="190" width="7" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="234" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-focused" inkscape:label="#floating-tab-focused">
-    <rect x="244" y="194" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="244" y="194" width="24" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="242" y="190" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="242" y="190" width="24" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-focused-right" inkscape:label="#floating-tab-focused-right">
-    <rect x="268" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="268" y="194" width="9" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="276" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="266" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="266" y="190" width="7" height="24" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="272" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-focused-bottomleft" inkscape:label="#floating-tab-focused-bottomleft">
-    <rect x="230" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 235 218 L 244 218 L 244 227 L 242 227 A 7 7 0 0 1 235 220 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 234 218 L 244 218 L 244 228 L 242 228 A 8 8 0 0 1 234 220 Z M 236 218 L 236 220 A 6 6 0 0 0 242 226 L 244 226 L 244 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="230" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 235 214 L 242 214 L 242 221 L 240 221 A 5 5 0 0 1 235 216 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 234 214 L 242 214 L 242 222 L 240 222 A 6 6 0 0 1 234 216 Z M 236 214 L 236 216 A 4 4 0 0 0 240 220 L 242 220 L 242 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-focused-bottom" inkscape:label="#floating-tab-focused-bottom">
-    <rect x="244" y="218" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="244" y="218" width="24" height="9" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="244" y="226" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="242" y="214" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="242" y="214" width="24" height="7" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="242" y="220" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-focused-bottomright" inkscape:label="#floating-tab-focused-bottomright">
-    <rect x="268" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 268 218 L 277 218 L 277 220 A 7 7 0 0 1 270 227 L 268 227 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 268 218 L 278 218 L 278 220 A 8 8 0 0 1 270 228 L 268 228 Z M 268 218 L 268 226 L 270 226 A 6 6 0 0 0 276 220 L 276 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="266" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 266 214 L 273 214 L 273 216 A 5 5 0 0 1 268 221 L 266 221 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 266 214 L 274 214 L 274 216 A 6 6 0 0 1 268 222 L 266 222 Z M 266 214 L 266 220 L 268 220 A 4 4 0 0 0 272 216 L 272 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-toggled-topleft" inkscape:label="#floating-tab-toggled-topleft">
-    <rect x="285" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 297 185 L 299 185 L 299 194 L 290 194 L 290 192 A 7 7 0 0 1 297 185 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 297 184 L 299 184 L 299 194 L 289 194 L 289 192 A 8 8 0 0 1 297 184 Z M 297 186 A 6 6 0 0 0 291 192 L 291 194 L 299 194 L 299 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="285" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 295 183 L 297 183 L 297 190 L 290 190 L 290 188 A 5 5 0 0 1 295 183 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 295 182 L 297 182 L 297 190 L 289 190 L 289 188 A 6 6 0 0 1 295 182 Z M 295 184 A 4 4 0 0 0 291 188 L 291 190 L 297 190 L 297 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-toggled-top" inkscape:label="#floating-tab-toggled-top">
-    <rect x="299" y="180" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="299" y="185" width="24" height="9" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="299" y="184" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="297" y="180" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="297" y="183" width="24" height="7" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="297" y="182" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-toggled-topright" inkscape:label="#floating-tab-toggled-topright">
-    <rect x="323" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 323 185 L 325 185 A 7 7 0 0 1 332 192 L 332 194 L 323 194 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 323 184 L 325 184 A 8 8 0 0 1 333 192 L 333 194 L 323 194 Z M 323 186 L 323 194 L 331 194 L 331 192 A 6 6 0 0 0 325 186 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="321" y="180" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 321 183 L 323 183 A 5 5 0 0 1 328 188 L 328 190 L 321 190 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 321 182 L 323 182 A 6 6 0 0 1 329 188 L 329 190 L 321 190 Z M 321 184 L 321 190 L 327 190 L 327 188 A 4 4 0 0 0 323 184 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-toggled-left" inkscape:label="#floating-tab-toggled-left">
-    <rect x="285" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="290" y="194" width="9" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="289" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="285" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="290" y="190" width="7" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="289" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-toggled" inkscape:label="#floating-tab-toggled">
-    <rect x="299" y="194" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="299" y="194" width="24" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="297" y="190" width="24" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="297" y="190" width="24" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-toggled-right" inkscape:label="#floating-tab-toggled-right">
-    <rect x="323" y="194" width="14" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="323" y="194" width="9" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="331" y="194" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="321" y="190" width="12" height="24" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="321" y="190" width="7" height="24" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="327" y="190" width="2" height="24" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-toggled-bottomleft" inkscape:label="#floating-tab-toggled-bottomleft">
-    <rect x="285" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 290 218 L 299 218 L 299 227 L 297 227 A 7 7 0 0 1 290 220 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 289 218 L 299 218 L 299 228 L 297 228 A 8 8 0 0 1 289 220 Z M 291 218 L 291 220 A 6 6 0 0 0 297 226 L 299 226 L 299 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="285" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 290 214 L 297 214 L 297 221 L 295 221 A 5 5 0 0 1 290 216 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 289 214 L 297 214 L 297 222 L 295 222 A 6 6 0 0 1 289 216 Z M 291 214 L 291 216 A 4 4 0 0 0 295 220 L 297 220 L 297 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="floating-tab-toggled-bottom" inkscape:label="#floating-tab-toggled-bottom">
-    <rect x="299" y="218" width="24" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="299" y="218" width="24" height="9" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="299" y="226" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="297" y="214" width="24" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="297" y="214" width="24" height="7" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="297" y="220" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="floating-tab-toggled-bottomright" inkscape:label="#floating-tab-toggled-bottomright">
-    <rect x="323" y="218" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 323 218 L 332 218 L 332 220 A 7 7 0 0 1 325 227 L 323 227 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 323 218 L 333 218 L 333 220 A 8 8 0 0 1 325 228 L 323 228 Z M 323 218 L 323 226 L 325 226 A 6 6 0 0 0 331 220 L 331 218 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="321" y="214" width="12" height="10" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 321 214 L 328 214 L 328 216 A 5 5 0 0 1 323 221 L 321 221 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 321 214 L 329 214 L 329 216 A 6 6 0 0 1 323 222 L 321 222 Z M 321 214 L 321 220 L 323 220 A 4 4 0 0 0 327 216 L 327 214 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="tabframe-normal-topleft" inkscape:label="#tabframe-normal-topleft">
     <rect x="340" y="180" width="14" height="14" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
@@ -1565,163 +1565,163 @@
   </g>
   <rect x="290" y="290" width="28" height="28" rx="0" ry="0" fill="#000000" fill-opacity="0" stroke-opacity="0" shape-rendering="crispEdges" id="menu-shadow" inkscape:label="#menu-shadow"/>
   <g id="menuitem-normal-topleft" inkscape:label="#menuitem-normal-topleft">
-    <rect x="360" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="330" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-top" inkscape:label="#menuitem-normal-top">
-    <rect x="366" y="290" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="340" y="290" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-topright" inkscape:label="#menuitem-normal-topright">
-    <rect x="390" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="364" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-left" inkscape:label="#menuitem-normal-left">
-    <rect x="360" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="330" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal" inkscape:label="#menuitem-normal">
-    <rect x="366" y="296" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="340" y="298" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-right" inkscape:label="#menuitem-normal-right">
-    <rect x="390" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="364" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-bottomleft" inkscape:label="#menuitem-normal-bottomleft">
-    <rect x="360" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="330" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-bottom" inkscape:label="#menuitem-normal-bottom">
-    <rect x="366" y="312" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="340" y="314" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-normal-bottomright" inkscape:label="#menuitem-normal-bottomright">
-    <rect x="390" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="364" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-focused-topleft" inkscape:label="#menuitem-focused-topleft">
-    <rect x="415" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 419 291 L 421 291 L 421 296 L 416 296 L 416 294 A 3 3 0 0 1 419 291 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 419 290 L 421 290 L 421 296 L 415 296 L 415 294 A 4 4 0 0 1 419 290 Z M 419 292 A 2 2 0 0 0 417 294 L 417 296 L 421 296 L 421 292 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="380" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 388 292 L 390 292 L 390 298 L 384 298 L 384 296 A 4 4 0 0 1 388 292 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 388 291 L 390 291 L 390 298 L 383 298 L 383 296 A 5 5 0 0 1 388 291 Z M 388 293 A 3 3 0 0 0 385 296 L 385 298 L 390 298 L 390 293 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-focused-top" inkscape:label="#menuitem-focused-top">
-    <rect x="421" y="290" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="421" y="291" width="24" height="5" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="421" y="290" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="390" y="290" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="390" y="292" width="24" height="6" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="390" y="291" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-focused-topright" inkscape:label="#menuitem-focused-topright">
-    <rect x="445" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 445 291 L 447 291 A 3 3 0 0 1 450 294 L 450 296 L 445 296 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 445 290 L 447 290 A 4 4 0 0 1 451 294 L 451 296 L 445 296 Z M 445 292 L 445 296 L 449 296 L 449 294 A 2 2 0 0 0 447 292 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="414" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 414 292 L 416 292 A 4 4 0 0 1 420 296 L 420 298 L 414 298 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 414 291 L 416 291 A 5 5 0 0 1 421 296 L 421 298 L 414 298 Z M 414 293 L 414 298 L 419 298 L 419 296 A 3 3 0 0 0 416 293 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-focused-left" inkscape:label="#menuitem-focused-left">
-    <rect x="415" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="416" y="296" width="5" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="415" y="296" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="380" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="384" y="298" width="6" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="383" y="298" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-focused" inkscape:label="#menuitem-focused">
-    <rect x="421" y="296" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="421" y="296" width="24" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="390" y="298" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="390" y="298" width="24" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-focused-right" inkscape:label="#menuitem-focused-right">
-    <rect x="445" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="445" y="296" width="5" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="449" y="296" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="414" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="414" y="298" width="6" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="419" y="298" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-focused-bottomleft" inkscape:label="#menuitem-focused-bottomleft">
-    <rect x="415" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 416 312 L 421 312 L 421 317 L 419 317 A 3 3 0 0 1 416 314 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 415 312 L 421 312 L 421 318 L 419 318 A 4 4 0 0 1 415 314 Z M 417 312 L 417 314 A 2 2 0 0 0 419 316 L 421 316 L 421 312 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="380" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 384 314 L 390 314 L 390 320 L 388 320 A 4 4 0 0 1 384 316 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 383 314 L 390 314 L 390 321 L 388 321 A 5 5 0 0 1 383 316 Z M 385 314 L 385 316 A 3 3 0 0 0 388 319 L 390 319 L 390 314 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-focused-bottom" inkscape:label="#menuitem-focused-bottom">
-    <rect x="421" y="312" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="421" y="312" width="24" height="5" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="421" y="316" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="390" y="314" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="390" y="314" width="24" height="6" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="390" y="319" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-focused-bottomright" inkscape:label="#menuitem-focused-bottomright">
-    <rect x="445" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 445 312 L 450 312 L 450 314 A 3 3 0 0 1 447 317 L 445 317 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 445 312 L 451 312 L 451 314 A 4 4 0 0 1 447 318 L 445 318 Z M 445 312 L 445 316 L 447 316 A 2 2 0 0 0 449 314 L 449 312 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="414" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 414 314 L 420 314 L 420 316 A 4 4 0 0 1 416 320 L 414 320 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 414 314 L 421 314 L 421 316 A 5 5 0 0 1 416 321 L 414 321 Z M 414 314 L 414 319 L 416 319 A 3 3 0 0 0 419 316 L 419 314 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-pressed-topleft" inkscape:label="#menuitem-pressed-topleft">
-    <rect x="470" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 474 291 L 476 291 L 476 296 L 471 296 L 471 294 A 3 3 0 0 1 474 291 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 474 290 L 476 290 L 476 296 L 470 296 L 470 294 A 4 4 0 0 1 474 290 Z M 474 292 A 2 2 0 0 0 472 294 L 472 296 L 476 296 L 476 292 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="430" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 438 292 L 440 292 L 440 298 L 434 298 L 434 296 A 4 4 0 0 1 438 292 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 438 291 L 440 291 L 440 298 L 433 298 L 433 296 A 5 5 0 0 1 438 291 Z M 438 293 A 3 3 0 0 0 435 296 L 435 298 L 440 298 L 440 293 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-pressed-top" inkscape:label="#menuitem-pressed-top">
-    <rect x="476" y="290" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="476" y="291" width="24" height="5" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="476" y="290" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="440" y="290" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="440" y="292" width="24" height="6" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="440" y="291" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-pressed-topright" inkscape:label="#menuitem-pressed-topright">
-    <rect x="500" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 500 291 L 502 291 A 3 3 0 0 1 505 294 L 505 296 L 500 296 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 500 290 L 502 290 A 4 4 0 0 1 506 294 L 506 296 L 500 296 Z M 500 292 L 500 296 L 504 296 L 504 294 A 2 2 0 0 0 502 292 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="464" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 464 292 L 466 292 A 4 4 0 0 1 470 296 L 470 298 L 464 298 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 464 291 L 466 291 A 5 5 0 0 1 471 296 L 471 298 L 464 298 Z M 464 293 L 464 298 L 469 298 L 469 296 A 3 3 0 0 0 466 293 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-pressed-left" inkscape:label="#menuitem-pressed-left">
-    <rect x="470" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="471" y="296" width="5" height="16" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="470" y="296" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="430" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="434" y="298" width="6" height="16" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="433" y="298" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-pressed" inkscape:label="#menuitem-pressed">
-    <rect x="476" y="296" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="476" y="296" width="24" height="16" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="440" y="298" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="440" y="298" width="24" height="16" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-pressed-right" inkscape:label="#menuitem-pressed-right">
-    <rect x="500" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="500" y="296" width="5" height="16" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="504" y="296" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="464" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="464" y="298" width="6" height="16" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="469" y="298" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-pressed-bottomleft" inkscape:label="#menuitem-pressed-bottomleft">
-    <rect x="470" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 471 312 L 476 312 L 476 317 L 474 317 A 3 3 0 0 1 471 314 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 470 312 L 476 312 L 476 318 L 474 318 A 4 4 0 0 1 470 314 Z M 472 312 L 472 314 A 2 2 0 0 0 474 316 L 476 316 L 476 312 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="430" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 434 314 L 440 314 L 440 320 L 438 320 A 4 4 0 0 1 434 316 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 433 314 L 440 314 L 440 321 L 438 321 A 5 5 0 0 1 433 316 Z M 435 314 L 435 316 A 3 3 0 0 0 438 319 L 440 319 L 440 314 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-pressed-bottom" inkscape:label="#menuitem-pressed-bottom">
-    <rect x="476" y="312" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="476" y="312" width="24" height="5" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
-    <rect x="476" y="316" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="440" y="314" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="440" y="314" width="24" height="6" rx="0" ry="0" fill="#FFE066" shape-rendering="crispEdges"/>
+    <rect x="440" y="319" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-pressed-bottomright" inkscape:label="#menuitem-pressed-bottomright">
-    <rect x="500" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 500 312 L 505 312 L 505 314 A 3 3 0 0 1 502 317 L 500 317 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
-    <path d="M 500 312 L 506 312 L 506 314 A 4 4 0 0 1 502 318 L 500 318 Z M 500 312 L 500 316 L 502 316 A 2 2 0 0 0 504 314 L 504 312 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="464" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 464 314 L 470 314 L 470 316 A 4 4 0 0 1 466 320 L 464 320 Z" fill="#FFE066" shape-rendering="geometricPrecision"/>
+    <path d="M 464 314 L 471 314 L 471 316 A 5 5 0 0 1 466 321 L 464 321 Z M 464 314 L 464 319 L 466 319 A 3 3 0 0 0 469 316 L 469 314 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-toggled-topleft" inkscape:label="#menuitem-toggled-topleft">
-    <rect x="525" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 529 291 L 531 291 L 531 296 L 526 296 L 526 294 A 3 3 0 0 1 529 291 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 529 290 L 531 290 L 531 296 L 525 296 L 525 294 A 4 4 0 0 1 529 290 Z M 529 292 A 2 2 0 0 0 527 294 L 527 296 L 531 296 L 531 292 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="480" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 488 292 L 490 292 L 490 298 L 484 298 L 484 296 A 4 4 0 0 1 488 292 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 488 291 L 490 291 L 490 298 L 483 298 L 483 296 A 5 5 0 0 1 488 291 Z M 488 293 A 3 3 0 0 0 485 296 L 485 298 L 490 298 L 490 293 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-toggled-top" inkscape:label="#menuitem-toggled-top">
-    <rect x="531" y="290" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="531" y="291" width="24" height="5" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="531" y="290" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="490" y="290" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="490" y="292" width="24" height="6" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="490" y="291" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-toggled-topright" inkscape:label="#menuitem-toggled-topright">
-    <rect x="555" y="290" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 555 291 L 557 291 A 3 3 0 0 1 560 294 L 560 296 L 555 296 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 555 290 L 557 290 A 4 4 0 0 1 561 294 L 561 296 L 555 296 Z M 555 292 L 555 296 L 559 296 L 559 294 A 2 2 0 0 0 557 292 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="514" y="290" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 514 292 L 516 292 A 4 4 0 0 1 520 296 L 520 298 L 514 298 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 514 291 L 516 291 A 5 5 0 0 1 521 296 L 521 298 L 514 298 Z M 514 293 L 514 298 L 519 298 L 519 296 A 3 3 0 0 0 516 293 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-toggled-left" inkscape:label="#menuitem-toggled-left">
-    <rect x="525" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="526" y="296" width="5" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="525" y="296" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="480" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="484" y="298" width="6" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="483" y="298" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-toggled" inkscape:label="#menuitem-toggled">
-    <rect x="531" y="296" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="531" y="296" width="24" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="490" y="298" width="24" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="490" y="298" width="24" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-toggled-right" inkscape:label="#menuitem-toggled-right">
-    <rect x="555" y="296" width="6" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="555" y="296" width="5" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="559" y="296" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="514" y="298" width="10" height="16" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="514" y="298" width="6" height="16" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="519" y="298" width="2" height="16" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-toggled-bottomleft" inkscape:label="#menuitem-toggled-bottomleft">
-    <rect x="525" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 526 312 L 531 312 L 531 317 L 529 317 A 3 3 0 0 1 526 314 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 525 312 L 531 312 L 531 318 L 529 318 A 4 4 0 0 1 525 314 Z M 527 312 L 527 314 A 2 2 0 0 0 529 316 L 531 316 L 531 312 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="480" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 484 314 L 490 314 L 490 320 L 488 320 A 4 4 0 0 1 484 316 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 483 314 L 490 314 L 490 321 L 488 321 A 5 5 0 0 1 483 316 Z M 485 314 L 485 316 A 3 3 0 0 0 488 319 L 490 319 L 490 314 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menuitem-toggled-bottom" inkscape:label="#menuitem-toggled-bottom">
-    <rect x="531" y="312" width="24" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <rect x="531" y="312" width="24" height="5" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
-    <rect x="531" y="316" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
+    <rect x="490" y="314" width="24" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <rect x="490" y="314" width="24" height="6" rx="0" ry="0" fill="#EFE8DC" shape-rendering="crispEdges"/>
+    <rect x="490" y="319" width="24" height="2" rx="0" ry="0" fill="#1C1B19" shape-rendering="crispEdges"/>
   </g>
   <g id="menuitem-toggled-bottomright" inkscape:label="#menuitem-toggled-bottomright">
-    <rect x="555" y="312" width="6" height="6" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
-    <path d="M 555 312 L 560 312 L 560 314 A 3 3 0 0 1 557 317 L 555 317 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
-    <path d="M 555 312 L 561 312 L 561 314 A 4 4 0 0 1 557 318 L 555 318 Z M 555 312 L 555 316 L 557 316 A 2 2 0 0 0 559 314 L 559 312 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
+    <rect x="514" y="314" width="10" height="8" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>
+    <path d="M 514 314 L 520 314 L 520 316 A 4 4 0 0 1 516 320 L 514 320 Z" fill="#EFE8DC" shape-rendering="geometricPrecision"/>
+    <path d="M 514 314 L 521 314 L 521 316 A 5 5 0 0 1 516 321 L 514 321 Z M 514 314 L 514 319 L 516 319 A 3 3 0 0 0 519 316 L 519 314 Z" fill="#1C1B19" fill-rule="evenodd" shape-rendering="geometricPrecision"/>
   </g>
   <g id="menubar-normal-topleft" inkscape:label="#menubar-normal-topleft">
     <rect x="565" y="290" width="2" height="2" rx="0" ry="0" fill="#000000" fill-opacity="0" shape-rendering="crispEdges"/>

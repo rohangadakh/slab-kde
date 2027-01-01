@@ -11,7 +11,7 @@ DIST_DIR="${SCRIPT_DIR}/dist"
 EXTRAS_DIR="${SCRIPT_DIR}/extras"
 SCRIPTS_DIR="${SCRIPT_DIR}/scripts"
 
-VERSION="1.2.7"
+VERSION="1.2.8"
 SLUG="slab-light"
 SCHEME="SlabLight"
 PROFILE_NAME="Slab Light.profile"
@@ -1037,6 +1037,28 @@ PY
       fi
     fi
 
+    AURORAE_LIB=""
+    for _pdir in /usr/lib64/qt6/plugins/org.kde.kdecoration3 /usr/lib/*/qt6/plugins/org.kde.kdecoration3 /usr/lib/qt6/plugins/org.kde.kdecoration3 /usr/lib64/qt6/plugins/org.kde.kdecoration2 /usr/lib/*/qt6/plugins/org.kde.kdecoration2 /usr/lib/qt6/plugins/org.kde.kdecoration2; do
+      if [[ -f "${_pdir}/org.kde.kwin.aurorae.v2.so" ]]; then
+        AURORAE_LIB="org.kde.kwin.aurorae.v2"
+        break
+      fi
+    done
+    if [[ -z "$AURORAE_LIB" ]]; then
+      for _pdir in /usr/lib64/qt6/plugins/org.kde.kdecoration3 /usr/lib/*/qt6/plugins/org.kde.kdecoration3 /usr/lib/qt6/plugins/org.kde.kdecoration3 /usr/lib64/qt6/plugins/org.kde.kdecoration2 /usr/lib/*/qt6/plugins/org.kde.kdecoration2 /usr/lib/qt6/plugins/org.kde.kdecoration2; do
+        if [[ -f "${_pdir}/org.kde.kwin.aurorae.so" ]]; then
+          AURORAE_LIB="org.kde.kwin.aurorae"
+          break
+        fi
+      done
+    fi
+    if [[ -z "$AURORAE_LIB" ]]; then
+      AURORAE_LIB="org.kde.kwin.aurorae.v2"
+    fi
+    if command -v kwriteconfig6 >/dev/null 2>&1; then
+      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
+      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${ACTIVE_SLUG}"
+    fi
     AURORAE_APPLY_BIN="$(command -v plasma-apply-aurorae || true)"
     if [[ -z "$AURORAE_APPLY_BIN" ]]; then
       for _acand in /usr/libexec/plasma-apply-aurorae /usr/lib64/libexec/plasma-apply-aurorae /usr/lib/*/libexec/plasma-apply-aurorae /usr/lib/plasma-apply-aurorae; do
@@ -1048,27 +1070,10 @@ PY
     fi
     if [[ -n "$AURORAE_APPLY_BIN" ]]; then
       run_cmd "$AURORAE_APPLY_BIN" "__aurorae__svg__${ACTIVE_SLUG}" || true
-    elif command -v kwriteconfig6 >/dev/null 2>&1; then
-      AURORAE_LIB=""
-      for _pdir in /usr/lib64/qt6/plugins/org.kde.kdecoration3 /usr/lib/*/qt6/plugins/org.kde.kdecoration3 /usr/lib/qt6/plugins/org.kde.kdecoration3 /usr/lib64/qt6/plugins/org.kde.kdecoration2 /usr/lib/*/qt6/plugins/org.kde.kdecoration2 /usr/lib/qt6/plugins/org.kde.kdecoration2; do
-        if [[ -f "${_pdir}/org.kde.kwin.aurorae.v2.so" ]]; then
-          AURORAE_LIB="org.kde.kwin.aurorae.v2"
-          break
-        fi
-      done
-      if [[ -z "$AURORAE_LIB" ]]; then
-        for _pdir in /usr/lib64/qt6/plugins/org.kde.kdecoration3 /usr/lib/*/qt6/plugins/org.kde.kdecoration3 /usr/lib/qt6/plugins/org.kde.kdecoration3 /usr/lib64/qt6/plugins/org.kde.kdecoration2 /usr/lib/*/qt6/plugins/org.kde.kdecoration2 /usr/lib/qt6/plugins/org.kde.kdecoration2; do
-          if [[ -f "${_pdir}/org.kde.kwin.aurorae.so" ]]; then
-            AURORAE_LIB="org.kde.kwin.aurorae"
-            break
-          fi
-        done
+      if command -v kwriteconfig6 >/dev/null 2>&1; then
+        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
+        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${ACTIVE_SLUG}"
       fi
-      if [[ -z "$AURORAE_LIB" ]]; then
-        AURORAE_LIB="org.kde.kwin.aurorae"
-      fi
-      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
-      run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__${ACTIVE_SLUG}"
     fi
 
     if command -v kvantummanager >/dev/null 2>&1; then
