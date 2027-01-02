@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="28" viewBox="0 0 120 28" role="img" aria-label="GitHub stars: 57">
+<title>GitHub stars: 57</title>
+<style>.shadow{fill:#1C1B19}.frame{fill:#1C1B19}.label-bg{fill:#1C1B19}.label-fg{fill:#F4EFE6}.star{fill:#FFE066}.chip-bg{fill:#63E6BE}.chip-fg{fill:#1C1B19}text{font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', 'Liberation Sans', sans-serif;font-size:11px;font-weight:700;text-anchor:middle}@media (prefers-color-scheme: dark){.shadow{fill:#090908}.frame{fill:#6E675C}.label-bg{fill:#1C1B19}.label-fg{fill:#F4EFE6}}</style>
+<rect class="shadow" x="2" y="2" width="118" height="26" rx="8" ry="8"/>
+<rect class="frame" x="0" y="0" width="118" height="26" rx="8" ry="8"/>
+<rect class="label-bg" x="2" y="2" width="72" height="22" rx="6" ry="6"/>
+<rect class="label-bg" x="68" y="2" width="6" height="22"/>
+<rect class="chip-bg" x="76" y="2" width="40" height="22" rx="6" ry="6"/>
+<rect class="chip-bg" x="76" y="2" width="6" height="22"/>
+<rect class="frame" x="74" y="2" width="2" height="22"/>
+<path class="star" d="M17.93,9.09 Q18.25,8.35 18.57,9.09 L19.28,10.75 Q19.57,11.43 20.31,11.49 L22.11,11.66 Q22.91,11.74 22.31,12.27 L20.95,13.46 Q20.39,13.95 20.56,14.67 L20.95,16.43 Q21.13,17.21 20.44,16.80 L18.88,15.88 Q18.25,15.50 17.62,15.88 L16.06,16.80 Q15.37,17.21 15.55,16.43 L15.94,14.67 Q16.11,13.95 15.55,13.46 L14.19,12.27 Q13.59,11.74 14.39,11.66 L16.19,11.49 Q16.93,11.43 17.22,10.75 Z"/>
+<text class="label-fg" x="44.75" y="17">STARS</text>
+<text class="chip-fg" x="96" y="17">57</text>
+</svg>
